@@ -17,6 +17,9 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 ---
 
+## 2026-11-26 — BiS de Forever: ficha de «otras opciones» centrada
+- `.bf-ficha` (`forever.css`): `position: fixed; inset: 0; margin: auto; height: fit-content`. El reseteo global de márgenes quitaba el `margin: auto` del `<dialog>` y la ficha salía arriba a la izquierda.
+
 ## 2026-11-26 — Revisión semanal (primer miércoles): hotfix de Forever y cinturón pre-raid
 - Primera revisión semanal de los miércoles (ver «Revisión semanal» en `PENDIENTES.md` y la tarea programada `revision-semanal-miercoles`).
 - `forever-bis-equipo.json`: cintura pre-raid Faja de tirador (22232, Urok Aullapocalipsis, Cumbre de Roca Negra) en vez del Cinturón de forestal (272397): la ponen wowforeverbislist (23-11), foreverwow.gg (25-11) y el addon Forever Leveling BiS; mythicsim sigue con el de forestal. Resto sin mayoría clara (muñecas, cuello, hombros y piernas de reputación): se deja.
