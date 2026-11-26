@@ -17,6 +17,19 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 ---
 
+## 2026-11-26 — Revisión semanal (primer miércoles): hotfix de Forever y cinturón pre-raid
+- Primera revisión semanal de los miércoles (ver «Revisión semanal» en `PENDIENTES.md` y la tarea programada `revision-semanal-miercoles`).
+- `forever-bis-equipo.json`: cintura pre-raid Faja de tirador (22232, Urok Aullapocalipsis, Cumbre de Roca Negra) en vez del Cinturón de forestal (272397): la ponen wowforeverbislist (23-11), foreverwow.gg (25-11) y el addon Forever Leveling BiS; mythicsim sigue con el de forestal. Resto sin mayoría clara (muñecas, cuello, hombros y piernas de reputación): se deja.
+- `forever-general.json`: Invocar halcón con el hotfix del 25-11 (atacan con la mascota en pasivo; se retiran con Retirar mascota o clic derecho en su icono). Lo de Trueshot Aura no afecta a la build 31/20/0 y el arreglo del crítico de mascotas no cambia ningún texto.
+- `forever-bis-alternativas.json` regenerado; catálogo ampliado a 121 objetos con los ids que pedía el script.
+- Midnight: sin hotfixes de BM ni cambios de las guías esta semana (Icy Veins: el 12.1.5 no cambia nada del BM).
+
+## 2026-11-22 — BiS de Forever: ficha con más opciones por ranura
+- Cada ranura del BiS pre-raid lleva un botón (esquina de la pieza) que abre una ficha (`<dialog class="bf-ficha">`) con la pieza elegida y hasta 4-6 alternativas de mejor a peor, con su origen y la facción cuando solo es de una. El enlace de la pieza sigue yendo a Wowhead. En «Ver el equipo en lista», «Otras opciones» debajo del origen.
+- Datos: `src/content/data/forever-bis-alternativas.json`, GENERADO con `python scripts/gen-forever-alternativas.py` desde el addon Forever Leveling BiS instalado (objetos, fuentes y nombres es-ES; pesos de nivel 60, efectos y bonus de conjunto del Cazador BM, calculados con wowsims). Se puntúa como `Scoring.lua` del addon, sin JcJ ni botín de banda ni piezas con materiales de banda. Volver a ejecutarlo al actualizar el addon y añadir al catálogo los ids que imprime.
+- La pieza elegida sigue en `forever-bis-equipo.json` (editor local); el script dice en qué puesto queda cada una según el addon. Estilos: final del bloque «BIS Y CONSUMIBLES» de `forever.css`. Catálogo ampliado a 98 objetos.
+- Fuera del repo: el vigilante (`Desktop\Proyecto Guia BM\icy_veins.py`) guarda en `vigilante.log` el texto de cada mensaje que manda a Discord.
+
 ## 2026-11-21 — Forever: talentos y BiS pre-raid revisados con las guías
 - `forever-builds.json`: Puntería 3/3 Picaduras mejoradas y 2/5 Disparo Arcano mejorado (antes 2/3 y 3/5), igual que wowforeverbislist; mythicsim pone Matanza rápida 2/2 en lugar de Arcano mejorado. Texto de la alternativa en `forever-talentos-guia.json` ajustado.
 - `forever-bis-equipo.json` (pre-raid): anillo 1 Sortija de Don Julio (19325) en vez de Eagle's Head Signet, abalorio 2 Corazón de Vermisthalak (22321) en vez de Behemoth Bones (mayoría de guías). Catálogo y `forever-objetos.json` regenerados. Golpe pre-raid 9 % → 10 % en Stats, FAQ y resumen.

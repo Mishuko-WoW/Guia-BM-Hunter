@@ -6,6 +6,15 @@ Quién: **M** = Mishuko · **C** = Claude (web) · **X** = Codex (vídeos).
 
 ---
 
+## 0. Revisión semanal — TODOS LOS MIÉRCOLES (desde 26-11-2026, pedido por Mishuko)
+
+Los miércoles salen parches y hotfixes: se revisa **toda la web, las dos versiones** (Midnight y Forever), para que nunca se quede atrás de otras guías.
+- Pestañas: BiS y consumibles, General, Talentos, Estadísticas, Rotación y Opener, Mascotas, Macros (y Leveling en Forever).
+- Fuentes: hotfixes y notas de parche de Blizzard, Wowhead, Icy Veins, Method, Archon/Warcraft Logs (Midnight); wowforeverbislist, mythicsim, foreverwow.gg, conquestcapped y el `vigilante.log` del vigilante diario (Forever).
+- BiS: cambiar solo si la mayoría de guías apunta claramente a otro objeto.
+- Lo hace la tarea programada «Revisión semanal de la guía» (miércoles 10:00): aplica los cambios en local, hace el build y deja el resumen y las entradas de `changelog.json` propuestas. **Sin commit**: Mishuko revisa en local y da el visto bueno.
+- [x] 2026-11-26 · Primera revisión: cinturón pre-raid de Forever y hotfix de halcones (25-11). Midnight sin cambios.
+
 ## 1. Urgente (esta semana, mientras dura el tirón de Forever)
 
 - [ ] **62 sesiones «(sin definir)» con 0 % de interacción en GA4 desde el 18-11** (C, 30 min): antes solo había 1. Comprobar si las causa el `gtag('set')` de `MainLayout.astro` (sesiones sin `session_start`/fuente). **20-11:** el `page_view` ya sale al cargar el HTML (`DOMContentLoaded`) y no en `load`; comprobar el 2-12 si bajan y, si no, mirar país y dispositivo de esas sesiones en GA4 (pueden ser robots).
@@ -26,7 +35,7 @@ Quién: **M** = Mishuko · **C** = Claude (web) · **X** = Codex (vídeos).
 
 ## 2b. Vigilancia de cambios de Forever (desde 21-11-2026)
 
-- Solo Forever (Midnight no se toca por ahora, decisión de Mishuko 21-11). Los hotfixes atrasados del 10-11 no se ponen.
+- El vigilante diario mira solo Forever; Midnight se revisa en la revisión semanal de los miércoles (sección 0, desde 26-11). Los hotfixes atrasados del 10-11 no se ponen.
 - Aviso diario a Discord a las 3:15: `Desktop\Proyecto Guia BM\icy_veins.py` (tarea «Icy Veins Monitor»). Mira los hotfixes de Forever de Blizzard, y BiS pre-raid y talentos de wowforeverbislist, mythicsim, conquestcapped y foreverwow.gg. Registro en `vigilante.log`; prueba sin enviar: `python icy_veins.py --prueba`.
 - Regla para el BiS: cambiar solo si la mayoría de guías apunta claramente a otro objeto; si no se ponen de acuerdo, se deja.
 - [ ] Hombros pre-raid: 4 de 5 guías ponen los de reputación de facción (Charreteras de Theramore / de Lanza Negra) y nosotros los de la milicia de Stratholme. La ventana de BiS no distingue facción: decidir si se añade o se deja.

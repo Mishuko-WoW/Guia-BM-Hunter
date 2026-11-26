@@ -1,5 +1,19 @@
 [
   {
+    "fecha": "2026-11-26",
+    "version": "forever",
+    "pestana": "bis",
+    "texto": "Nuevo cinturón pre-raid (Faja de tirador) y más opciones en cada ranura en",
+    "enlace": "BiS y Consumibles"
+  },
+  {
+    "fecha": "2026-11-26",
+    "version": "forever",
+    "pestana": "mecanicas",
+    "texto": "Halcones con la mascota en pasivo (hotfix del 25-11) en",
+    "enlace": "General"
+  },
+  {
     "fecha": "2026-11-20",
     "pestana": "simulacion",
     "texto": "Resumen y preguntas frecuentes en",

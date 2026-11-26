@@ -1,0 +1,356 @@
+{
+  "_ayuda": "Alternativas por ranura del BiS pre-raid de Forever, de mejor a peor, sin la pieza elegida (esa está en forever-bis-equipo.json). GENERADO con python scripts/gen-forever-alternativas.py desde el addon Forever Leveling BiS: no editar a mano. faccion = solo para esa facción.",
+  "fuente": "Forever Leveling BiS v1.5.0 (datos del 2026-11-24)",
+  "preraid": {
+    "cabeza": [
+      {
+        "id": 226887,
+        "origen": "Misión «Saving the Best for Last»"
+      },
+      {
+        "id": 13404,
+        "origen": "Stratholme · El imperdonable"
+      },
+      {
+        "id": 279253,
+        "origen": "Peletería"
+      },
+      {
+        "id": 18421,
+        "origen": "Misión «El tesoro de los Shen'dralar» · La Masacre"
+      }
+    ],
+    "cuello": [
+      {
+        "id": 22150,
+        "origen": "Misión «La vendetta de Falrin» · La Masacre"
+      },
+      {
+        "id": 12103,
+        "origen": "Stratholme · enemigos normales"
+      },
+      {
+        "id": 275736,
+        "origen": "Misión «Un trabajo bien hecho» · Monte Hyjal"
+      },
+      {
+        "id": 22403,
+        "origen": "Stratholme · Cañonero Jefe Willey"
+      }
+    ],
+    "hombros": [
+      {
+        "id": 271955,
+        "origen": "Vendedor · Bryanna Embreeze (Los Baldíos)",
+        "faccion": "alianza"
+      },
+      {
+        "id": 271956,
+        "origen": "Vendedor · Bryanna Embreeze (Los Baldíos)",
+        "faccion": "alianza"
+      },
+      {
+        "id": 272105,
+        "origen": "Vendedor · Creeg Bothunk (Los Baldíos)",
+        "faccion": "horda"
+      },
+      {
+        "id": 272106,
+        "origen": "Vendedor · Creeg Bothunk (Los Baldíos)",
+        "faccion": "horda"
+      },
+      {
+        "id": 12927,
+        "origen": "Cumbre de Roca Negra · Piroguardián brasadivino"
+      },
+      {
+        "id": 275737,
+        "origen": "Misión «Un trabajo bien hecho» · Monte Hyjal"
+      }
+    ],
+    "espalda": [
+      {
+        "id": 272414,
+        "origen": "Vendedor · Pix Xizzix (Vega de Tuercespina)"
+      },
+      {
+        "id": 272411,
+        "origen": "Vendedor · Pix Xizzix (Vega de Tuercespina)"
+      },
+      {
+        "id": 284866,
+        "origen": "Feralas · Arash-ethis"
+      },
+      {
+        "id": 18511,
+        "origen": "Peletería"
+      }
+    ],
+    "pecho": [
+      {
+        "id": 226886,
+        "origen": "Misión «Saving the Best for Last»"
+      },
+      {
+        "id": 1981,
+        "origen": "Botín · Guerrero Escamagris"
+      },
+      {
+        "id": 16721,
+        "origen": "Cumbre de Roca Negra · General Drakkisath"
+      },
+      {
+        "id": 18530,
+        "origen": "La Masacre · enemigos normales"
+      }
+    ],
+    "munecas": [
+      {
+        "id": 13211,
+        "origen": "Cumbre de Roca Negra · Halycon"
+      },
+      {
+        "id": 226885,
+        "origen": "Misión «Una propuesta seria»"
+      },
+      {
+        "id": 274599,
+        "origen": "The Drowned City · Zul'Alai"
+      },
+      {
+        "id": 18375,
+        "origen": "La Masacre · Príncipe Tortheldrin"
+      }
+    ],
+    "manos": [
+      {
+        "id": 13255,
+        "origen": "Cumbre de Roca Negra · Cazador de las Sombras Vosh'gajin"
+      },
+      {
+        "id": 13963,
+        "origen": "Misión «La orden del Señor de la Guerra» · Cumbre de Roca Negra"
+      },
+      {
+        "id": 18349,
+        "origen": "La Masacre · Illyanna Roblecuervo"
+      },
+      {
+        "id": 271948,
+        "origen": "Vendedor · Bryanna Embreeze (Los Baldíos)",
+        "faccion": "alianza"
+      },
+      {
+        "id": 272099,
+        "origen": "Vendedor · Creeg Bothunk (Los Baldíos)",
+        "faccion": "horda"
+      },
+      {
+        "id": 279257,
+        "origen": "Peletería"
+      }
+    ],
+    "cintura": [
+      {
+        "id": 22207,
+        "origen": "Profundidades de Roca Negra · Emperador Dagran Thaurissan"
+      },
+      {
+        "id": 272397,
+        "origen": "Vendedor · Pix Xizzix (Vega de Tuercespina)"
+      },
+      {
+        "id": 18393,
+        "origen": "La Masacre · Tendris Madeguerra"
+      },
+      {
+        "id": 22195,
+        "origen": "Herrería"
+      }
+    ],
+    "piernas": [
+      {
+        "id": 18736,
+        "origen": "Stratholme · enemigos normales"
+      },
+      {
+        "id": 17754,
+        "origen": "Maraudon · Lord Lenguavil"
+      },
+      {
+        "id": 276746,
+        "origen": "Alcaz Prison · Rugellama"
+      },
+      {
+        "id": 12903,
+        "origen": "Misión «Quijotes del Desafiante cromático» · Tierras de la Peste del Oeste"
+      }
+    ],
+    "pies": [
+      {
+        "id": 14616,
+        "origen": "Scholomance · enemigos normales"
+      },
+      {
+        "id": 226881,
+        "origen": "Misión «Anthion's Parting Words»"
+      },
+      {
+        "id": 16711,
+        "origen": "Scholomance · Traquesangre"
+      },
+      {
+        "id": 18506,
+        "origen": "Peletería"
+      }
+    ],
+    "anillo1": [
+      {
+        "id": 18500,
+        "origen": "La Masacre · enemigos normales"
+      },
+      {
+        "id": 17713,
+        "origen": "Maraudon · Princesa Theradras"
+      },
+      {
+        "id": 272406,
+        "origen": "Vendedor · Pix Xizzix (Vega de Tuercespina)"
+      },
+      {
+        "id": 18314,
+        "origen": "La Masacre · Alzzin el Formaferal"
+      }
+    ],
+    "anillo2": [
+      {
+        "id": 18500,
+        "origen": "La Masacre · enemigos normales"
+      },
+      {
+        "id": 17713,
+        "origen": "Maraudon · Princesa Theradras"
+      },
+      {
+        "id": 272406,
+        "origen": "Vendedor · Pix Xizzix (Vega de Tuercespina)"
+      },
+      {
+        "id": 18314,
+        "origen": "La Masacre · Alzzin el Formaferal"
+      }
+    ],
+    "abalorio1": [
+      {
+        "id": 260205,
+        "origen": "Misión «Tu recompensa final» · Azshara",
+        "faccion": "alianza"
+      },
+      {
+        "id": 19120,
+        "origen": "Misión «Oferta de empleo: capitán de la guardia de Poblado Sañadiente»",
+        "faccion": "horda"
+      },
+      {
+        "id": 270275,
+        "origen": "Misión «Salvar a Picoafilado»",
+        "faccion": "alianza"
+      },
+      {
+        "id": 13213,
+        "origen": "Cumbre de Roca Negra · Madre Telabrasada"
+      },
+      {
+        "id": 249469,
+        "origen": "Enchanting"
+      },
+      {
+        "id": 13968,
+        "origen": "Misión «¡Por la Horda!» · Cumbre de Roca Negra"
+      }
+    ],
+    "abalorio2": [
+      {
+        "id": 260205,
+        "origen": "Misión «Tu recompensa final» · Azshara",
+        "faccion": "alianza"
+      },
+      {
+        "id": 19120,
+        "origen": "Misión «Oferta de empleo: capitán de la guardia de Poblado Sañadiente»",
+        "faccion": "horda"
+      },
+      {
+        "id": 270275,
+        "origen": "Misión «Salvar a Picoafilado»",
+        "faccion": "alianza"
+      },
+      {
+        "id": 13213,
+        "origen": "Cumbre de Roca Negra · Madre Telabrasada"
+      },
+      {
+        "id": 249469,
+        "origen": "Enchanting"
+      },
+      {
+        "id": 13968,
+        "origen": "Misión «¡Por la Horda!» · Cumbre de Roca Negra"
+      }
+    ],
+    "principal": [
+      {
+        "id": 279910,
+        "origen": "Misión «Cartografiar el camino»"
+      },
+      {
+        "id": 13052,
+        "origen": "Botín del mundo (se liga al equiparlo)"
+      },
+      {
+        "id": 274419,
+        "origen": "Vendedor · Dala Fairmaw (Monte Hyjal)"
+      },
+      {
+        "id": 18520,
+        "origen": "La Masacre · Rey Gordok"
+      }
+    ],
+    "secundaria": [
+      {
+        "id": 279259,
+        "origen": "Herrería"
+      },
+      {
+        "id": 280021,
+        "origen": "The Shaper's Terrace · Matriarca cuernoatroz"
+      },
+      {
+        "id": 12783,
+        "origen": "Herrería"
+      },
+      {
+        "id": 250618,
+        "origen": "Herrería"
+      }
+    ],
+    "distancia": [
+      {
+        "id": 279273,
+        "origen": "Ingeniería"
+      },
+      {
+        "id": 18323,
+        "origen": "La Masacre · Zevrim Pezuñahendida"
+      },
+      {
+        "id": 18388,
+        "origen": "La Masacre · Príncipe Tortheldrin"
+      },
+      {
+        "id": 12653,
+        "origen": "Cumbre de Roca Negra · Cazador de las Sombras Vosh'gajin"
+      }
+    ]
+  }
+}

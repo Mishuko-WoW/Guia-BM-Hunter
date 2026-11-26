@@ -1338,6 +1338,55 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 .bf-pagina .gn-cambio h4 .bf-obj { font: inherit; }
 .bf-pagina .gn-cambio p + p { margin-top: 4px; }
 .bf-table td { font-size: 17px; }
+
+/* Botón «más opciones» de cada ranura y su ficha (<dialog>) con las piezas de mejor a peor */
+.bf-ranura { position: relative; }
+.bf-ranura:has(.bf-mas) .bf-ranura__in { padding-right: 56px; }
+.bf-mas {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+  display: inline-flex; align-items: center; gap: 4px; min-width: 44px; height: 44px; padding: 0 8px; justify-content: center;
+  border: 0; border-radius: 8px; cursor: pointer;
+  font: 700 13px/1 var(--font-display); color: var(--brand-text);
+  background: color-mix(in srgb, var(--brand) 12%, var(--card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 45%, var(--border2));
+  transition: background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.bf-mas:hover, .bf-mas:focus-visible { background: color-mix(in srgb, var(--brand) 24%, var(--card)); box-shadow: inset 0 0 0 1px var(--brand); outline: none; }
+@media (min-width: 981px) {
+  .bf-col--der .bf-ranura:has(.bf-mas) .bf-ranura__in { padding-right: 8px; padding-left: 56px; }
+  .bf-col--der .bf-mas { right: auto; left: 8px; }
+}
+.bf-ficha {
+  width: min(460px, calc(100vw - 32px)); max-height: min(80vh, 640px); padding: 0; border: 0; color: var(--text);
+  background: linear-gradient(180deg, var(--bg3), var(--card)); box-shadow: inset 0 0 0 1px var(--border2), 0 20px 60px #000a;
+  border-top: 3px solid var(--gold); clip-path: var(--clip-card);
+}
+.bf-ficha::backdrop { background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(2px); }
+.bf-ficha__cab { display: grid; grid-template-columns: 36px minmax(0, 1fr) 44px; gap: 12px; align-items: center; padding: 14px 12px 12px 16px; border-bottom: 1px solid var(--border2); }
+.bf-ficha__cab img { border-radius: 6px; opacity: 0.85; }
+.bf-ficha__cab h4 { margin: 0; font: 800 19px/1.1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
+.bf-ficha__cab p { margin: 3px 0 0; font-size: 14.5px; color: var(--text2); }
+.bf-ficha__cerrar { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--text2); cursor: pointer; }
+.bf-ficha__cerrar:hover, .bf-ficha__cerrar:focus-visible { background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); outline: none; }
+.bf-ficha__lista { list-style: none; margin: 0; padding: 10px 12px 14px; display: grid; gap: 8px; }
+.bf-ficha__lista li {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 4px 10px; align-items: center;
+  padding: 8px 10px; background: color-mix(in srgb, var(--bg) 55%, transparent); box-shadow: inset 0 0 0 1px var(--border);
+}
+.bf-ficha__lista li.is-mejor { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 55%, var(--border2)); background: color-mix(in srgb, var(--brand) 8%, var(--card)); }
+.bf-ficha__n { font: 800 17px/1 var(--font-display); color: var(--text3); text-align: center; }
+.bf-ficha__lista li.is-mejor .bf-ficha__n { color: var(--brand); }
+.bf-ficha__obj { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; align-items: center; text-decoration: none; color: inherit; min-width: 0; }
+.bf-ficha__obj img { border-radius: 5px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--qc) 70%, transparent); }
+.bf-ficha__obj span { display: grid; gap: 2px; min-width: 0; }
+.bf-ficha__obj b { font: 700 16.5px/1.2 var(--font-display); color: var(--qc); overflow-wrap: anywhere; }
+.bf-ficha__obj em { font-style: normal; font-size: 14.5px; line-height: 1.3; color: var(--text2); }
+.bf-ficha__obj:hover b, .bf-ficha__obj:focus-visible b { text-decoration: underline; }
+.bf-ficha__tag { grid-column: 2; justify-self: start; font: 700 12.5px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; color: var(--text2); background: color-mix(in srgb, var(--text) 8%, transparent); }
+.bf-ficha__tag.is-mejor { color: var(--brand-text); background: color-mix(in srgb, var(--brand) 16%, transparent); }
+.bf-ficha__tag.is-alianza { color: var(--alianza); background: color-mix(in srgb, var(--alianza) 14%, transparent); }
+.bf-ficha__tag.is-horda { color: var(--horda); background: color-mix(in srgb, var(--horda) 14%, transparent); }
+.bf-otras { display: block; margin-top: 4px; font-size: 14.5px; color: var(--text2); }
+.bf-otras a { color: inherit; }
 @media (max-width: 600px) {
   .bf-table th, .bf-table td { padding: 10px; }
 }

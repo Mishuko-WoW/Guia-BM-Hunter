@@ -15,7 +15,7 @@
   ],
   "aviso": "**WoW Forever acaba de salir:** todo está sujeto a cambios y ajustes por parte de Blizzard. Lo que se refiere a nivel 60 (estadísticas exactas, BiS, encantamientos) es una estimación y lo iré confirmando según se juegue.",
   "cambios": [
-    { "hechizo": "Invocar halcón", "etiqueta": "Nuevo", "texto": "Talento de Bestias a nivel 25. El halcón ataca 18 s y puedes tener **2 a la vez**. Comparte reutilización (6 s) con [[Tiro Arcano]], escala con tu poder de ataque a distancia y **no tiene alcance mínimo**." },
+    { "hechizo": "Invocar halcón", "etiqueta": "Nuevo", "texto": "Talento de Bestias a nivel 25. El halcón ataca 18 s y puedes tener **2 a la vez**. Comparte reutilización (6 s) con [[Tiro Arcano]], escala con tu poder de ataque a distancia y **no tiene alcance mínimo**. Desde el 25-11 los halcones atacan a tu objetivo **aunque la mascota esté en pasivo**, y se van con **Retirar mascota** o con clic derecho en su icono bajo tu retrato." },
     { "hechizo": "Fuego enfocado", "etiqueta": "Nuevo", "texto": "+2% a todo tu daño y al de tu mascota mientras la mascota está activa." },
     { "hechizo": "Aspectos letales", "etiqueta": "Nuevo", "texto": "Con [[Aspecto del halcón]], cada [[Tiro automático]] puede darte un 30% de velocidad de ataque a distancia durante 12 s." },
     { "hechizo": "Afinar la puntería", "etiqueta": "Nuevo", "texto": "Talento de Puntería: el Intelecto te da poder de ataque 1 a 1." },
