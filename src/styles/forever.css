@@ -420,6 +420,9 @@
   margin: 0 0 12px; font: 700 15px/1 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--brand-text);
 }
 .rt-h3 { margin-top: 40px; }
+/* Gestión de maná: separación entre sus partes */
+.rt-mana > .rt-label { margin-top: 28px; }
+.rt-mana .rt-ladders { margin-bottom: 6px; }
 
 /* Tipos de paso: un color por tipo */
 .rt-t--previo { --t: var(--text3); }

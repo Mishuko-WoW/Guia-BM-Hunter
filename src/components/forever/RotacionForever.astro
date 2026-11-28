@@ -1,6 +1,6 @@
 ---
 // Pestaña Rotación (Forever): claves, antes del combate, prioridades de un objetivo y de área,
-// línea de tiempo del ciclo de 6 s, inicio del combate, cooldowns y utilidad.
+// línea de tiempo del ciclo de 6 s, inicio del combate, cooldowns, gestión de maná y utilidad.
 // Contenido: src/content/data/forever-rotacion.json (textos con mini-formato [[Hechizo]]).
 import data from '../../content/data/forever-rotacion.json';
 import { getSpell, foreverIcon, iconUrl } from '../../lib/spells';
@@ -14,6 +14,7 @@ const INDICE = [
   { id: 'rt-prioridad', texto: 'Prioridades' },
   { id: 'opener', texto: 'Inicio del combate' },
   { id: 'rt-cds', texto: 'Cooldowns' },
+  { id: 'rt-mana', texto: 'Gestión de maná' },
   { id: 'rt-utilidad', texto: 'Utilidad' },
 ];
 
@@ -189,6 +190,81 @@ const TIPOS: Record<string, string> = {
     ))}
     <span class="rt-join__chip rt-join__chip--plain">tus abalorios de uso</span>
   </div>
+
+  <!-- ─── Gestión de maná ─── -->
+  <h3 class="rt-h3" id="rt-mana">Gestión de maná: que llegue hasta el final</h3>
+  <section class="rt-mana">
+    <p class="rt-intro" set:html={md(data.mana.intro)} />
+    <div class="rt-keys">
+      {data.mana.claves.map((c, i) => (
+        <article class="rt-key" data-n={i + 1}>
+          <div class="rt-key__icon">
+            <img src={iconUrl(c.icono)} alt="" width="56" height="56" loading="lazy" />
+            <span class="rt-key__num">{i + 1}</span>
+          </div>
+          <h3 class="rt-key__title">{c.titulo}</h3>
+          <p set:html={md(c.texto)} />
+        </article>
+      ))}
+    </div>
+
+    <div class="rt-ladders">
+      <div class="rt-ladder">
+        <header class="rt-ladder__head">
+          <span class="rt-ladder__title">{data.mana.recortar.titulo}</span>
+          <span class="rt-ladder__sub">{data.mana.recortar.sub}</span>
+        </header>
+        <ol class="rt-steps">
+          {(data.mana.recortar.pasos as Paso[]).map((p, n) => (
+            <li class={`rt-step rt-t--${p.tipo}`}>
+              <span class="rt-step__num">{n + 1}</span>
+              <img class="rt-step__icon" src={icono(p)} alt="" width="48" height="48" loading="lazy" {...tip(p.hechizo)} />
+              <div class="rt-step__body">
+                <div class="rt-step__top">
+                  <b class="rt-step__name">{p.hechizo}</b>
+                  <span class={`rt-chip rt-t--${p.tipo}`}>{p.cuando}</span>
+                </div>
+                <p set:html={md(p.porque)} />
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+
+    <h4 class="rt-label">Cuándo gastar y cuándo ahorrar</h4>
+    <div class="rt-utils">
+      {data.mana.consejos.map((c) => (
+        <div class="rt-util">
+          {c.hechizo
+            ? <img src={foreverIcon(c.hechizo)} alt="" width="44" height="44" loading="lazy" {...tip(c.hechizo)} />
+            : <img src={iconUrl(c.icono!)} alt="" width="44" height="44" loading="lazy" />}
+          <div>
+            <b>{c.titulo}</b>
+            <p set:html={md(c.texto)} />
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <h4 class="rt-label">Consumibles de maná para banda</h4>
+    <div class="rt-cds">
+      {data.mana.consumibles.map((c) => (
+        <article class="rt-cd">
+          <header class="rt-cd__head">
+            <img src={iconUrl(c.icono)} alt="" width="64" height="64" loading="lazy" />
+            <h4>{c.nombre}</h4>
+          </header>
+          <dl class="rt-cd__stats">
+            {c.datos.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+          <p set:html={md(c.texto)} />
+        </article>
+      ))}
+    </div>
+
+    <div class="box box-tip rt-aviso"><div class="box-title">Por qué la build no lleva Eficacia</div><Fragment set:html={md(data.mana.aviso)} /></div>
+  </section>
 
   <!-- ─── Utilidad ─── -->
   <h3 class="rt-h3" id="rt-utilidad">Utilidad: según lo que pida el combate</h3>

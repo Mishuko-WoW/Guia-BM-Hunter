@@ -17,6 +17,10 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 ---
 
+## 2026-11-28 — Forever Rotación: apartado «Gestión de maná» (PRUEBA, rama claude/zen-newton-ggbr0v)
+- Nuevo bloque `mana` en `forever-rotacion.json` (intro, 3 claves, orden para recortar si vas justo, cuándo gastar/ahorrar, consumibles y aviso Afinar la puntería frente a Eficacia), pintado en `RotacionForever.astro` entre Cooldowns y Utilidad, con entrada «Gestión de maná» en el índice (`#rt-mana`). Reutiliza los estilos `rt-*`; solo dos reglas de separación nuevas en `forever.css`.
+- Pendiente de confirmar en el juego: nombres es-ES de los consumibles y que Bendición de sabiduría y Tótem de fuente de maná regeneren mientras se dispara. Sin entrada en `changelog.json` hasta el visto bueno de Mishuko.
+
 ## 2026-11-26 — BiS de Forever: ficha de «otras opciones» centrada
 - `.bf-ficha` (`forever.css`): `position: fixed; inset: 0; margin: auto; height: fit-content`. El reseteo global de márgenes quitaba el `margin: auto` del `<dialog>` y la ficha salía arriba a la izquierda.
 

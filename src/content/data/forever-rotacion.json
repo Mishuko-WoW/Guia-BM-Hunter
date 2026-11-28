@@ -153,6 +153,35 @@
     { "hechizo": "Iracundia", "nota": "Trol" },
     { "hechizo": "Luz de Elune", "nota": "Elfo de la noche" }
   ],
+  "mana": {
+    "intro": "Aquí no hay enfoque: el maná es una **reserva para toda la pelea**. Si pulsas todo a reutilización te quedas seco en 2 o 3 ciclos. Jugar bien el BM es repartir ese maná para que **llegue hasta el final del jefe**.",
+    "claves": [
+      { "icono": "ability_whirlwind", "titulo": "Lo gratis pega mucho", "texto": "[[Tiro automático]] y tu mascota **no cuestan maná** y siguen pegando aunque estés a 0. Sin maná bajas de daño, pero no te quedas parado." },
+      { "icono": "ability_hunter_animalhandler", "titulo": "Halcón y Arcano, lo más caro", "texto": "[[Invocar halcón]] y [[Tiro Arcano]] cuestan un **11 % de tu maná base** cada uno, en todos los rangos: bajar de rango no ahorra nada. Son los dos botones que más pulsas." },
+      { "icono": "spell_nature_abolishmagic", "titulo": "Cómo recuperas", "texto": "Con [[Disciplina de bestias]] 2/2, el **50 % de tu regeneración** sigue mientras disparas. Si pasas **5 s sin lanzar nada**, recuperas al 100 %." }
+    ],
+    "recortar": {
+      "titulo": "Si vas justo, quita en este orden",
+      "sub": "De lo primero a lo último",
+      "pasos": [
+        { "hechizo": "Tiro Arcano", "tipo": "condicion", "cuando": "Lo primero que se va", "porque": "Cuesta lo mismo que un halcón, pero es **un solo golpe**; el halcón pega durante 18 s." },
+        { "hechizo": "Aguijón de serpiente", "tipo": "situacional", "cuando": "Solo si el objetivo aguanta", "porque": "Si el enemigo no va a vivir casi los **15 s** enteros, no lo pongas. En adds que mueren rápido, nunca." },
+        { "hechizo": "Invocar halcón", "tipo": "mantener", "cuando": "Lo último que recortas", "porque": "Es daño extra de mascota durante 18 s. Junto con [[Tiro de puntería]], es lo último que dejas de usar." }
+      ]
+    },
+    "consejos": [
+      { "hechizo": "Ira de bestias", "titulo": "Gasta sin miedo en el pico de daño", "texto": "En el pull y con [[Ira de bestias]] + [[Fuego rápido]] cada disparo rinde más: ahí no ahorres. Ahorra en los tramos flojos." },
+      { "hechizo": "Tiro Arcano", "titulo": "Vacía el maná al final", "texto": "El maná que te sobra cuando muere el jefe no sirve de nada. Si quedan unos 20 s y vas sobrado, vuelve a meter [[Tiro Arcano]] en cada hueco." },
+      { "hechizo": "Disciplina de bestias", "titulo": "Para cuando no puedas disparar", "texto": "En un cambio de fase, un transporte o con el jefe inmune, **5 s sin pulsar nada** y recuperas maná al máximo." },
+      { "icono": "spell_holy_sealofwisdom", "titulo": "Pide ayuda a la banda", "texto": "**Bendición de sabiduría** de los paladines y **Tótem de fuente de maná** de los chamanes: regeneran también mientras disparas." },
+      { "hechizo": "Afinar la puntería", "titulo": "El Intelecto vale doble", "texto": "Con [[Afinar la puntería]] cada punto de Intelecto te da poder de ataque **y** maná." }
+    ],
+    "consumibles": [
+      { "icono": "inv_potion_76", "nombre": "Poción de maná excelente", "datos": [["Reutilización", "2 min, compartida con todas las pociones"]], "texto": "Tómala cuando te falte **más maná del que devuelve**, no antes. En peleas largas puedes usarla dos veces." },
+      { "icono": "inv_misc_rune_04", "nombre": "Runa demoníaca o Runa oscura", "datos": [["Reutilización", "Propia, aparte de las pociones"], ["Coste", "Vida"]], "texto": "Úsala después de la poción: como no comparten reutilización, en la misma pelea tienes las dos. Cuesta vida: no la tomes si vas bajo o el jefe pega fuerte a toda la banda." }
+    ],
+    "aviso": "En Puntería, la build coge [[Afinar la puntería]] y no [[Eficacia]] (15 % menos de coste). Se cambia ahorro de maná por daño: por eso **los consumibles de maná son obligatorios en banda**."
+  },
   "utilidad": [
     { "hechizo": "Disparo tranquilizante", "texto": "Quita el **frenesí** a un enemigo. Úsalo cuando te lo pida la banda: puede salvar al tanque." },
     { "hechizo": "Intimidación", "texto": "Aturde 3 s y genera mucha amenaza a tu mascota. Si no hace falta el aturdimiento, úsala igual: es un pequeño extra de daño." },
