@@ -15,7 +15,7 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 - Recalcula arriba: DPS estimado = DPS simulado + la diferencia de cada pieza cambiada (aproximado: cada cambio se simuló por separado). Golpe = suma del golpe de las piezas (`golpeDe`, de las stats de la sim) + 2 % si llevas los dos de demosaurio. Avisa si pasas del 8 %.
 - El título pasa a «Tu BiS personalizado» con «Volver al BiS simulado». Se guarda por variante en localStorage `bf-mio` ({variante: {ranura: id}}). El panel de raid no participa.
 - Bonificaciones de conjunto dinámicas: cada conjunto lleva sus piezas (`data-bf-conj`, por el nombre del conjunto en la sim; JcJ incluye Horda y Alianza) y cuántas hacen falta (`data-min`). Se encienden o apagan según lo que lleves en la ventana («No activa · llevas 1 de 2»).
-- Resaltados dorados de la ranura cambiada, el resumen personalizado y la barra al 100 %: sin `clip-path` (borde redondeado), para que el borde no deje huecos en las esquinas cortadas.
+- Resaltados dorados de la ranura cambiada, el resumen personalizado y la barra al 100 %: conservan las esquinas cortadas (`--clip-card`) y el borde las sigue. Un `::after` pinta el borde recto (box-shadow) y las dos diagonales con un degradado del tamaño de `--cut` (variable `--borde`).
 - Siete objetos nuevos de Forever siguen en inglés (Wowhead aún no los traduce, p. ej. Beastslayer's Trident).
 
 ## 2026-12-06 (5.ª revisión) — Forever BiS: «ya la tengo» y barra de progreso
