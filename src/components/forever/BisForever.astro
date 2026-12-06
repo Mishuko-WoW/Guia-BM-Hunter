@@ -53,6 +53,23 @@ type SimVar = {
 };
 const S = sims as unknown as { fecha: string; porDefecto: string; variantes: Record<string, SimVar>; objetos: Record<string, SimObj> };
 const SO = (id: number) => S.objetos[id];
+// Piezas de cada conjunto (por el nombre del conjunto en los datos de la sim) y cuántas hacen falta para el bonus,
+// para encender o apagar las bonificaciones según lo que lleves en la ventana (también en el BiS personalizado)
+const piezasDe = (...sets: string[]) => Object.entries(S.objetos).filter(([, o]) => sets.includes((o as { conjunto?: string }).conjunto ?? '')).map(([id]) => id);
+const conjDe = (nombre: string) => {
+  const ids = /demosaurio/i.test(nombre) ? piezasDe('Devilsaur Armor')
+    : /maestro de bestias/i.test(nombre) ? piezasDe('Beastmaster Armor')
+    : /JcJ/i.test(nombre) ? piezasDe("Champion's Pursuit", "Lieutenant Commander's Pursuit") : [];
+  const min = Number((nombre.match(/\((\d) piezas\)/) || [])[1] || 2);
+  return { 'data-bf-conj': ids.join(' '), 'data-min': min };
+};
+// % de golpe que da un objeto (para recalcular el golpe del BiS personalizado). El conjunto de demosaurio suma +2 %.
+const golpeDe = (id?: number) => (id ? (SO(id)?.stats ?? []) : []).reduce((t: number, s: string) => {
+  const m = s.match(/chance to hit by ([\d.]+)%/);
+  return t + (m ? Number(m[1]) : 0);
+}, 0);
+// Ranuras que no cuentan para el progreso del BiS (se gastan o no son equipo)
+const NO_CUENTA = new Set(['municion', 'carcaj', 'secundaria']);
 // Por qué de cada pieza, escrito a mano: `corto` en la ficha de la ventana, `largo` en «Opciones de cada ranura»
 const PORQUE = (data as unknown as { porque: Record<string, { corto: string; largo: string }> }).porque;
 const ETIQUETA_VAR: Record<string, string> = { 'max-lanza': 'Máximo · exaltado con Lanza Negra o Theramore', 'max-av': 'Máximo · exaltado en el Valle de Alterac', barato: 'Barato' };
@@ -165,13 +182,14 @@ const INDICE = [
     </div>
 
     {variantes.map((v) => (
-      <div class="bf-fase-panel" data-bf-panel={v.id} hidden={v.id !== defecto}>
+      <div class="bf-fase-panel" data-bf-panel={v.id} hidden={v.id !== defecto} data-dps={v.dps} data-etiqueta={v.etiqueta}>
         <div class="bf-resumen">
-          <div class="bf-resumen__dato"><b>{v.dps}</b><span>DPS simulado</span></div>
-          <div class="bf-resumen__dato"><b>{v.golpe ? `${v.golpe.replace('.', ',')} %` : '—'}</b><span>de golpe (tope 8 %)</span></div>
+          <div class="bf-resumen__dato"><b data-bf-dps>{v.dps}</b><span data-bf-dps-txt>DPS simulado</span></div>
+          <div class="bf-resumen__dato"><b data-bf-golpe>{v.golpe ? `${v.golpe.replace('.', ',')} %` : '—'}</b><span>de golpe (tope 8 %)</span></div>
           <div class="bf-resumen__txt">
-            <b>{v.etiqueta}</b>
-            <span>Simulado el {fechaSim} contra un jefe de nivel 63, ya con los nerfeos del 4 de diciembre.</span>
+            <b data-bf-titulo>{v.etiqueta}</b>
+            <span data-bf-sub data-orig={`Simulado el ${fechaSim} contra un jefe de nivel 63, ya con los nerfeos del 4 de diciembre.`}>Simulado el {fechaSim} contra un jefe de nivel 63, ya con los nerfeos del 4 de diciembre.</span>
+            <button type="button" class="bf-volver" data-bf-volver hidden>Volver al BiS simulado</button>
           </div>
           <a class="bf-sim" href={v.sim} target="_blank" rel="noopener">Ver la simulación en wowsims</a>
           <details class="bf-golpe">
@@ -179,6 +197,24 @@ const INDICE = [
             <p set:html={md(data.golpeNota)} />
           </details>
         </div>
+        {(() => {
+          // Progreso del BiS: cuenta las ranuras con pieza que se pueden marcar (la munición y el carcaj no cuentan)
+          const total = v.ranuras.filter((r) => r.o && !NO_CUENTA.has(r.id)).length;
+          return (
+            <div class="bf-prog" data-bf-prog data-total={total}>
+              <div class="bf-prog__cab">
+                <b class="bf-prog__titulo">Tu progreso del BiS</b>
+                <span class="bf-prog__rango" data-bf-prog-rango>Pobre</span>
+                <span class="bf-prog__n"><b data-bf-prog-n>0</b> / {total} · <span data-bf-prog-pc>0</span> %</span>
+                <button type="button" class="bf-prog__borrar" data-bf-prog-borrar hidden>Borrar marcas</button>
+              </div>
+              <div class="bf-prog__barra" role="progressbar" aria-label="Piezas del BiS que ya tienes" aria-valuemin="0" aria-valuemax={total} aria-valuenow="0">
+                <span data-bf-prog-relleno></span>
+              </div>
+              <p class="bf-prog__ayuda">Pulsa el círculo de cada pieza cuando la consigas (la munición no cuenta). Se guarda en este navegador.</p>
+            </div>
+          );
+        })()}
         <div class="bf-pj">
           {['izq', 'der', 'armas'].map((l) => (
             <ul class:list={['bf-col', `bf-col--${l}`]} aria-label={l === 'armas' ? 'Armas y munición' : l === 'izq' ? 'Armadura (1)' : 'Armadura (2) y accesorios'}>
@@ -187,7 +223,7 @@ const INDICE = [
                 const Tag = r.o ? 'a' : 'div';
                 const fid = `bf-op-${v.id}-${r.id}`;
                 return (
-                  <li class:list={['bf-ranura', r.o ? `q${r.o.calidad}` : 'is-vacia', { 'is-bloqueada': bloqueada }]} data-bf-ranura={r.id}>
+                  <li class:list={['bf-ranura', r.o ? `q${r.o.calidad}` : 'is-vacia', { 'is-bloqueada': bloqueada }]} data-bf-ranura={r.id} data-id={r.idObj} data-golpe={golpeDe(r.idObj)}>
                     <Tag class="bf-ranura__in" {...(r.o ? { href: url(r.idObj!), target: '_blank', rel: 'noopener', 'data-wh-icon-added': 'true' } : {})}>
                       <span class="bf-ranura__icono">
                         <img src={iconUrl(r.o ? r.o.icono : r.icono)} alt="" width="52" height="52" loading="lazy" />
@@ -198,6 +234,11 @@ const INDICE = [
                         {r.o && r.origenCorto && <em title={r.origen}>{r.origenCorto}</em>}
                       </span>
                     </Tag>
+                    {r.o && !NO_CUENTA.has(r.id) && (
+                      <button type="button" class="bf-tengo" data-bf-tengo={r.idObj} aria-pressed="false" aria-label={`Ya tengo ${r.o.nombre}`} title="Marcar como conseguida">
+                        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      </button>
+                    )}
                     {r.o && r.opciones.length > 0 && (
                       <>
                         <button type="button" class="bf-mas" data-bf-abrir={fid} aria-haspopup="dialog" aria-label={`Ver más opciones para ${r.label}`} title="Más opciones">
@@ -209,7 +250,7 @@ const INDICE = [
                             <img src={iconUrl(r.icono)} alt="" width="36" height="36" loading="lazy" />
                             <div>
                               <h4 id={`${fid}-t`}>{r.label}</h4>
-                              <p>Diferencia de DPS frente a la pieza elegida</p>
+                              <p>Diferencia de DPS frente a la pieza simulada. Pulsa «Ponérmela» para probarla en tu BiS.</p>
                             </div>
                             <button type="button" class="bf-ficha__cerrar" data-bf-cerrar aria-label="Cerrar">
                               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
@@ -218,7 +259,9 @@ const INDICE = [
                           {r.porque && <p class="bf-ficha__porque"><b>Por qué esta pieza:</b> <span set:html={md(r.porque)} /></p>}
                           <ol class="bf-ficha__lista">
                             {[{ id: r.idObj!, o: r.o, origen: r.origen, dps: 0, mejor: true }, ...r.opciones.map((a) => ({ id: a.id, o: a.o, origen: a.so?.origen ?? '', dps: a.dps, mejor: false }))].map((a, n) => (
-                              <li class:list={[`q${a.o.calidad}`, { 'is-mejor': a.mejor }]}>
+                              <li class:list={[`q${a.o.calidad}`, { 'is-mejor': a.mejor, 'is-puesta': a.mejor }]}
+                                data-bf-op={a.id} data-dps={a.dps} data-golpe={golpeDe(a.id)} data-nombre={a.o.nombre} data-calidad={a.o.calidad}
+                                data-icono={iconUrl(a.o.icono)} data-origen={a.origen} data-corto={corto(a.origen)}>
                                 <span class="bf-ficha__n">{n + 1}</span>
                                 <a class="bf-ficha__obj" href={url(a.id)} target="_blank" rel="noopener" data-wh-icon-added="true">
                                   <img src={iconUrl(a.o.icono)} alt="" width="40" height="40" loading="lazy" />
@@ -227,9 +270,12 @@ const INDICE = [
                                     {a.origen && <em set:html={md(a.origen)} />}
                                   </span>
                                 </a>
-                                {a.mejor
-                                  ? <span class="bf-ficha__tag is-mejor">Elegida</span>
-                                  : <span class:list={['bf-ficha__tag', 'bf-delta', a.dps > 0 ? 'is-mas' : 'is-menos']}>{dpsTxt(a.dps)} DPS</span>}
+                                <div class="bf-ficha__pie">
+                                  {a.mejor
+                                    ? <span class="bf-ficha__tag is-mejor">La de la simulación</span>
+                                    : <span class:list={['bf-ficha__tag', 'bf-delta', a.dps > 0 ? 'is-mas' : 'is-menos']}>{dpsTxt(a.dps)} DPS</span>}
+                                  <button type="button" class="bf-usar" data-bf-usar aria-label={`Ponerme ${a.o.nombre}`}><span class="bf-usar__si">Ponérmela</span><span class="bf-usar__no">Puesta</span></button>
+                                </div>
                               </li>
                             ))}
                           </ol>
@@ -260,18 +306,18 @@ const INDICE = [
           <summary>Bonificaciones de conjunto</summary>
           <div class="bf-conj__in">
             <!-- Solo el de demosaurio está activo en el BiS; los demás se atenúan para que nadie crea que también los lleva -->
-            <div class="bf-conj__item is-activo">
+            <div class="bf-conj__item is-activo" {...conjDe('Armadura de demosaurio (2 piezas)')} data-off="No activa · te falta una pieza">
               <img src={iconUrl('inv_pants_wolf')} alt="" width="40" height="40" loading="lazy" />
               <div>
-                <h4>Armadura de demosaurio <span class="bf-conj__estado is-on">Activa en este BiS</span></h4>
+                <h4>Armadura de demosaurio <span class="bf-conj__estado is-on" data-bf-conj-estado>Activa en este BiS</span></h4>
                 <p set:html={md(data.conjuntoDemosaurio)} />
               </div>
             </div>
             {v.conjuntos.map((c) => (
-              <div class="bf-conj__item is-inactivo">
+              <div class="bf-conj__item is-inactivo" {...conjDe(c.nombre)} data-off={`No activa · ${dpsTxt(c.dps)} DPS`}>
                 <img src={iconUrl(pieza(c.piezas[0].id, 'conjunto').icono)} alt="" width="40" height="40" loading="lazy" />
                 <div>
-                  <h4>{c.nombre} <span class="bf-conj__estado">No activa · {dpsTxt(c.dps)} DPS</span></h4>
+                  <h4>{c.nombre} <span class="bf-conj__estado" data-bf-conj-estado>No activa · {dpsTxt(c.dps)} DPS</span></h4>
                   <p>{c.bonus} <em>{c.donde}.</em></p>
                 </div>
               </div>
@@ -414,6 +460,141 @@ const INDICE = [
       raiz.querySelectorAll('dialog.bf-ficha').forEach((d) => {
         d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-bf-cerrar]')) d.close(); });
       });
+
+      // BiS personalizado: en la ficha de cada ranura, «Ponérmela» cambia la pieza en la ventana y recalcula el DPS
+      // (DPS simulado + la diferencia de cada pieza cambiada; aproximado, porque cada cambio se simuló por separado)
+      // y el golpe (suma de las piezas + 2 % si llevas los dos de demosaurio). Se guarda en localStorage `bf-mio`.
+      const CLAVE_MIO = 'bf-mio';
+      let mio = {};
+      try { mio = JSON.parse(localStorage.getItem(CLAVE_MIO) || '{}') || {}; } catch (e) { /* sin localStorage */ }
+      const coma = (n, d = 1) => n.toFixed(d).replace('.', ',');
+      const ponerPieza = (li, fila) => {
+        const f = fila.dataset;
+        li.className = li.className.replace(/\bq\d\b/, 'q' + f.calidad);
+        li.dataset.id = f.bfOp;
+        li.dataset.golpe = f.golpe;
+        li.dataset.dps = f.dps;
+        const a = li.querySelector('.bf-ranura__in');
+        if (a) a.href = 'https://www.wowhead.com/forever/es/item=' + f.bfOp;
+        const img = li.querySelector('.bf-ranura__icono img');
+        if (img) img.src = f.icono;
+        const b = li.querySelector('.bf-ranura__txt b');
+        if (b) b.textContent = f.nombre;
+        const em = li.querySelector('.bf-ranura__txt em');
+        if (em) { em.textContent = f.corto; em.title = f.origen; }
+        const tengoBtn = li.querySelector('[data-bf-tengo]');
+        if (tengoBtn) { tengoBtn.dataset.bfTengo = f.bfOp; tengoBtn.setAttribute('aria-label', 'Ya tengo ' + f.nombre); }
+        li.classList.toggle('is-cambiada', !fila.classList.contains('is-mejor'));
+        li.querySelectorAll('[data-bf-op]').forEach((x) => x.classList.toggle('is-puesta', x === fila));
+      };
+      const recalcular = (p) => {
+        if (!p.querySelector('[data-bf-dps]')) return;
+        const lis = [...p.querySelectorAll('.bf-pj [data-bf-ranura][data-id]')];
+        const cambios = lis.filter((li) => li.classList.contains('is-cambiada'));
+        const dps = Number(p.dataset.dps) + cambios.reduce((t, li) => t + Number(li.dataset.dps || 0), 0);
+        const ids = new Set(lis.map((li) => li.dataset.id));
+        const golpe = lis.reduce((t, li) => t + Number(li.dataset.golpe || 0), 0) + (ids.has('15062') && ids.has('15063') ? 2 : 0);
+        const dif = dps - Number(p.dataset.dps);
+        p.querySelector('[data-bf-dps]').textContent = cambios.length ? '≈ ' + Math.round(dps) : p.dataset.dps;
+        p.querySelector('[data-bf-dps-txt]').textContent = cambios.length ? `DPS estimado (${dif > 0 ? '+' : ''}${coma(dif)})` : 'DPS simulado';
+        const g = p.querySelector('[data-bf-golpe]');
+        g.textContent = coma(golpe, golpe % 1 ? 1 : 0) + ' %';
+        g.classList.toggle('is-pasado', golpe > 8);
+        p.querySelector('[data-bf-titulo]').textContent = cambios.length ? 'Tu BiS personalizado' : p.dataset.etiqueta;
+        const sub = p.querySelector('[data-bf-sub]');
+        sub.textContent = cambios.length
+          ? `${p.dataset.etiqueta} con ${cambios.length} ${cambios.length === 1 ? 'cambio' : 'cambios'}. DPS aproximado: cada pieza se simuló por separado.${golpe > 8 ? ' Te pasas del 8 % de golpe: lo que sobra no sirve contra jefes.' : ''}`
+          : sub.dataset.orig;
+        p.querySelector('[data-bf-volver]').hidden = !cambios.length;
+        // Bonificaciones de conjunto: se encienden o apagan según las piezas que lleves
+        p.querySelectorAll('[data-bf-conj]').forEach((c) => {
+          const n = c.dataset.bfConj.split(' ').filter((id) => ids.has(id)).length;
+          const min = Number(c.dataset.min);
+          const on = n >= min;
+          c.classList.toggle('is-activo', on);
+          c.classList.toggle('is-inactivo', !on);
+          const est = c.querySelector('[data-bf-conj-estado]');
+          est.classList.toggle('is-on', on);
+          est.textContent = on ? (cambios.length ? 'Activa en tu BiS' : 'Activa en este BiS')
+            : n > 0 && cambios.length ? `No activa · llevas ${n} de ${min}` : c.dataset.off;
+        });
+        p.classList.toggle('is-personal', cambios.length > 0);
+      };
+      const guardarMio = () => { try { localStorage.setItem(CLAVE_MIO, JSON.stringify(mio)); } catch (e) { /* sin localStorage */ } };
+      raiz.querySelectorAll('[data-bf-usar]').forEach((b) => b.addEventListener('click', () => {
+        const fila = b.closest('[data-bf-op]');
+        const li = b.closest('[data-bf-ranura]');
+        const p = b.closest('[data-bf-panel]');
+        ponerPieza(li, fila);
+        const v = p.dataset.bfPanel, r = li.dataset.bfRanura;
+        mio[v] = mio[v] || {};
+        if (fila.classList.contains('is-mejor')) delete mio[v][r]; else mio[v][r] = fila.dataset.bfOp;
+        if (!Object.keys(mio[v]).length) delete mio[v];
+        guardarMio(); recalcular(p);
+        if (typeof actualizar === 'function') actualizar();
+        b.closest('dialog')?.close();
+      }));
+      raiz.querySelectorAll('[data-bf-volver]').forEach((b) => b.addEventListener('click', () => {
+        const p = b.closest('[data-bf-panel]');
+        p.querySelectorAll('.bf-pj [data-bf-ranura]').forEach((li) => {
+          const orig = li.querySelector('[data-bf-op].is-mejor');
+          if (orig) ponerPieza(li, orig);
+        });
+        delete mio[p.dataset.bfPanel];
+        guardarMio(); recalcular(p);
+        if (typeof actualizar === 'function') actualizar();
+      }));
+      // Al entrar: lo que el visitante dejó puesto la última vez
+      raiz.querySelectorAll('[data-bf-panel]').forEach((p) => {
+        const elegido = mio[p.dataset.bfPanel] || {};
+        Object.entries(elegido).forEach(([r, id]) => {
+          const li = p.querySelector(`.bf-pj [data-bf-ranura="${r}"]`);
+          const fila = li?.querySelector(`[data-bf-op="${id}"]`);
+          if (fila) ponerPieza(li, fila);
+        });
+        if (p.querySelector('[data-bf-dps]')) recalcular(p); // el panel de raid no tiene simulación
+      });
+
+      // «Ya la tengo»: se guarda por objeto en este navegador (localStorage `bf-tengo`), así una pieza que sale en
+      // varias variantes cuenta en todas. La barra cambia de color por tramos, como la calidad de los objetos.
+      const CLAVE = 'bf-tengo';
+      const RANGOS = [[100, 'dorado', 'BiS completo'], [75, 'epico', 'Épico'], [50, 'raro', 'Raro'], [25, 'poco-comun', 'Poco común'], [0, 'pobre', 'Pobre']];
+      let tengo = new Set();
+      try { tengo = new Set(JSON.parse(localStorage.getItem(CLAVE) || '[]')); } catch (e) { /* sin localStorage */ }
+      function actualizar() {
+        raiz.querySelectorAll('[data-bf-tengo]').forEach((b) => {
+          const on = tengo.has(b.dataset.bfTengo);
+          b.setAttribute('aria-pressed', String(on));
+          b.closest('.bf-ranura')?.classList.toggle('is-tengo', on);
+        });
+        raiz.querySelectorAll('[data-bf-panel]').forEach((p) => {
+          const prog = p.querySelector('[data-bf-prog]');
+          if (!prog) return;
+          const total = Number(prog.dataset.total) || 1;
+          const n = [...p.querySelectorAll('[data-bf-tengo]')].filter((b) => tengo.has(b.dataset.bfTengo)).length;
+          const pc = Math.round((n / total) * 100);
+          const [, clase, nombre] = RANGOS.find(([min]) => pc >= min);
+          prog.dataset.rango = clase;
+          prog.querySelector('[data-bf-prog-n]').textContent = n;
+          prog.querySelector('[data-bf-prog-pc]').textContent = pc;
+          prog.querySelector('[data-bf-prog-rango]').textContent = nombre;
+          prog.querySelector('[data-bf-prog-relleno]').style.width = pc + '%';
+          prog.querySelector('[role=progressbar]').setAttribute('aria-valuenow', String(n));
+          prog.querySelector('[data-bf-prog-borrar]').hidden = n === 0;
+        });
+      }
+      const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify([...tengo])); } catch (e) { /* sin localStorage */ } };
+      raiz.querySelectorAll('[data-bf-tengo]').forEach((b) => b.addEventListener('click', () => {
+        const id = b.dataset.bfTengo;
+        tengo.has(id) ? tengo.delete(id) : tengo.add(id);
+        guardar(); actualizar();
+      }));
+      raiz.querySelectorAll('[data-bf-prog-borrar]').forEach((b) => b.addEventListener('click', () => {
+        // solo borra las piezas de la variante que estás viendo
+        b.closest('[data-bf-panel]').querySelectorAll('[data-bf-tengo]').forEach((x) => tengo.delete(x.dataset.bfTengo));
+        guardar(); actualizar();
+      }));
+      actualizar();
     })();
   </script>
 

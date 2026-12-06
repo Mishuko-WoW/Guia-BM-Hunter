@@ -2,6 +2,20 @@
   {
     "fecha": "2026-12-06",
     "version": "forever",
+    "pestana": "bis",
+    "texto": "Prueba otras piezas en tu BiS: pulsa «Ponérmela» y verás el DPS y el golpe estimados en",
+    "enlace": "BiS y Consumibles"
+  },
+  {
+    "fecha": "2026-12-06",
+    "version": "forever",
+    "pestana": "bis",
+    "texto": "Marca las piezas del BiS que ya tienes y mira tu progreso (se guarda en tu navegador) en",
+    "enlace": "BiS y Consumibles"
+  },
+  {
+    "fecha": "2026-12-06",
+    "version": "forever",
     "pestana": "mecanicas",
     "texto": "Nerfeo del Cazador del 4 de diciembre: qué afecta al BM, en",
     "enlace": "General"

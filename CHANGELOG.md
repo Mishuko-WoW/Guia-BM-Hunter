@@ -9,6 +9,22 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 ---
 
+## 2026-12-06 (6.ª revisión) — Forever BiS: BiS personalizado con DPS estimado
+
+- `BisForever.astro`: cada fila de la ficha de opciones lleva «Ponérmela» (`data-bf-usar`; datos en `data-bf-op`, `data-dps`, `data-golpe`, nombre, icono, origen). Al pulsarla, la pieza se pone en la ventana (icono, nombre, calidad, origen, enlace y marca de «ya la tengo») y la ranura queda marcada «· tu elección».
+- Recalcula arriba: DPS estimado = DPS simulado + la diferencia de cada pieza cambiada (aproximado: cada cambio se simuló por separado). Golpe = suma del golpe de las piezas (`golpeDe`, de las stats de la sim) + 2 % si llevas los dos de demosaurio. Avisa si pasas del 8 %.
+- El título pasa a «Tu BiS personalizado» con «Volver al BiS simulado». Se guarda por variante en localStorage `bf-mio` ({variante: {ranura: id}}). El panel de raid no participa.
+- Bonificaciones de conjunto dinámicas: cada conjunto lleva sus piezas (`data-bf-conj`, por el nombre del conjunto en la sim; JcJ incluye Horda y Alianza) y cuántas hacen falta (`data-min`). Se encienden o apagan según lo que lleves en la ventana («No activa · llevas 1 de 2»).
+- Resaltados dorados de la ranura cambiada, el resumen personalizado y la barra al 100 %: sin `clip-path` (borde redondeado), para que el borde no deje huecos en las esquinas cortadas.
+- Siete objetos nuevos de Forever siguen en inglés (Wowhead aún no los traduce, p. ej. Beastslayer's Trident).
+
+## 2026-12-06 (5.ª revisión) — Forever BiS: «ya la tengo» y barra de progreso
+
+- `BisForever.astro`: botón redondo en la esquina del icono de cada pieza (`.bf-tengo`, `data-bf-tengo` = id del objeto) y barra de progreso encima de la ventana (`.bf-prog`): «N / total · %», rango y «Borrar marcas» (solo borra la variante que se ve). No cuentan munición, carcaj ni mano secundaria (`NO_CUENTA`): 16 piezas.
+- Se guarda por objeto en localStorage `bf-tengo` (array de ids): una pieza compartida entre variantes cuenta en todas.
+- Color por tramos, como la calidad de los objetos: 0-24 % gris (Pobre), 25-49 verde (Poco común), 50-74 azul (Raro), 75-99 morado (Épico), 100 dorado (BiS completo). Nuevos tokens `--q-pobre` y `--q-dorado`.
+- changelog.json: entrada para el visitante.
+
 ## 2026-12-06 (4.ª revisión) — Forever BiS: conjuntos activos/inactivos y por qué 7 % de golpe
 
 - `BisForever.astro` + `forever.css`: en «Bonificaciones de conjunto», el de demosaurio sale resaltado («Activa en este BiS») y los demás atenuados en gris («No activa · −X DPS»). Quitada la línea «En lugar de: …».

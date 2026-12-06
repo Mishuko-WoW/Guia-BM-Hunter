@@ -1907,3 +1907,56 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 .bf-ranura__txt em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .bf-ranura__txt b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .st-golpe-nota { color: var(--text3); font-size: 14.5px; }
+
+/* ═══ BIS: «ya la tengo» y barra de progreso (BisForever.astro) ═══ */
+.bf-prog { --pc: var(--q-pobre); display: grid; gap: 8px; margin: 0 0 12px; padding: 12px 16px; background: var(--card); clip-path: var(--clip-card); box-shadow: inset 0 0 0 1px var(--border2); }
+.bf-prog[data-rango='poco-comun'] { --pc: var(--q-poco-comun); }
+.bf-prog[data-rango='raro'] { --pc: var(--q-raro); }
+.bf-prog[data-rango='epico'] { --pc: var(--q-epico); }
+.bf-prog[data-rango='dorado'] { --pc: var(--q-dorado); clip-path: none; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--q-dorado), 0 0 22px color-mix(in srgb, var(--q-dorado) 30%, transparent); }
+.bf-prog__cab { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.bf-prog__titulo { font: 800 15px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+.bf-prog__rango { padding: 3px 9px; border-radius: 999px; font: 700 12.5px/1.3 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--pc); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pc) 60%, transparent); transition: color var(--t-fast) var(--ease); }
+.bf-prog__n { margin-left: auto; font-size: 15px; color: var(--text2); }
+.bf-prog__n b { font: 800 20px/1 var(--font-display); color: var(--pc); }
+.bf-prog__borrar { border: 0; background: none; padding: 4px 0; cursor: pointer; font-size: 13.5px; color: var(--text3); text-decoration: underline; }
+.bf-prog__borrar:hover, .bf-prog__borrar:focus-visible { color: var(--text); }
+.bf-prog__barra { height: 12px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 70%, transparent); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
+.bf-prog__barra > span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--pc) 65%, transparent), var(--pc)); box-shadow: 0 0 12px color-mix(in srgb, var(--pc) 55%, transparent); transition: width 0.4s var(--ease), background 0.4s var(--ease); }
+.bf-prog__ayuda { margin: 0; font-size: 13.5px; color: var(--text3); }
+
+.bf-tengo {
+  position: absolute; top: 0; left: 0; z-index: 2; width: 26px; height: 26px; display: grid; place-items: center; padding: 0;
+  border: 0; border-radius: 50%; cursor: pointer; color: transparent;
+  background: color-mix(in srgb, var(--bg) 85%, transparent); box-shadow: inset 0 0 0 2px var(--border2), 0 1px 4px color-mix(in srgb, var(--bg) 70%, transparent);
+  transition: background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.bf-tengo::before { content: ''; position: absolute; inset: -9px; } /* zona de toque de 44 px */
+.bf-tengo:hover, .bf-tengo:focus-visible { color: var(--text3); box-shadow: inset 0 0 0 2px var(--q-poco-comun); outline: none; transform: scale(1.08); }
+.bf-tengo[aria-pressed='true'] { color: var(--bg); background: var(--q-poco-comun); box-shadow: 0 0 10px color-mix(in srgb, var(--q-poco-comun) 55%, transparent); }
+.bf-ranura.is-tengo .bf-ranura__in { background: color-mix(in srgb, var(--q-poco-comun) 7%, var(--bg)); }
+@media (min-width: 981px) {
+  .bf-col--der .bf-tengo { left: auto; right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bf-prog__barra > span, .bf-tengo { transition: none; }
+}
+
+/* ═══ BIS personalizado: «Ponérmela» en la ficha y DPS estimado (BisForever.astro) ═══ */
+.bf-ficha__pie { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bf-ficha__pie .bf-ficha__tag { grid-column: auto; }
+.bf-usar { margin-left: auto; min-height: 36px; padding: 0 14px; border: 0; border-radius: 6px; cursor: pointer; font: 700 13.5px/1 var(--font-display); letter-spacing: 0.04em; color: var(--brand-text); background: color-mix(in srgb, var(--brand) 14%, var(--card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 50%, var(--border2)); transition: background var(--t-fast) var(--ease); }
+.bf-usar:hover, .bf-usar:focus-visible { background: color-mix(in srgb, var(--brand) 26%, var(--card)); outline: none; }
+.bf-usar__no { display: none; }
+.bf-ficha__lista li.is-puesta { box-shadow: inset 0 0 0 2px var(--brand); }
+.bf-ficha__lista li.is-puesta .bf-usar { pointer-events: none; color: var(--text3); background: none; box-shadow: inset 0 0 0 1px var(--border); }
+.bf-ficha__lista li.is-puesta .bf-usar__si { display: none; }
+.bf-ficha__lista li.is-puesta .bf-usar__no { display: inline; }
+/* Resaltados con borde completo: sin el corte de esquinas (clip-path), que dejaba huecos sin color */
+.bf-ranura.is-cambiada .bf-ranura__in { clip-path: none; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--gold), inset 3px 0 0 var(--gold); }
+.bf-ranura.is-cambiada .bf-ranura__txt small::after { content: ' · tu elección'; color: var(--text3); letter-spacing: 0.04em; text-transform: none; font-weight: 600; }
+.bf-volver { justify-self: start; margin-top: 4px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 6px; cursor: pointer; font: 700 13.5px/1 var(--font-display); color: var(--bg); background: var(--gold); }
+.bf-volver:hover, .bf-volver:focus-visible { filter: brightness(1.1); outline: none; }
+.bf-fase-panel.is-personal .bf-resumen { clip-path: none; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--gold); }
+.bf-fase-panel.is-personal [data-bf-titulo] { color: var(--gold); }
+[data-bf-golpe].is-pasado { color: var(--horda); }
