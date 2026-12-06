@@ -74,12 +74,12 @@ export const SEO: Record<GuideRealm, Record<string, Meta>> = {
   },
   forever: {
     mecanicas: {
-      title: 'Guía Hunter BM WoW Forever: Cazador de Bestias',
+      title: 'Guía Cazador de Bestias WoW Forever: Hunter BM en español',
       description: 'Guía del Hunter BM (Cazador, Dominio de bestias) en WoW Forever: cambios frente a Classic, talentos 31/20/0, mascotas, razas y leveling 1-60.',
       h1sub: 'Cazador de Bestias en WoW Forever',
     },
     talentos: {
-      title: 'Mejores talentos Hunter BM WoW Forever: build 31/20/0',
+      title: 'Talentos Cazador WoW Forever: mejor build Hunter BM 31/20/0',
       description: 'Los mejores talentos del Cazador de Bestias en WoW Forever: build 31/20/0 para raid y mazmorras, orden del 10 al 60 y coste de cada rango.',
       h1sub: 'Talentos del Cazador de Bestias en WoW Forever',
     },
@@ -95,12 +95,12 @@ export const SEO: Record<GuideRealm, Record<string, Meta>> = {
     },
     bis: {
       title: 'BiS pre-raid Hunter BM WoW Forever: Cazador de Bestias',
-      description: 'BiS pre-raid del Cazador de Bestias (Hunter BM) en WoW Forever: mejor equipo de nivel 60, dónde se consigue, munición, consumibles y encantamientos.',
+      description: 'BiS pre-raid simulado del Cazador de Bestias (Hunter BM) en WoW Forever: versión barata y máxima, opciones por ranura, consumibles y encantamientos.',
       h1sub: 'BiS pre-raid del Cazador de Bestias en WoW Forever',
     },
     mascotas: {
       title: "Top 5 mascotas Hunter WoW Forever: Ta'shkal y dónde domarlas",
-      description: "Top 5 pets del Hunter BM en WoW Forever y Ta'shkal, el gato secreto de Hyjal: dónde domesticarlas con mapa y coordenadas, y las 18 familias del Cazador.",
+      description: "Ta'shkal, el gato secreto de Hyjal, y el Top 5 de pets del Hunter BM en WoW Forever: dónde domesticarlas con mapa y coordenadas, y las 18 familias del Cazador.",
       h1sub: 'Mejores mascotas del Cazador en WoW Forever',
     },
     macros: {

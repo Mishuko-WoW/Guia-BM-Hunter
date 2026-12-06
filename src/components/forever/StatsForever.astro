@@ -73,7 +73,7 @@ const golpeTotal = golpe.reduce((t, x) => t + x.golpe, 0);
             <tr>
               <td><a class={`bf-obj q${x.o.calidad}`} href={`https://www.wowhead.com/forever/es/item=${x.id}`} target="_blank" rel="noopener" data-wh-icon-added="true"><img src={iconUrl(x.o.icono)} alt="" width="28" height="28" loading="lazy" />{x.o.nombre}</a></td>
               <td>{x.ranura}</td>
-              <td><b>{x.golpe} %</b></td>
+              <td><b>{x.golpe} %</b>{(x as { nota?: string }).nota && <small class="st-golpe-nota"> ({(x as { nota?: string }).nota})</small>}</td>
               <td>{x.origen}</td>
             </tr>
           ))}

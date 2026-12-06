@@ -7,6 +7,8 @@ import Bloques from '../Bloques.astro';
 import Faq from '../Faq.astro';
 import EnResumen from '../EnResumen.astro';
 import TablaForever from './TablaForever.astro';
+import BluePost from './BluePost.astro';
+import general from '../../content/data/forever-general.json';
 import { getSectionReviewDate } from '../../lib/sectionDates';
 import type { CollectionEntry } from 'astro:content';
 
@@ -18,6 +20,11 @@ interface Props {
 }
 
 const { tab, label, pagina, activa = false } = Astro.props;
+// En BiS el «En resumen» va al final (pedido por Mishuko, 6-12-2026): arriba ya está la ventana de personaje.
+// Sigue en la página (lo citan buscadores y /llms.txt), solo cambia de sitio.
+const RESUMEN_ABAJO = new Set(['bis']);
+// Blue post del último hotfix del Cazador: en General, justo debajo del título (antes del «En resumen»)
+const parche = tab === 'mecanicas' ? (general as Record<string, any>).parche : undefined;
 const reviewDate = pagina
   ? getSectionReviewDate(tab, [`src/content/forever/paginas/${tab}.md`], 'forever')
   : undefined;
@@ -27,11 +34,13 @@ const reviewDate = pagina
   {pagina ? (
     <>
       <h2>{pagina.data.titulo}</h2>
-      <EnResumen realm="forever" tab={tab} />
+      {parche && <BluePost parche={parche} />}
+      {!RESUMEN_ABAJO.has(tab) && <EnResumen realm="forever" tab={tab} />}
       {pagina.data.intro && <Bloques bloques={pagina.data.intro} />}
       <slot />
       <TablaForever tab={tab} />
       <Bloques bloques={pagina.data.bloques} />
+      {RESUMEN_ABAJO.has(tab) && <EnResumen realm="forever" tab={tab} />}
       <SigueGuia realm="forever" tab={tab} />
       <Faq realm="forever" tab={tab} titulo={label} />
       <p class="fv-review">Última revisión por <strong>Mishuko</strong> el <strong>{reviewDate}</strong>.</p>

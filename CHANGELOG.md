@@ -9,6 +9,40 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 ---
 
+## 2026-12-06 (4.ª revisión) — Forever BiS: conjuntos activos/inactivos y por qué 7 % de golpe
+
+- `BisForever.astro` + `forever.css`: en «Bonificaciones de conjunto», el de demosaurio sale resaltado («Activa en este BiS») y los demás atenuados en gris («No activa · −X DPS»). Quitada la línea «En lugar de: …».
+- Vendedores de una sola facción: el conjunto de maestro de bestias (226881-226888) también lo vende Deliana en Forjaz (comprobado en Wowhead, «Vendido por»). `gen-forever-bis-sims.mjs` tiene ahora `OTRA_FACCION` y avisa si un vendedor de una capital de facción no tiene pareja. Corregidos los datos generados, el «donde» del conjunto y el texto de los Botines. En la ventana sale «Vendedor · Orgrimmar o Forjaz».
+- Nueva nota plegable en el resumen de cada variante: «¿Por qué 7 % de golpe y no 8 %?» (`golpeNota` en `forever-bis.json`).
+- Fuera del repo: el vigilante de Discord (`Desktop/Proyecto Guia BM/icy_veins.py`, tarea de Windows de las 3:15) ahora manda un veredicto («Hay que tocar la web» / «No hay que tocar nada») comparando con los datos de la web: simulación de referencia, Petopia, hotfixes clasificados por si afectan al BM y guías externas solo si coinciden. Versión anterior en `icy_veins_listas.py`.
+
+## 2026-12-06 (3.ª revisión) — Forever: «por qué» escritos a mano, blue post y «En resumen»
+
+- `forever-bis.json`: `porque[id]` pasa a `{corto, largo}` y cubre las 23 piezas elegidas en las tres variantes. `corto` = ficha «Por qué esta pieza» de la ventana; `largo` = «Opciones de cada ranura» (sin recortar). Textos escritos a mano a partir de los ΔDPS de la sim.
+- `BisForever.astro`: la ficha usa `corto` y la tabla `largo`.
+- `SeccionForever.astro`: el blue post se pinta justo bajo el título de General, antes de «En resumen» (sale de `GeneralForever.astro`). En BiS, «En resumen» baja al final (`RESUMEN_ABAJO`), sin quitarlo por SEO, respuestas de IA y /llms.txt.
+
+## 2026-12-06 — Forever: nerfeo del Cazador, BiS simulado con selectores, Stats, Rotación y Mascotas
+- **Blue post** en General (`BluePost.astro` + `parche` en `forever-general.json`, token `--azul-blizzard`): hotfix del 4-12 solo con lo que afecta al BM (Invocar halcón −25 %, Tiro Arcano −30 %, Marca del cazador 143→90, Aura de disparo certero 100→90, Lluvia 30 s de reutilización). Fuera Patada de zancudo y Lobo solitario (pedido por Mishuko). Franja de cabecera de Forever: «Hotfix — 4 de diciembre» en vez de «Recién lanzado».
+- **BiS pre-raid**: nuevo `scripts/gen-forever-bis-sims.mjs` → `forever-bis-sims.json` (WoWSims Forever del 5-12, ya con el nerfeo; datos de la guía de toxickevinferm leídos como JSON). `BisForever.astro` rehecho: selectores Presupuesto (Máximo/Barato) y Exaltado con (Lanza Negra o Theramore / Valle de Alterac), DPS y golpe simulados, botón «Ver la simulación en wowsims», ficha por ranura con «Por qué esta pieza» y ΔDPS, tablas «Opciones de cada ranura» y desplegable «Bonificaciones de conjunto» (demosaurio, maestro de bestias, JcJ Premier, combates largos). Fuera `forever-bis-alternativas.json` y `gen-forever-alternativas.py` (addon), sustituidos por las simulaciones. Catálogo ampliado a 186 objetos. `forever-bis-equipo.json` pre-raid = variante Máximo · Valle de Alterac.
+- Consumibles: Elixir de intelecto superior, Filete Golpeveloz (por delante del calamar), Aceite de maná menor en el arma de melé. Encantamientos confirmados (fuera «Por confirmar»): libram +8 agi en cabeza y piernas, +25 agi en 2M, collar/capa +5 agi y brazal +9 agi nuevos de Forever.
+- **Stats**: prioridad con los pesos simulados del BM (golpe ×1,34, crítico ×0,95, intelecto ×0,62…); golpe del pre-raid 10 % → 7 % (el demosaurio da +2 % de conjunto, no 2 % por pieza). Nota por fila en la tabla de golpe (`StatsForever.astro`).
+- **Rotación**: Lluvia ya no es relleno en área (30 s). Tooltip de Lluvia en `spells.json`.
+- **Talentos**: sin cambios (la build simulada tras el nerfeo es la misma 31/20/0); aviso actualizado.
+- **Mascotas**: `gen-forever-mascotas.mjs` vuelto a ejecutar: rango máximo conocido en Pellizco, Flagelo, Desgarro salvaje, Desgarre de tendón, Explosión sónica y ¡Mío! (5), Telaraña y Desmembramiento (4).
+- FAQ de BiS, Stats y Rotación; descripción SEO del BiS; 5 entradas en `changelog.json`.
+- Fuera del repo: borrada la tarea programada «Mediavida: preguntas de Cazador Forever» (pedido por Mishuko).
+- Revisión de Mishuko (mismo día): origen corto en la ventana (máx. 2 líneas, el completo al pasar el ratón; «Valle de Alterac · Exaltado» para Don Julio); «Opciones de cada ranura» en una columna, cada ranura desplegable (cerrada) con nombre y estadísticas en la cabecera, y en móvil la tabla apilada; «Bonificaciones de conjunto» pegadas debajo de la ventana de cada variante y abiertas. Blue post como `<details open>` con cabecera azul, etiqueta «Nuevo» que late y botón Leer/Ocultar; si se pliega se recuerda para ese parche (`localStorage` `bp-plegado`). Golpe comprobado: 5 % de piezas + 2 % de demosaurio = 7 % (Barato: 4,6 + 2 = 6,6).
+
+## 2026-11-26 — SEO: títulos de Forever tras el análisis
+
+- Según `informes/analisis-2026-11-26.md`, General de Forever tenía un CTR del 5 % y había bajado del puesto 6,7 al 7,6; «talentos cazador/hunter wow forever» estaba en el puesto 7,9.
+- `src/lib/seo.ts`:
+  - Título de General: «Guía Cazador de Bestias WoW Forever: Hunter BM en español».
+  - Título de Talentos: «Talentos Cazador WoW Forever: mejor build Hunter BM 31/20/0».
+  - La descripción de Mascotas ahora empieza por Ta'shkal (84 impresiones y 1 clic). No se añade pregunta a la FAQ porque ya había una.
+- Medir el CTR el 2-12.
+
 ## ▶ PRÓXIMO TRABAJO
 - **Ver `PENDIENTES.md`** (lista maestra tras el análisis del 18-11-2026: GA4, SEO, Ko-fi/RestedXP, normas de vídeo).
 - **Antes de publicar el bloque Leveling/General/Talentos/Mascotas (sin commit aún):** Mishuko revisa en local y pasa los datos de bolsas de munición (origen) y la lista de armas por tramo (quitar «En construcción»).

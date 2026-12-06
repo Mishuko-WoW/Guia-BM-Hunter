@@ -57,7 +57,7 @@
       "id": "aoe",
       "boton": "Área (AoE)",
       "icono": "ability_marksmanship",
-      "intro": "El Cazador tiene **pocas herramientas de área**: [[Multidisparo]], [[Trampa explosiva]] y [[Lluvia]]. Lo que cambia es **cuántos enemigos hay**: con pocos sigues usando tu rotación normal; con muchos, la trampa y la Lluvia mandan.",
+      "intro": "El Cazador tiene **pocas herramientas de área**: [[Multidisparo]], [[Trampa explosiva]] y [[Lluvia]]. Lo que cambia es **cuántos enemigos hay**: con pocos sigues usando tu rotación normal; con muchos, la trampa y la Lluvia mandan. Desde el 4 de diciembre **[[Lluvia]] tiene 30 s de reutilización**: guárdala para cuando el grupo esté junto.",
       "columnas": [
         {
           "titulo": "Pocos enemigos",
@@ -70,7 +70,7 @@
             { "hechizo": "Invocar halcón", "tipo": "mantener", "cuando": "Siempre 2 activos", "porque": "Igual que en un objetivo: 2 halcones, renovando el que va a caducar." },
             { "hechizo": "Aguijón de serpiente", "tipo": "condicion", "cuando": "En los que vayan a durar", "porque": "Su daño llega en 15 s: si el enemigo va a morir antes, no lo merece." },
             { "hechizo": "Tiro Arcano", "tipo": "condicion", "cuando": "Si tus 2 halcones duran más de 6 s", "porque": "El mismo hueco del ciclo que en un objetivo." },
-            { "hechizo": "Lluvia", "tipo": "relleno", "cuando": "Cuando no haya nada más", "porque": "Canalizada sobre el grupo mientras esperas las reutilizaciones." }
+            { "hechizo": "Lluvia", "tipo": "cd", "cuando": "Con 4 o más juntos", "porque": "Tiene **30 s** de reutilización desde el 4 de diciembre: ya no sirve de relleno. Suéltala cuando el grupo esté apilado y aguante toda la canalización." }
           ]
         },
         {
@@ -80,8 +80,8 @@
             { "hechizo": "Marca del cazador", "tipo": "previo", "cuando": "Al objetivo principal", "porque": "Antes del pull." },
             { "hechizo": "Llamar a mascota", "nombre": "Mascota al ataque", "icono": "ability_hunter_beastcall", "tipo": "mascota", "cuando": "Al objetivo principal", "porque": "Mándala primero." },
             { "hechizo": "Trampa explosiva", "tipo": "cd", "cuando": "A reutilización", "porque": "Tu mejor golpe de área: siempre que esté lista." },
-            { "hechizo": "Lluvia", "tipo": "cd", "cuando": "Canalízala entera", "porque": "Con tantos enemigos es tu mayor daño: no la cortes antes de tiempo." },
-            { "hechizo": "Multidisparo", "tipo": "relleno", "cuando": "Mientras te mueves", "porque": "Es instantáneo: úsalo cuando tengas que moverte y no puedas canalizar." }
+            { "hechizo": "Lluvia", "tipo": "cd", "cuando": "A reutilización (30 s)", "porque": "Con tantos enemigos es tu mayor daño: canalízala entera, sin cortarla. Entre una y otra, Multidisparo y halcones." },
+            { "hechizo": "Multidisparo", "tipo": "cd", "cuando": "A reutilización", "porque": "Instantáneo y a 3 objetivos: tu daño de área mientras Lluvia se recarga, y lo único que puedes usar moviéndote." }
           ]
         }
       ],
@@ -127,11 +127,11 @@
       },
       "espera": {
         "hechizo": "Lluvia",
-        "texto": "Lluvia o Tiro automático",
-        "nota": "En los huecos entre reutilizaciones, Lluvia sobre el grupo como relleno. Si no merece la pena, quieto y que salga el Tiro automático."
+        "texto": "Tiro automático (o Lluvia)",
+        "nota": "En los huecos, quieto y que salga el Tiro automático. Lluvia solo si está lista (30 s de reutilización) y el grupo está junto."
       },
       "pies": [
-        "**[[Aguijón de serpiente]] también se usa en área**, pero solo en los enemigos que vayan a durar más de 15 s (como mínimo, el principal): en los que van a morir antes no compensa. **Con 8 enemigos o más** no hay ciclo fijo: [[Trampa explosiva]] siempre que esté lista y [[Lluvia]] canalizada entera.",
+        "**[[Aguijón de serpiente]] también se usa en área**, pero solo en los enemigos que vayan a durar más de 15 s (como mínimo, el principal): en los que van a morir antes no compensa. **Con 8 enemigos o más** no hay ciclo fijo: [[Trampa explosiva]] y [[Lluvia]] (30 s) siempre que estén listas, y [[Multidisparo]] entre medias.",
         "Ejemplo con un arma de velocidad **3,0**: un [[Tiro automático]] cada **3 s**, con **0,5 s** quieto antes de cada uno. En el juego depende de la velocidad de tu arma."
       ]
     }

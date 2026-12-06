@@ -1,0 +1,2759 @@
+{
+  "_ayuda": "GENERADO con node scripts/gen-forever-bis-sims.mjs (simulaciones de WoWSims Forever). No editar a mano: los textos propios (por qué cada pieza) van en forever-bis.json → porque.",
+  "fecha": "2026-12-05",
+  "porDefecto": "max-av",
+  "variantes": {
+    "max-lanza": {
+      "presupuesto": "max",
+      "rep": "lanza",
+      "dps": 965,
+      "golpe": "7",
+      "sim": "https://www.wowsims.com/forever/hunter/dps/#eNrEVF1sFFUU3jszO3v3tOxOLwsZLgUva4C6aTezA6tSxN1ihKrRIIuSGBMZ2tndSXdnNjOz1OoLGh/QIJoYCX8PalFJBRNREyQxxp8HNSGSaAqJhpD6EyQmNhAIri9mZrvttMUHExLvw8y5373n++4995wDBCMJyWgHKqMa2o3QGwjRUzEsSjx9FiL404/j8i9tIOIPn5b3REDAl89IIOIjZfnqeojgLz+Kyz/HIIJv7EPypfUg4nN1eV8eBHz+BAIRj9c97wj+/I8F8iue+4GzEgj4q1cR8PjlKgj4g/cRRPDfb8fl8QSEIIJHX0fygXCyR5q4IHWdfzOuXN+55cW30CEkHtc+eeqnvjEU3Wtc3/zraPzHzRfRC8Yk+uxYfKPYvMZprjO7RlUUJZNVshklo2YzPYqSXaNkFVXJrP2aE85y3AQ32g4rYNEEIiBts7WBIeaWdeZqdkl3kxhEEHrUtQ4sgiiNQLhLwNesFqzOwCK+Mg0rDjBIjKEOiDfEdoAt9UqF2ZpZ0qd2ZNY5ZDFNgJSKYZFwvSEqggBc1ukNkWV0KUjJGLSfRFHg8TWLcFJ4WplsIMs2Gbt0Ztmsatmtczq97HGrUtFH0rRzipWfQCEaBh5Q9nnkufP4nEXuI6u2DVvzvR+uV1yjp1C2XFY0bMdN0yXzeFTvh79PEEplWJBsg6jq8WJ81aAtgwyRfEG3a7rpsoJrmCVmmaxeY67F3LKtTyuy4bJR0dkDrKzt0llVMzVvi1PTbD1NV0NHKo7DhNsZ8oiBzyorN5IpBYlvYkrVIZvp/XAP6YU06YZEQ+yA+GOOzgr1atUyWb82PBRA++wBzdSZd0XAE1wY+P7+vlTzR56kT/xXEtLVdAWKQewS8Lm/HpllR6di8p1F8vReUInyL+xycvHNFQJkObphDkPwOrMZAtwzR1hBb4OFDVGCmO9sVPXBGQ0RHxtFZDntDGyZSYjWq1skV3A122VW0a+QolEqu72spLve01VHmFOzXDZsuGWr7rKK5Xivr5msr+5avlaadsPyVCfmSORbUQBOEmizPgply3J99wkUhch2rTLEDFPmU0e46Rn5HZHXkD+ZUetmFcsa8nVKmmEyfZdujzBb1wZcwzKZa1T1NCu4Vm0q3aojM6dZ7bBhwxys15jhsIGK5fg1ZddN0zBL3UwzB5tEnpyuDZSZ4xXHTr3o1c2wVhlqJneaPgrrkndBlqwBuIJbAYeV9HboaIgxaN/eVPElINYQ2yD6YN1xfb4xtBDmxkBCZCWhBVczBz2JomXPOneaRpJh4E8LoZQ+v2F5aec/2Hibl41eX8HvHEbT9rsB+1jAHgvY7wXs44eRSucmDfG7mGvXdXXp3GwhUYhAuKhVHG9xXtEEPedma2AxEQwI8ZtjRlUTwVbaRNWsuml2iMmddK3fugQS/oLjcJh6sQKWWo7FFrLwJCdhjoQvR7xZ+Ir3U5cF3oV4BDxprvgEl7j9aJIbfI4P+aMrP8lf4G7wDfQSkmExJPBvCamxF8niHc0Nk7kdQnI/H/Unu4v5jiacyC85dNAb3+RWFP0xnlP/5FgudYoL/S/Dzd9avoduzrfqxCz86Jls361SXOd/tx7NtxjzO1Bt7Cp6pm2rZgyybX5h7EHoIGouX8ylePyDtpHIiKEupKC7UR71oy2ohv4ZABaA9Ns=",
+      "talentos": "https://www.wowhead.com/forever/talent-calc/hunter/vkndmh5320001505101251-00530502014",
+      "ranuras": {
+        "espalda": 13340,
+        "pecho": 252483,
+        "pies": 226881,
+        "anillo1": 272408,
+        "anillo2": 18500,
+        "manos": 15063,
+        "cabeza": 252605,
+        "piernas": 15062,
+        "principal": 250619,
+        "cuello": 15411,
+        "distancia": 19107,
+        "hombros": 272106,
+        "abalorio1": 13965,
+        "abalorio2": 22321,
+        "cintura": 22232,
+        "munecas": 18296
+      },
+      "opciones": {
+        "cabeza": [
+          {
+            "id": 18421,
+            "dps": -13.1,
+            "margen": 1.6
+          },
+          {
+            "id": 226887,
+            "dps": -19.4,
+            "margen": 1.5
+          },
+          {
+            "id": 280019,
+            "dps": -22.2,
+            "margen": 1.5
+          },
+          {
+            "id": 282049,
+            "dps": -22.8,
+            "margen": 1.5
+          },
+          {
+            "id": 15684,
+            "dps": -23.5,
+            "margen": 1.6
+          },
+          {
+            "id": 15439,
+            "dps": -23.5,
+            "margen": 1.6
+          }
+        ],
+        "cuello": [
+          {
+            "id": 19491,
+            "dps": -2,
+            "margen": 0.6
+          },
+          {
+            "id": 12048,
+            "dps": -4.3,
+            "margen": 0.7
+          },
+          {
+            "id": 19534,
+            "dps": -5,
+            "margen": 0.7
+          },
+          {
+            "id": 18381,
+            "dps": -5,
+            "margen": 0.7
+          },
+          {
+            "id": 12046,
+            "dps": -5,
+            "margen": 0.7
+          },
+          {
+            "id": 22340,
+            "dps": -7.8,
+            "margen": 0.9
+          }
+        ],
+        "hombros": [
+          {
+            "id": 272105,
+            "dps": 0,
+            "margen": 0
+          },
+          {
+            "id": 18742,
+            "dps": -10.1,
+            "margen": 1.2
+          },
+          {
+            "id": 18686,
+            "dps": -10.2,
+            "margen": 1.2
+          },
+          {
+            "id": 13116,
+            "dps": -11,
+            "margen": 1.2
+          },
+          {
+            "id": 13358,
+            "dps": -12.4,
+            "margen": 0.8
+          },
+          {
+            "id": 16708,
+            "dps": -13,
+            "margen": 0.9
+          }
+        ],
+        "espalda": [
+          {
+            "id": 18496,
+            "dps": -1.6,
+            "margen": 1.2
+          },
+          {
+            "id": 18511,
+            "dps": -3.3,
+            "margen": 0.2
+          },
+          {
+            "id": 13122,
+            "dps": -3.7,
+            "margen": 1.1
+          },
+          {
+            "id": 22269,
+            "dps": -3.9,
+            "margen": 0.1
+          },
+          {
+            "id": 15437,
+            "dps": -4.4,
+            "margen": 0
+          },
+          {
+            "id": 12552,
+            "dps": -4.4,
+            "margen": 0
+          }
+        ],
+        "pecho": [
+          {
+            "id": 226886,
+            "dps": -10.5,
+            "margen": 1.9
+          },
+          {
+            "id": 18530,
+            "dps": -16.2,
+            "margen": 1.9
+          },
+          {
+            "id": 16721,
+            "dps": -16.4,
+            "margen": 1.7
+          },
+          {
+            "id": 11726,
+            "dps": -17.6,
+            "margen": 1.9
+          },
+          {
+            "id": 10784,
+            "dps": -18.6,
+            "margen": 1.9
+          },
+          {
+            "id": 252484,
+            "dps": -19.5,
+            "margen": 1.9
+          }
+        ],
+        "munecas": [
+          {
+            "id": 226885,
+            "dps": -2.9,
+            "margen": 1.9
+          },
+          {
+            "id": 13211,
+            "dps": -3,
+            "margen": 1.1
+          },
+          {
+            "id": 18375,
+            "dps": -3,
+            "margen": 1.9
+          },
+          {
+            "id": 270125,
+            "dps": -3.4,
+            "margen": 1.8
+          },
+          {
+            "id": 16710,
+            "dps": -5.1,
+            "margen": 1.9
+          },
+          {
+            "id": 16681,
+            "dps": -5.1,
+            "margen": 1.9
+          }
+        ],
+        "manos": [
+          {
+            "id": 18349,
+            "dps": -12.3,
+            "margen": 1.9
+          },
+          {
+            "id": 18368,
+            "dps": -12.5,
+            "margen": 1.9
+          },
+          {
+            "id": 272099,
+            "dps": -12.7,
+            "margen": 1.9
+          },
+          {
+            "id": 13963,
+            "dps": -13.1,
+            "margen": 1.7
+          },
+          {
+            "id": 21278,
+            "dps": -13.5,
+            "margen": 1.9
+          },
+          {
+            "id": 226883,
+            "dps": -13.8,
+            "margen": 1.9
+          }
+        ],
+        "cintura": [
+          {
+            "id": 272397,
+            "dps": -1.3,
+            "margen": 1.9
+          },
+          {
+            "id": 22207,
+            "dps": -2.5,
+            "margen": 1
+          },
+          {
+            "id": 18393,
+            "dps": -2.6,
+            "margen": 1.9
+          },
+          {
+            "id": 20190,
+            "dps": -6.3,
+            "margen": 1.9
+          },
+          {
+            "id": 20150,
+            "dps": -6.3,
+            "margen": 1.9
+          },
+          {
+            "id": 13956,
+            "dps": -7.3,
+            "margen": 1
+          }
+        ],
+        "piernas": [
+          {
+            "id": 18736,
+            "dps": -6.2,
+            "margen": 1.9
+          },
+          {
+            "id": 17754,
+            "dps": -10.1,
+            "margen": 1.9
+          },
+          {
+            "id": 12903,
+            "dps": -11.2,
+            "margen": 1.9
+          },
+          {
+            "id": 226882,
+            "dps": -11.8,
+            "margen": 1.9
+          },
+          {
+            "id": 18524,
+            "dps": -12.2,
+            "margen": 1.9
+          },
+          {
+            "id": 12963,
+            "dps": -12.2,
+            "margen": 1.9
+          }
+        ],
+        "pies": [
+          {
+            "id": 280078,
+            "dps": -9.5,
+            "margen": 1.2
+          },
+          {
+            "id": 13402,
+            "dps": -9.9,
+            "margen": 1
+          },
+          {
+            "id": 16675,
+            "dps": -10.5,
+            "margen": 1
+          },
+          {
+            "id": 18506,
+            "dps": -10.6,
+            "margen": 1.1
+          },
+          {
+            "id": 11627,
+            "dps": -11.2,
+            "margen": 0.9
+          },
+          {
+            "id": 13967,
+            "dps": -11.3,
+            "margen": 1.1
+          }
+        ],
+        "anillo1": [
+          {
+            "id": 272406,
+            "dps": -4.6,
+            "margen": 0.9
+          },
+          {
+            "id": 260217,
+            "dps": -5,
+            "margen": 1.9
+          },
+          {
+            "id": 17713,
+            "dps": -5.4,
+            "margen": 0.4
+          },
+          {
+            "id": 13098,
+            "dps": -5.5,
+            "margen": 1.9
+          },
+          {
+            "id": 12017,
+            "dps": -6.1,
+            "margen": 1.9
+          },
+          {
+            "id": 11980,
+            "dps": -6.1,
+            "margen": 1.9
+          }
+        ],
+        "anillo2": [
+          {
+            "id": 272406,
+            "dps": -1.6,
+            "margen": 0.9
+          },
+          {
+            "id": 17713,
+            "dps": -2.3,
+            "margen": 0.4
+          },
+          {
+            "id": 13098,
+            "dps": -2.5,
+            "margen": 1.9
+          },
+          {
+            "id": 260217,
+            "dps": -2.5,
+            "margen": 1.9
+          },
+          {
+            "id": 12017,
+            "dps": -3.6,
+            "margen": 1.9
+          },
+          {
+            "id": 11980,
+            "dps": -3.6,
+            "margen": 1.9
+          }
+        ],
+        "abalorio1": [
+          {
+            "id": 10455,
+            "dps": -3.9,
+            "margen": 1.8
+          },
+          {
+            "id": 280065,
+            "dps": -5.5,
+            "margen": 0.6
+          },
+          {
+            "id": 18473,
+            "dps": -6.1,
+            "margen": 0.6
+          },
+          {
+            "id": 272437,
+            "dps": -6.6,
+            "margen": 1.7
+          },
+          {
+            "id": 219345,
+            "dps": -7.5,
+            "margen": 1.8
+          }
+        ],
+        "abalorio2": [
+          {
+            "id": 10455,
+            "dps": -2.9,
+            "margen": 1.9
+          },
+          {
+            "id": 280065,
+            "dps": -3.6,
+            "margen": 1.9
+          },
+          {
+            "id": 18473,
+            "dps": -4.4,
+            "margen": 1.9
+          },
+          {
+            "id": 18537,
+            "dps": -4.5,
+            "margen": 1.9
+          },
+          {
+            "id": 280032,
+            "dps": -4.6,
+            "margen": 1.9
+          },
+          {
+            "id": 280074,
+            "dps": -6.2,
+            "margen": 1.9
+          }
+        ],
+        "principal": [
+          {
+            "id": 279910,
+            "dps": -5.6,
+            "margen": 0.4
+          },
+          {
+            "id": 18725,
+            "dps": -9.3,
+            "margen": 1.8
+          },
+          {
+            "id": 22314,
+            "dps": -9.7,
+            "margen": 1.8
+          },
+          {
+            "id": 18520,
+            "dps": -9.7,
+            "margen": 1.8
+          },
+          {
+            "id": 15258,
+            "dps": -10.8,
+            "margen": 1.8
+          },
+          {
+            "id": 18538,
+            "dps": -11.2,
+            "margen": 1.8
+          }
+        ],
+        "distancia": [
+          {
+            "id": 13023,
+            "dps": 26.5,
+            "margen": 1.9
+          },
+          {
+            "id": 15296,
+            "dps": 23.9,
+            "margen": 1.9
+          },
+          {
+            "id": 2099,
+            "dps": 12.2,
+            "margen": 1.9
+          },
+          {
+            "id": 12653,
+            "dps": 11.5,
+            "margen": 1.9
+          },
+          {
+            "id": 13146,
+            "dps": 10,
+            "margen": 1.9
+          },
+          {
+            "id": 19558,
+            "dps": 8.8,
+            "margen": 1.9
+          }
+        ]
+      },
+      "conjuntos": [
+        {
+          "nombre": "Armadura de maestro de bestias (4 piezas)",
+          "bonus": "3 piezas: +8 de maná cada 5 s. 4 piezas: Perspicacia repentina (algunos Tiros automáticos devuelven maná).",
+          "donde": "Vendedor de cazadores: Mokvar (Orgrimmar) o Deliana (Forjaz)",
+          "piezas": [
+            {
+              "ranura": "pies",
+              "id": 226881
+            },
+            {
+              "ranura": "cabeza",
+              "id": 226887
+            },
+            {
+              "ranura": "cintura",
+              "id": 226888
+            },
+            {
+              "ranura": "munecas",
+              "id": 226885
+            }
+          ],
+          "dps": -12.3
+        },
+        {
+          "nombre": "Conjunto JcJ Premier (2 piezas)",
+          "bonus": "2 piezas: +20 de agilidad.",
+          "donde": "Honor (equipo Premier)",
+          "piezas": [
+            {
+              "ranura": "manos",
+              "id": 272495
+            },
+            {
+              "ranura": "piernas",
+              "id": 272492
+            }
+          ],
+          "dps": -15.2
+        }
+      ],
+      "largo": {
+        "piezas": [
+          {
+            "ranura": "abalorio1",
+            "id": 20525
+          }
+        ],
+        "a": [
+          {
+            "t": "3 min",
+            "dps": -8.9
+          },
+          {
+            "t": "4 min",
+            "dps": 4.3
+          },
+          {
+            "t": "5 min",
+            "dps": 0.3
+          }
+        ]
+      }
+    },
+    "max-av": {
+      "presupuesto": "max",
+      "rep": "av",
+      "dps": 960,
+      "golpe": "7",
+      "sim": "https://www.wowsims.com/forever/hunter/dps/#eNrEVF1oHNUX3zszO3v3JN2d3G7L9Dbt/3b/tI1LssxOu2pT624qtlFRardaEMFOk9ndIbszy8xsY/Slig9VakXE0q8HNVVLbAWrQi2IqC8qiAUlLSilxA+qCIaGlrqiyMxmk0lSH4SC92Hm3HPP+f3uPV9AMJKQjHahMqqhvQi9ghA9E8OixNMnIYI/fD8u/9AGIn73cXlfBAT814sIRHysLE9thAj+9L24/H0MIvj6ASRf3ggiPl+XD+RBwBdOeXbjdc87gj/+dZH8gud+6JwEAv7zIAIeP18FAb/zNoII/uP1uDyegBBE8OjLSD4UTvZIExelrguvxpVru7c9+xo6gsST2gePfdc3hqL7jWtbfxyNf7v1EnrGmEQfnYhvFpvPOMt1ZtepiqJksko2o2TUbKZHUbLrlKyiKpn1n3HCOY6b4EbbYRUsmUAEpB22NjDE3LLOXM0u6W4SgwhCj7regSUQpREIdwn4qtVSq7NqEV+ZUSsOMEiMoQ6IN8R2gG31SoXZmlnSpy0yGxyylCZASsWwSLjeEBVBAC7r9IbICrocpGQM2k+jKPD4qkU4KTzDTDaRFVuMPTqzbFa17NY9nV72sFWp6CNp2jmNyk+gEA0DDyj7NPLceXzeIneRNTuGrYXe99crrtFTKFsuKxq246bpsgU4qvfDXycIpTIsSrZBVPVwMZ4yaEsgQyRf0O2abrqs4BpmiVkmq9eYazG3bOszjGy4bFR0dg8ra3t0VtVMzTNxapqtp+la6EjFcZhwu0MeMPBZZfVmMs0g8U2dUnXIVno33EF6IU26IdEQOyD+kKOzQr1atUzWrw0PBbR99oBm6sx7IuAJLgx8f39fqvkjj9JH/i0I6Wq6AsUgdgn4/O8PzJGj0zH5yiJ5eieoRPkHdDm59MYMAbAc3TQPIficuQgB7NkrrKL/g8UNUYKY72xU9cFZDhGfGEVkJe0MmMwWRCvrFskVXM12mVX0O6RolMpuLyvprpe66ghzapbLhg23bNVdVrEcL/uayfrqruVzpWk3rEx1Yo5EvhAF4CSBNvujULYs13efQFGI7NQqQ8wwZT51jJvZkZ8ReQn5m1m2blaxrCGfp6QZJtP36PYIs3VtwDUsk7lGVU+zgmvVpsutOjJ7m7UOGzbMwXqNGQ4bqFiO31N23TQNs9TNNHOwCeTR6dpAmTlec+zWi17fDGuVoWZxp+mDsCF5G2TJOoAruBVwWE3/Dx0NMQbtO5ssPgXEGmIbRO+tO66PN4YWw/wYSIisJrTgauagR1G07Dn3TtNIMgz8WSGU0hcOLK/s/ISNt3nV6M0V/MZRNCO/GZBPBOSxgPxWQD55FKl0ftEQf4q5dl1Xl8+vFhKFCISLWsXxDhc0TdBzfrUGDhPBgBB/OGZUNREcpU2tmlW3zA0xuZWu90eXQMKfcBwOUy9WwFIrsdjSLD7NSZgj4V8i3i58xfupKwJ5IR4AT5onPsBl7iCa5Aaf4kP+6spP8he563wDPYdkWAoJ/FNCauxHsnhL02Ayt0tIHuSj/mZvMd/RVCfyy44c9tbnuVVFf43n1N84lkud4UL/yXLzNxfvvhvjrTk1R3/8y2zfzWLc4H+3H8+3EPO7UG1sCj3Rtl0zBtkOvzH2IXQYNY8v5VI8/kbbTGTEUBdS0O0oj/rRNlRDfw8ATFn04w==",
+      "talentos": "https://www.wowhead.com/forever/talent-calc/hunter/vkndmh5320001505101251-00530502014",
+      "ranuras": {
+        "espalda": 13340,
+        "pecho": 252483,
+        "pies": 226881,
+        "anillo1": 272408,
+        "anillo2": 19325,
+        "manos": 15063,
+        "cabeza": 252605,
+        "piernas": 15062,
+        "principal": 250619,
+        "cuello": 15411,
+        "distancia": 19107,
+        "hombros": 18686,
+        "abalorio1": 13965,
+        "abalorio2": 22321,
+        "cintura": 22232,
+        "munecas": 18296
+      },
+      "opciones": {
+        "cabeza": [
+          {
+            "id": 18421,
+            "dps": -10.9,
+            "margen": 1.4
+          },
+          {
+            "id": 226887,
+            "dps": -17.2,
+            "margen": 1.4
+          },
+          {
+            "id": 280019,
+            "dps": -19.6,
+            "margen": 1.4
+          },
+          {
+            "id": 282049,
+            "dps": -20.1,
+            "margen": 1.4
+          },
+          {
+            "id": 15684,
+            "dps": -21.3,
+            "margen": 1.5
+          },
+          {
+            "id": 15439,
+            "dps": -21.3,
+            "margen": 1.5
+          }
+        ],
+        "cuello": [
+          {
+            "id": 19491,
+            "dps": -2.1,
+            "margen": 0.6
+          },
+          {
+            "id": 12048,
+            "dps": -3.8,
+            "margen": 0.6
+          },
+          {
+            "id": 19534,
+            "dps": -4.4,
+            "margen": 0.6
+          },
+          {
+            "id": 18381,
+            "dps": -4.4,
+            "margen": 0.6
+          },
+          {
+            "id": 12046,
+            "dps": -4.4,
+            "margen": 0.6
+          },
+          {
+            "id": 22340,
+            "dps": -7.8,
+            "margen": 0.9
+          }
+        ],
+        "hombros": [
+          {
+            "id": 18742,
+            "dps": 0.2,
+            "margen": 0.8
+          },
+          {
+            "id": 13116,
+            "dps": -0.6,
+            "margen": 0.9
+          },
+          {
+            "id": 13358,
+            "dps": -1.9,
+            "margen": 1
+          },
+          {
+            "id": 16708,
+            "dps": -2.5,
+            "margen": 1
+          },
+          {
+            "id": 15686,
+            "dps": -3.2,
+            "margen": 1
+          },
+          {
+            "id": 272736,
+            "dps": -6,
+            "margen": 1
+          }
+        ],
+        "espalda": [
+          {
+            "id": 18496,
+            "dps": -1.4,
+            "margen": 0.9
+          },
+          {
+            "id": 18511,
+            "dps": -3.1,
+            "margen": 0.1
+          },
+          {
+            "id": 22269,
+            "dps": -3.8,
+            "margen": 0.1
+          },
+          {
+            "id": 13122,
+            "dps": -3.9,
+            "margen": 0.8
+          },
+          {
+            "id": 15437,
+            "dps": -4.4,
+            "margen": 0
+          },
+          {
+            "id": 12552,
+            "dps": -4.4,
+            "margen": 0
+          }
+        ],
+        "pecho": [
+          {
+            "id": 226886,
+            "dps": -11,
+            "margen": 1.9
+          },
+          {
+            "id": 16721,
+            "dps": -15.5,
+            "margen": 1.6
+          },
+          {
+            "id": 18530,
+            "dps": -16.3,
+            "margen": 1.9
+          },
+          {
+            "id": 11726,
+            "dps": -18.2,
+            "margen": 1.9
+          },
+          {
+            "id": 10784,
+            "dps": -18.9,
+            "margen": 1.9
+          },
+          {
+            "id": 252484,
+            "dps": -20.2,
+            "margen": 1.9
+          }
+        ],
+        "munecas": [
+          {
+            "id": 226885,
+            "dps": -2.4,
+            "margen": 1.9
+          },
+          {
+            "id": 13211,
+            "dps": -2.5,
+            "margen": 1
+          },
+          {
+            "id": 270125,
+            "dps": -3.1,
+            "margen": 1.9
+          },
+          {
+            "id": 18375,
+            "dps": -3.3,
+            "margen": 1.9
+          },
+          {
+            "id": 16710,
+            "dps": -5.4,
+            "margen": 1.9
+          },
+          {
+            "id": 16681,
+            "dps": -5.4,
+            "margen": 1.9
+          }
+        ],
+        "manos": [
+          {
+            "id": 18349,
+            "dps": -11.4,
+            "margen": 1.9
+          },
+          {
+            "id": 13963,
+            "dps": -12,
+            "margen": 1.7
+          },
+          {
+            "id": 18368,
+            "dps": -12.3,
+            "margen": 1.9
+          },
+          {
+            "id": 21278,
+            "dps": -14.1,
+            "margen": 1.8
+          },
+          {
+            "id": 226883,
+            "dps": -14.1,
+            "margen": 1.9
+          },
+          {
+            "id": 22410,
+            "dps": -15.3,
+            "margen": 1.9
+          }
+        ],
+        "cintura": [
+          {
+            "id": 272397,
+            "dps": -1.6,
+            "margen": 1.9
+          },
+          {
+            "id": 22207,
+            "dps": -1.8,
+            "margen": 0.8
+          },
+          {
+            "id": 18393,
+            "dps": -3.2,
+            "margen": 1.8
+          },
+          {
+            "id": 20190,
+            "dps": -5.5,
+            "margen": 1.9
+          },
+          {
+            "id": 20150,
+            "dps": -5.5,
+            "margen": 1.9
+          },
+          {
+            "id": 22325,
+            "dps": -7.4,
+            "margen": 1.8
+          }
+        ],
+        "piernas": [
+          {
+            "id": 18736,
+            "dps": -7,
+            "margen": 1.8
+          },
+          {
+            "id": 17754,
+            "dps": -10.8,
+            "margen": 1.8
+          },
+          {
+            "id": 12903,
+            "dps": -12.1,
+            "margen": 1.9
+          },
+          {
+            "id": 18524,
+            "dps": -12.3,
+            "margen": 1.9
+          },
+          {
+            "id": 226882,
+            "dps": -12.4,
+            "margen": 1.9
+          },
+          {
+            "id": 12963,
+            "dps": -12.8,
+            "margen": 1.8
+          }
+        ],
+        "pies": [
+          {
+            "id": 280078,
+            "dps": -9.4,
+            "margen": 1.1
+          },
+          {
+            "id": 11627,
+            "dps": -9.9,
+            "margen": 0.6
+          },
+          {
+            "id": 13402,
+            "dps": -10.1,
+            "margen": 0.7
+          },
+          {
+            "id": 13967,
+            "dps": -10.2,
+            "margen": 0.8
+          },
+          {
+            "id": 16675,
+            "dps": -10.3,
+            "margen": 0.8
+          },
+          {
+            "id": 18506,
+            "dps": -10.5,
+            "margen": 0.9
+          }
+        ],
+        "anillo1": [
+          {
+            "id": 18500,
+            "dps": -2.5,
+            "margen": 0.1
+          },
+          {
+            "id": 17713,
+            "dps": -4.6,
+            "margen": 0.3
+          },
+          {
+            "id": 272406,
+            "dps": -4.8,
+            "margen": 0.7
+          },
+          {
+            "id": 260217,
+            "dps": -5.2,
+            "margen": 1.9
+          },
+          {
+            "id": 13098,
+            "dps": -5.6,
+            "margen": 1.8
+          },
+          {
+            "id": 12017,
+            "dps": -6.8,
+            "margen": 1.8
+          }
+        ],
+        "anillo2": [
+          {
+            "id": 18500,
+            "dps": -5.3,
+            "margen": 0.6
+          },
+          {
+            "id": 17713,
+            "dps": -7.4,
+            "margen": 0.7
+          },
+          {
+            "id": 272406,
+            "dps": -7.5,
+            "margen": 0.9
+          },
+          {
+            "id": 260217,
+            "dps": -7.9,
+            "margen": 1.9
+          },
+          {
+            "id": 13098,
+            "dps": -8.4,
+            "margen": 1.8
+          },
+          {
+            "id": 12017,
+            "dps": -9.1,
+            "margen": 1.8
+          }
+        ],
+        "abalorio1": [
+          {
+            "id": 260205,
+            "dps": 0.8,
+            "margen": 2.5
+          },
+          {
+            "id": 10455,
+            "dps": -3.5,
+            "margen": 1.8
+          },
+          {
+            "id": 280065,
+            "dps": -5.1,
+            "margen": 0.6
+          },
+          {
+            "id": 18537,
+            "dps": -6,
+            "margen": 0.6
+          },
+          {
+            "id": 18473,
+            "dps": -6,
+            "margen": 0.5
+          },
+          {
+            "id": 272437,
+            "dps": -6.4,
+            "margen": 1.6
+          }
+        ],
+        "abalorio2": [
+          {
+            "id": 260205,
+            "dps": 0.1,
+            "margen": 2.2
+          },
+          {
+            "id": 10455,
+            "dps": -2.3,
+            "margen": 1.9
+          },
+          {
+            "id": 280065,
+            "dps": -3.1,
+            "margen": 1.9
+          },
+          {
+            "id": 18473,
+            "dps": -3.8,
+            "margen": 1.9
+          },
+          {
+            "id": 18537,
+            "dps": -4,
+            "margen": 1.9
+          },
+          {
+            "id": 280032,
+            "dps": -4.7,
+            "margen": 1.8
+          }
+        ],
+        "principal": [
+          {
+            "id": 279910,
+            "dps": -5.3,
+            "margen": 0.4
+          },
+          {
+            "id": 18725,
+            "dps": -10,
+            "margen": 1.7
+          },
+          {
+            "id": 18520,
+            "dps": -10.3,
+            "margen": 1.7
+          },
+          {
+            "id": 22314,
+            "dps": -10.6,
+            "margen": 1.7
+          },
+          {
+            "id": 18538,
+            "dps": -11.4,
+            "margen": 1.8
+          },
+          {
+            "id": 15258,
+            "dps": -11.7,
+            "margen": 1.7
+          }
+        ],
+        "distancia": [
+          {
+            "id": 13023,
+            "dps": 25,
+            "margen": 1.8
+          },
+          {
+            "id": 15296,
+            "dps": 22.7,
+            "margen": 1.9
+          },
+          {
+            "id": 2099,
+            "dps": 12.2,
+            "margen": 1.9
+          },
+          {
+            "id": 12653,
+            "dps": 10.2,
+            "margen": 1.9
+          },
+          {
+            "id": 13146,
+            "dps": 8.8,
+            "margen": 1.8
+          },
+          {
+            "id": 19558,
+            "dps": 8.1,
+            "margen": 1.8
+          }
+        ]
+      },
+      "conjuntos": [
+        {
+          "nombre": "Conjunto JcJ Premier (2 piezas)",
+          "bonus": "2 piezas: +20 de agilidad.",
+          "donde": "Honor (equipo Premier)",
+          "piezas": [
+            {
+              "ranura": "pies",
+              "id": 272496
+            },
+            {
+              "ranura": "hombros",
+              "id": 272640
+            }
+          ],
+          "dps": -6.1
+        },
+        {
+          "nombre": "Armadura de maestro de bestias (4 piezas)",
+          "bonus": "3 piezas: +8 de maná cada 5 s. 4 piezas: Perspicacia repentina (algunos Tiros automáticos devuelven maná).",
+          "donde": "Vendedor de cazadores: Mokvar (Orgrimmar) o Deliana (Forjaz)",
+          "piezas": [
+            {
+              "ranura": "pies",
+              "id": 226881
+            },
+            {
+              "ranura": "cabeza",
+              "id": 226887
+            },
+            {
+              "ranura": "hombros",
+              "id": 226884
+            },
+            {
+              "ranura": "munecas",
+              "id": 226885
+            }
+          ],
+          "dps": -9.7
+        }
+      ],
+      "largo": {
+        "piezas": [
+          {
+            "ranura": "manos",
+            "id": 226883
+          },
+          {
+            "ranura": "piernas",
+            "id": 18736
+          },
+          {
+            "ranura": "cuello",
+            "id": 22340
+          },
+          {
+            "ranura": "hombros",
+            "id": 226884
+          },
+          {
+            "ranura": "munecas",
+            "id": 226885
+          }
+        ],
+        "a": [
+          {
+            "t": "3 min",
+            "dps": -8.3
+          },
+          {
+            "t": "4 min",
+            "dps": 9.2
+          },
+          {
+            "t": "5 min",
+            "dps": 6.2
+          }
+        ]
+      }
+    },
+    "barato": {
+      "presupuesto": "barato",
+      "rep": null,
+      "dps": 924,
+      "golpe": "6.6",
+      "sim": "https://www.wowsims.com/forever/hunter/dps/#eNrEVF9sFFUX3zszO3v3tN92elnIcCl8l/0C9Nu0m9mBVSnibjFC1WiQRUmMiQzt7O6kuzObmVlqeULjAxL+GSPh34NaoqSiifig8mJifFATI4mmmGgIWZWgLzYQCO6DMTPTbactPpiQeB9mzv3de36/e8895wDBSEIy2o0qqI72I/QGQvSjBBYlnu6DGL51FMk/d4CIP3xBPhADAf/5KgIRn6nINzdBDDePIfmnBMTwnSNIvr4JRHy5IR8pgIAPX5JAxFONwPtoTT7qeZ+4JIGAPz+GQMAfvI+Ax4drEMPXDnbLU0mIQAxPvI7kE9FUv9S8IvV+/2aXcnvP9lfeQqeQeF775PkfBydR/JBxe9svE10/bLuKXjam0afnuraIwS0ucj259aqiKNmckssqWTWX7VeU3Holp6hKdsMXnHCJ45rcRCeshqVNREDaaWvDo8yt6MzV7LLupjCIIPSrGxxYCnEag2ivgG9ZbVidg0V8YxZWHGCQnETd0NUSOwG2N6pVZmtmWZ/Zkd3okGU0CVI6gUXCDUSoCAJwOWcgQlbSFSClEtB5AcWBx7cswknRWWWymazcauzVmWWzmmW3z+kMsGesalUfz9CeGVa+iSI0Cjyg3EvIc+fxZYs8TNbuHLMWez/RqLpGf7Fiuaxk2I6bocsX8ajeD3+bJJTK8J9UB8RVjxfjmwZtG2SUFIq6XddNlxVdwywzy2SNOnMt5lZsfVaRjVWMqs4eZRVtr85qmql5W5y6ZusZug660104Srg9EY8Y+JyyZguZUZD4AFNqDtlGH4EHyQBkSB8kW2I3dD3t6KzYqNUskw1pY6MhdNAe1kydeVcE3OSiwA8NDaaDH3mOPvtPSUhv4AoUg9gr4Mt/PDnPjs/E5BuLFOhDoBLlb9jl1LK7K4TI8nTzAobwdeYzhLjnjrCa/heWtEQJEr6zUdNH5jREfG4CkVW0J7RlLiHar26RfNHVbJdZJb9CSka54g6wsu56T1cbZ07dctmY4VashsuqluO9vmaywYZr+VoZ2ger0j2YI7GvRAE4SaBBfRQrluX67k0Uh9gurTrKDFPm02e42Rn5FZHXkD+ZU+tjVcsa9XXKmmEyfa9ujzNb14ZdwzKZa9T0DCu6Vn0m3Wrjc6dZ57Axwxxp1JnhsOGq5fg1ZTdM0zDLfUwzRwIiT07XhivM8Ypjj17y6mZMq44GyZ2hT8HG1P2QI+sBbuB2wGEN/R90t8QEdO4KVHwJSLTEDog/1nBcn28SLYGFMZAQWUNo0dXMEU+iZNnzzp2hsVQU+ItCJK0vblhe2vkPNtXhZaPXV/Dbp9Gs/U7IPheyJ0P2uyH7/Gmk0oVJQ/wu5toNXV2xMFtIHGIQLWlVx1tcVDRhz4XZGlpMhgNC/OaYVdVkuJUGqJpTt84PMbmPbvBbl0Cin3EcjlIvVsDSq7DYRpZc4CTMkehvMW8WveH91JWhdyEeAU+CFZ/gOnccTXMjL/IRf/QWpvkr3B2+hQ4iGZZBEl9LSq1DSBb/H2yYzu8WUsf5uD/ZXyp0B3CysPzUSW98mV9d8sdUXv2dY/n0x1zkXxlu4d7yPX53vrXvzcPPfp0bvFeKG/3vjrOFNmNhN6pP3kT7OnZoxgjb6RfGAYROomD5aj7N4++0LURGDPUiBT2ACmgIbUd19NcAu9fzjQ==",
+      "talentos": "https://www.wowhead.com/forever/talent-calc/hunter/vkndmh5320001505101251-00530502014",
+      "ranuras": {
+        "espalda": 13340,
+        "pecho": 18530,
+        "pies": 13967,
+        "anillo1": 272408,
+        "anillo2": 18500,
+        "manos": 15063,
+        "cabeza": 18421,
+        "piernas": 15062,
+        "principal": 279910,
+        "cuello": 15411,
+        "distancia": 19107,
+        "hombros": 18686,
+        "abalorio1": 22321,
+        "abalorio2": 13965,
+        "cintura": 272397,
+        "munecas": 18296
+      },
+      "opciones": {
+        "cabeza": [
+          {
+            "id": 252605,
+            "dps": 9.7,
+            "margen": 1
+          },
+          {
+            "id": 280019,
+            "dps": -5.5,
+            "margen": 1.3
+          },
+          {
+            "id": 282049,
+            "dps": -6,
+            "margen": 1.3
+          },
+          {
+            "id": 15684,
+            "dps": -7.5,
+            "margen": 1.4
+          },
+          {
+            "id": 15439,
+            "dps": -7.5,
+            "margen": 1.4
+          },
+          {
+            "id": 10272,
+            "dps": -7.5,
+            "margen": 1.4
+          }
+        ],
+        "cuello": [
+          {
+            "id": 19491,
+            "dps": -1.3,
+            "margen": 0.7
+          },
+          {
+            "id": 12048,
+            "dps": -3.1,
+            "margen": 0.7
+          },
+          {
+            "id": 18381,
+            "dps": -3.8,
+            "margen": 0.7
+          },
+          {
+            "id": 12046,
+            "dps": -3.8,
+            "margen": 0.7
+          },
+          {
+            "id": 22340,
+            "dps": -4.9,
+            "margen": 1.9
+          },
+          {
+            "id": 22150,
+            "dps": -6.2,
+            "margen": 1.9
+          }
+        ],
+        "hombros": [
+          {
+            "id": 272106,
+            "dps": 10.1,
+            "margen": 1.3
+          },
+          {
+            "id": 272105,
+            "dps": 10.1,
+            "margen": 1.3
+          },
+          {
+            "id": 18742,
+            "dps": -0.8,
+            "margen": 1
+          },
+          {
+            "id": 16708,
+            "dps": -1.1,
+            "margen": 1.7
+          },
+          {
+            "id": 13358,
+            "dps": -2,
+            "margen": 1.1
+          },
+          {
+            "id": 15686,
+            "dps": -3.1,
+            "margen": 1.1
+          }
+        ],
+        "espalda": [
+          {
+            "id": 18496,
+            "dps": -1,
+            "margen": 0.9
+          },
+          {
+            "id": 22269,
+            "dps": -3.7,
+            "margen": 0
+          },
+          {
+            "id": 284866,
+            "dps": -4.6,
+            "margen": 1.7
+          },
+          {
+            "id": 272414,
+            "dps": -5,
+            "margen": 1.8
+          },
+          {
+            "id": 272698,
+            "dps": -5.4,
+            "margen": 1
+          }
+        ],
+        "pecho": [
+          {
+            "id": 252483,
+            "dps": 10,
+            "margen": 2
+          },
+          {
+            "id": 226886,
+            "dps": 6,
+            "margen": 0.8
+          },
+          {
+            "id": 10784,
+            "dps": -1.5,
+            "margen": 1.1
+          },
+          {
+            "id": 11726,
+            "dps": -1.8,
+            "margen": 0.9
+          },
+          {
+            "id": 16721,
+            "dps": -3.6,
+            "margen": 1.8
+          },
+          {
+            "id": 15680,
+            "dps": -4.6,
+            "margen": 1.1
+          }
+        ],
+        "munecas": [
+          {
+            "id": 13211,
+            "dps": -1,
+            "margen": 0.9
+          },
+          {
+            "id": 270125,
+            "dps": -3.1,
+            "margen": 1.8
+          },
+          {
+            "id": 18375,
+            "dps": -3.7,
+            "margen": 1.7
+          },
+          {
+            "id": 16710,
+            "dps": -5.9,
+            "margen": 1.7
+          },
+          {
+            "id": 16681,
+            "dps": -5.9,
+            "margen": 1.7
+          },
+          {
+            "id": 15679,
+            "dps": -5.9,
+            "margen": 1.7
+          }
+        ],
+        "manos": [
+          {
+            "id": 13255,
+            "dps": -11.8,
+            "margen": 1.5
+          },
+          {
+            "id": 18349,
+            "dps": -12.4,
+            "margen": 1.8
+          },
+          {
+            "id": 13963,
+            "dps": -12.4,
+            "margen": 1.6
+          },
+          {
+            "id": 18368,
+            "dps": -12.8,
+            "margen": 1.8
+          },
+          {
+            "id": 21278,
+            "dps": -13.8,
+            "margen": 1.7
+          },
+          {
+            "id": 22410,
+            "dps": -16.3,
+            "margen": 1.8
+          }
+        ],
+        "cintura": [
+          {
+            "id": 18393,
+            "dps": -0.3,
+            "margen": 1
+          },
+          {
+            "id": 22232,
+            "dps": -4.4,
+            "margen": 1.7
+          },
+          {
+            "id": 22325,
+            "dps": -6,
+            "margen": 1
+          },
+          {
+            "id": 15683,
+            "dps": -7.2,
+            "margen": 1
+          },
+          {
+            "id": 15434,
+            "dps": -7.2,
+            "margen": 1
+          },
+          {
+            "id": 10269,
+            "dps": -7.2,
+            "margen": 1
+          }
+        ],
+        "piernas": [
+          {
+            "id": 18736,
+            "dps": -7,
+            "margen": 1.7
+          },
+          {
+            "id": 17754,
+            "dps": -10.2,
+            "margen": 1.7
+          },
+          {
+            "id": 12963,
+            "dps": -12.5,
+            "margen": 1.7
+          },
+          {
+            "id": 12903,
+            "dps": -12.5,
+            "margen": 1.8
+          },
+          {
+            "id": 18524,
+            "dps": -13.1,
+            "margen": 1.8
+          },
+          {
+            "id": 276746,
+            "dps": -13.5,
+            "margen": 1.8
+          }
+        ],
+        "pies": [
+          {
+            "id": 226881,
+            "dps": 3.6,
+            "margen": 2.2
+          },
+          {
+            "id": 14616,
+            "dps": -5,
+            "margen": 0.7
+          },
+          {
+            "id": 16675,
+            "dps": -7.2,
+            "margen": 1.8
+          },
+          {
+            "id": 13402,
+            "dps": -7.2,
+            "margen": 1.8
+          },
+          {
+            "id": 22231,
+            "dps": -7.3,
+            "margen": 0.8
+          },
+          {
+            "id": 16711,
+            "dps": -7.4,
+            "margen": 1.7
+          }
+        ],
+        "anillo1": [
+          {
+            "id": 19325,
+            "dps": 3.4,
+            "margen": 0.7
+          },
+          {
+            "id": 272406,
+            "dps": -3.4,
+            "margen": 0.7
+          },
+          {
+            "id": 17713,
+            "dps": -4.2,
+            "margen": 0.4
+          },
+          {
+            "id": 260217,
+            "dps": -5.1,
+            "margen": 1.8
+          },
+          {
+            "id": 13098,
+            "dps": -6.3,
+            "margen": 1.8
+          },
+          {
+            "id": 12017,
+            "dps": -7,
+            "margen": 1.8
+          }
+        ],
+        "anillo2": [
+          {
+            "id": 19325,
+            "dps": 5.7,
+            "margen": 0.7
+          },
+          {
+            "id": 272406,
+            "dps": -1.2,
+            "margen": 0.7
+          },
+          {
+            "id": 17713,
+            "dps": -2,
+            "margen": 0.3
+          },
+          {
+            "id": 260217,
+            "dps": -2.5,
+            "margen": 1.8
+          },
+          {
+            "id": 12017,
+            "dps": -3.9,
+            "margen": 1.8
+          },
+          {
+            "id": 11980,
+            "dps": -3.9,
+            "margen": 1.8
+          }
+        ],
+        "abalorio1": [
+          {
+            "id": 280065,
+            "dps": -4.2,
+            "margen": 1.8
+          },
+          {
+            "id": 18473,
+            "dps": -4.9,
+            "margen": 1.9
+          },
+          {
+            "id": 10455,
+            "dps": -5,
+            "margen": 1.8
+          },
+          {
+            "id": 18537,
+            "dps": -5,
+            "margen": 1.8
+          },
+          {
+            "id": 19120,
+            "dps": -5,
+            "margen": 1.8
+          },
+          {
+            "id": 280032,
+            "dps": -5.4,
+            "margen": 1.8
+          }
+        ],
+        "abalorio2": [
+          {
+            "id": 10455,
+            "dps": -3.4,
+            "margen": 1.8
+          },
+          {
+            "id": 280065,
+            "dps": -4.5,
+            "margen": 0.7
+          },
+          {
+            "id": 18537,
+            "dps": -5.4,
+            "margen": 0.7
+          },
+          {
+            "id": 18473,
+            "dps": -5.5,
+            "margen": 0.6
+          },
+          {
+            "id": 19120,
+            "dps": -6,
+            "margen": 1.5
+          }
+        ],
+        "principal": [
+          {
+            "id": 250619,
+            "dps": 0.2,
+            "margen": 1.5
+          },
+          {
+            "id": 280056,
+            "dps": -7.9,
+            "margen": 1.2
+          },
+          {
+            "id": 18725,
+            "dps": -10.1,
+            "margen": 1.9
+          },
+          {
+            "id": 18520,
+            "dps": -10.4,
+            "margen": 1.8
+          },
+          {
+            "id": 22314,
+            "dps": -10.7,
+            "margen": 1.8
+          },
+          {
+            "id": 18538,
+            "dps": -11.3,
+            "margen": 1.8
+          }
+        ],
+        "distancia": [
+          {
+            "id": 13023,
+            "dps": 23.2,
+            "margen": 1.8
+          },
+          {
+            "id": 15296,
+            "dps": 21.1,
+            "margen": 1.8
+          },
+          {
+            "id": 2099,
+            "dps": 10.6,
+            "margen": 1.8
+          },
+          {
+            "id": 12653,
+            "dps": 9.5,
+            "margen": 1.8
+          },
+          {
+            "id": 13146,
+            "dps": 7.7,
+            "margen": 1.8
+          },
+          {
+            "id": 15289,
+            "dps": 7.3,
+            "margen": 1.8
+          }
+        ]
+      },
+      "conjuntos": [
+        {
+          "nombre": "Conjunto JcJ Premier (2 piezas)",
+          "bonus": "2 piezas: +20 de agilidad.",
+          "donde": "Honor (equipo Premier)",
+          "piezas": [
+            {
+              "ranura": "pecho",
+              "id": 272490
+            },
+            {
+              "ranura": "hombros",
+              "id": 272640
+            }
+          ],
+          "dps": -1.7
+        }
+      ],
+      "largo": null
+    }
+  },
+  "objetos": {
+    "2099": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "10269": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "10272": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "10455": {
+      "origen": "Misión «La esencia de Eranikus»",
+      "stats": []
+    },
+    "10784": {
+      "origen": "El Templo de Atal'Hakkar · minijefes del balcón",
+      "stats": [
+        "+22 Attack Power."
+      ]
+    },
+    "11627": {
+      "origen": "Profundidades de Roca Negra · Domador de jaurías Grebmar",
+      "stats": [
+        "19 Agility",
+        "6 Stamina",
+        "6 Intellect"
+      ]
+    },
+    "11726": {
+      "origen": "Profundidades de Roca Negra · Gorosh el Endemoniado",
+      "stats": [
+        "16 Strength",
+        "14 Agility",
+        "18 Stamina",
+        "Improves your chance to get a critical strike by 1.5%."
+      ],
+      "conjunto": "The Gladiator"
+    },
+    "11980": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "12017": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "12046": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "12048": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "12552": {
+      "origen": "Profundidades de Roca Negra · enemigos normales",
+      "stats": [
+        "15 Agility",
+        "3 Stamina"
+      ]
+    },
+    "12653": {
+      "origen": "Cumbre de Roca Negra · Cazador de las Sombras Vosh'gajin",
+      "stats": [
+        "+22 Attack Power."
+      ]
+    },
+    "12903": {
+      "origen": "Misión «Quijotes del Desafiante cromático»",
+      "stats": [
+        "9 Strength",
+        "31 Agility",
+        "15 Stamina",
+        "7 Intellect"
+      ]
+    },
+    "12963": {
+      "origen": "Cumbre de Roca Negra · La Bestia",
+      "stats": [
+        "+24 Attack Power.",
+        "Improves your chance to hit by 1%.",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "13023": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": [
+        "10 Agility",
+        "4 Stamina"
+      ]
+    },
+    "13098": {
+      "origen": "Cumbre de Roca Negra · General Drakkisath",
+      "stats": [
+        "9 Stamina",
+        "+12 Attack Power.",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "13116": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": [
+        "22 Agility",
+        "7 Stamina",
+        "4 Intellect"
+      ]
+    },
+    "13122": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": [
+        "15 Agility"
+      ]
+    },
+    "13146": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "13211": {
+      "origen": "Cumbre de Roca Negra · Halycon",
+      "stats": [
+        "7 Agility",
+        "7 Stamina",
+        "Improves your chance to hit by 1%."
+      ]
+    },
+    "13255": {
+      "origen": "Cumbre de Roca Negra · Cazador de las Sombras Vosh'gajin",
+      "stats": []
+    },
+    "13340": {
+      "origen": "Stratholme · Barón Osahendido",
+      "stats": [
+        "15 Agility",
+        "+20 Attack Power."
+      ]
+    },
+    "13358": {
+      "origen": "Stratholme · Balnazzar",
+      "stats": [
+        "23 Agility",
+        "10 Stamina"
+      ]
+    },
+    "13402": {
+      "origen": "Stratholme · Timmy el Cruel",
+      "stats": [
+        "18 Agility",
+        "11 Stamina",
+        "10 Intellect"
+      ]
+    },
+    "13956": {
+      "origen": "Scholomance · Kirtonos el Heraldo",
+      "stats": [
+        "10 Stamina",
+        "19 Intellect",
+        "Improves your chance to hit by 1%."
+      ]
+    },
+    "13963": {
+      "origen": "Misión «La orden del Señor de la Guerra»",
+      "stats": [
+        "9 Agility",
+        "15 Stamina",
+        "Improves your chance to hit by 1.5%."
+      ]
+    },
+    "13965": {
+      "origen": "Misión «¡Por la Horda!»",
+      "stats": []
+    },
+    "13967": {
+      "origen": "Scholomance · Kirtonos el Heraldo",
+      "stats": [
+        "20 Agility",
+        "4 Intellect",
+        "Improves your chance to hit by 1%."
+      ]
+    },
+    "14616": {
+      "origen": "Scholomance · Instructor Malicia · o Scholomance · Doctor Theolen Krastinov · o Scholomance · Tradicionalista Polkelt · o Scholomance · El Devorador",
+      "stats": [
+        "9 Strength",
+        "8 Agility",
+        "10 Stamina",
+        "10 Intellect",
+        "Improves your chance to hit by 1%."
+      ],
+      "conjunto": "Bloodmail Regalia"
+    },
+    "15062": {
+      "origen": "Peletería",
+      "stats": [
+        "12 Stamina",
+        "+46 Attack Power.",
+        "Improves your chance to get a critical strike by 1%."
+      ],
+      "conjunto": "Devilsaur Armor"
+    },
+    "15063": {
+      "origen": "Peletería",
+      "stats": [
+        "9 Stamina",
+        "+28 Attack Power.",
+        "Improves your chance to get a critical strike by 1%."
+      ],
+      "conjunto": "Devilsaur Armor"
+    },
+    "15258": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "15289": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "15296": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "15411": {
+      "origen": "Misión «En sueños»",
+      "stats": [
+        "+26 Attack Power.",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "15434": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "15437": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "15439": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "15679": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "15680": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "15683": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "15684": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "15686": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "16675": {
+      "origen": "Stratholme · Nerub'enkan",
+      "stats": [
+        "21 Agility",
+        "9 Stamina",
+        "3 Intellect"
+      ],
+      "conjunto": "Beaststalker Armor"
+    },
+    "16681": {
+      "origen": "Cumbre de Roca Negra · enemigos normales · o Stratholme · enemigos normales",
+      "stats": [
+        "15 Agility",
+        "8 Stamina"
+      ],
+      "conjunto": "Beaststalker Armor"
+    },
+    "16708": {
+      "origen": "Stratholme · Cañonero Jefe Willey",
+      "stats": [
+        "22 Agility",
+        "9 Stamina",
+        "Improves your chance to hit by 0.2%."
+      ],
+      "conjunto": "Shadowcraft Armor"
+    },
+    "16710": {
+      "origen": "Scholomance · Instructor Malicia · o Scholomance · enemigos normales · o Stratholme · enemigos normales",
+      "stats": [
+        "15 Agility",
+        "7 Stamina"
+      ],
+      "conjunto": "Shadowcraft Armor"
+    },
+    "16711": {
+      "origen": "Scholomance · Traquesangre",
+      "stats": [
+        "21 Agility",
+        "9 Stamina",
+        "Improves your chance to hit by 0.3%."
+      ],
+      "conjunto": "Shadowcraft Armor"
+    },
+    "16721": {
+      "origen": "Cumbre de Roca Negra · General Drakkisath",
+      "stats": [
+        "26 Agility",
+        "13 Stamina",
+        "Improves your chance to hit by 0.8%."
+      ],
+      "conjunto": "Shadowcraft Armor"
+    },
+    "17713": {
+      "origen": "Maraudon · Princesa Theradras",
+      "stats": [
+        "6 Stamina",
+        "+20 Attack Power.",
+        "Improves your chance to hit by 1%."
+      ]
+    },
+    "17754": {
+      "origen": "Maraudon · Lord Lenguavil",
+      "stats": [
+        "20 Agility",
+        "8 Intellect"
+      ]
+    },
+    "18296": {
+      "origen": "La Masacre · enemigos normales",
+      "stats": [
+        "12 Agility",
+        "8 Stamina"
+      ]
+    },
+    "18349": {
+      "origen": "La Masacre · Illyanna Roblecuervo",
+      "stats": [
+        "15 Agility",
+        "Improves your chance to hit by 1%."
+      ]
+    },
+    "18368": {
+      "origen": "Misión «El aunto inacabado de Gordok»",
+      "stats": [
+        "9 Agility",
+        "10 Stamina",
+        "10 Intellect",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "18375": {
+      "origen": "La Masacre · Príncipe Tortheldrin",
+      "stats": [
+        "10 Agility",
+        "9 Stamina",
+        "+24 Attack Power."
+      ]
+    },
+    "18381": {
+      "origen": "La Masacre · Immol'thar",
+      "stats": [
+        "15 Agility"
+      ]
+    },
+    "18393": {
+      "origen": "La Masacre · Tendris Madeguerra",
+      "stats": [
+        "13 Agility",
+        "9 Stamina",
+        "6 Intellect",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "18421": {
+      "origen": "Misión «El tesoro de los Shen'dralar»",
+      "stats": [
+        "19 Agility",
+        "13 Stamina",
+        "10 Intellect",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "18473": {
+      "origen": "Misión «La mayor raza de cazadores»",
+      "stats": [
+        "10 Agility",
+        "+45 Attack Power when fighting Demons."
+      ]
+    },
+    "18496": {
+      "origen": "La Masacre · Guardia Mol'dar · o La Masacre · Guardia Slip'kik",
+      "stats": [
+        "10 Intellect",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "18500": {
+      "origen": "La Masacre · cofre del Tributo (ruta norte)",
+      "stats": [
+        "10 Agility",
+        "Improves your chance to hit by 1%."
+      ]
+    },
+    "18506": {
+      "origen": "Peletería",
+      "stats": [
+        "23 Agility",
+        "9 Stamina"
+      ]
+    },
+    "18511": {
+      "origen": "Peletería",
+      "stats": [
+        "17 Agility",
+        "8 Stamina"
+      ]
+    },
+    "18520": {
+      "origen": "La Masacre · Rey Gordok",
+      "stats": [
+        "+50 Attack Power.",
+        "Improves your chance to get a critical strike by 1%.",
+        "+33 Attack Power when fighting Humanoids."
+      ]
+    },
+    "18524": {
+      "origen": "La Masacre · Rey Gordok",
+      "stats": [
+        "14 Agility",
+        "21 Stamina",
+        "13 Intellect",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "18530": {
+      "origen": "La Masacre · cofre del Tributo (ruta norte)",
+      "stats": [
+        "8 Strength",
+        "20 Agility",
+        "13 Stamina",
+        "8 Intellect",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "18537": {
+      "origen": "La Masacre · cofre del Tributo (ruta norte)",
+      "stats": [
+        "+30 Attack Power.",
+        "+30 Attack Power when fighting Mechanicals."
+      ]
+    },
+    "18538": {
+      "origen": "La Masacre · cofre del Tributo (ruta norte)",
+      "stats": [
+        "10 Strength",
+        "9 Stamina",
+        "Improves your chance to get a critical strike by 2%."
+      ]
+    },
+    "18686": {
+      "origen": "Scholomance · Traquesangre",
+      "stats": [
+        "19 Agility",
+        "9 Stamina",
+        "12 Intellect"
+      ]
+    },
+    "18725": {
+      "origen": "Stratholme · Magistrado Barthilas",
+      "stats": [
+        "+56 Attack Power.",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "18736": {
+      "origen": "Stratholme · enemigos normales",
+      "stats": [
+        "30 Agility",
+        "9 Stamina",
+        "Improves your chance to hit by 1%."
+      ]
+    },
+    "18742": {
+      "origen": "Stratholme · enemigos normales",
+      "stats": [
+        "22 Agility",
+        "9 Stamina",
+        "6 Intellect"
+      ]
+    },
+    "19107": {
+      "origen": "Misión «La leyenda de Korrak» · o Misión «Héroe de Lobo Gélido»",
+      "stats": [
+        "8 Strength",
+        "7 Agility"
+      ]
+    },
+    "19120": {
+      "origen": "Misión «Oferta de empleo: capitán de la guardia de Poblado Sañadiente»",
+      "faccion": "horda",
+      "alianza": 270275,
+      "stats": [
+        "+14 Attack Power.",
+        "Improves your chance to hit by 0.7%."
+      ]
+    },
+    "19325": {
+      "origen": "Exaltado con el Clan Lobo Gélido (Alianza: Guardia Pico Tormenta) · o Vendedor · Grunnda Cuorelupo (Valle de Alterac) · o Vendedor · Jekyll Flandring (Montañas de Alterac)",
+      "stats": [
+        "10 Stamina",
+        "+14 Attack Power.",
+        "Improves your chance to hit by 1%.",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "19491": {
+      "origen": "Feria de la Luna Negra · 1200 boletos",
+      "stats": [
+        "10 Strength",
+        "19 Agility",
+        "10 Stamina"
+      ]
+    },
+    "19534": {
+      "origen": "Vendedor · Kelm Hargunth (Los Baldíos)",
+      "faccion": "horda",
+      "alianza": 19538,
+      "stats": [
+        "15 Agility",
+        "10 Stamina"
+      ]
+    },
+    "19558": {
+      "origen": "Vendedor · Kelm Hargunth (Los Baldíos)",
+      "faccion": "horda",
+      "alianza": 19562,
+      "stats": [
+        "4 Agility",
+        "10 Stamina"
+      ]
+    },
+    "20150": {
+      "origen": "Honorable con Los Rapiñadores (Alianza: Liga de Arathor) · o Vendedor · Rutherford Twing (Tierras Altas de Arathi)",
+      "faccion": "horda",
+      "alianza": 20043,
+      "stats": [
+        "10 Stamina",
+        "+34 Attack Power.",
+        "Improves your chance to get a critical strike by 1%."
+      ],
+      "conjunto": "The Defiler's Determination"
+    },
+    "20190": {
+      "origen": "Honorable con Los Rapiñadores (Alianza: Liga de Arathor) · o Vendedor · Rutherford Twing (Tierras Altas de Arathi)",
+      "faccion": "horda",
+      "alianza": 20045,
+      "stats": [
+        "7 Stamina",
+        "+34 Attack Power.",
+        "Improves your chance to get a critical strike by 1%."
+      ],
+      "conjunto": "The Defiler's Purpose"
+    },
+    "20525": {
+      "origen": "Botín del mundo (casa de subastas)",
+      "stats": []
+    },
+    "21278": {
+      "origen": "Peletería",
+      "stats": [
+        "Improves your chance to hit by 1%.",
+        "Improves your chance to get a critical strike by 1%."
+      ],
+      "conjunto": "Stormshroud Armor"
+    },
+    "22150": {
+      "origen": "Misión «La vendetta de Falrin»",
+      "stats": [
+        "7 Stamina",
+        "+24 Attack Power.",
+        "Improves your chance to hit by 1%."
+      ]
+    },
+    "22207": {
+      "origen": "Profundidades de Roca Negra · Emperador Dagran Thaurissan",
+      "stats": [
+        "15 Agility",
+        "14 Stamina",
+        "6 Intellect"
+      ]
+    },
+    "22231": {
+      "origen": "Cumbre de Roca Negra · Maestro de guerra Voone",
+      "stats": [
+        "11 Stamina",
+        "18 Intellect",
+        "Improves your chance to hit by 1%."
+      ]
+    },
+    "22232": {
+      "origen": "Cumbre de Roca Negra · Urok Aullapocalipsis",
+      "stats": [
+        "21 Agility",
+        "Improves your chance to hit by 1%."
+      ]
+    },
+    "22269": {
+      "origen": "Cumbre de Roca Negra · General Drakkisath",
+      "stats": [
+        "16 Agility",
+        "9 Stamina"
+      ]
+    },
+    "22314": {
+      "origen": "La Masacre · Isalien",
+      "stats": [
+        "30 Agility",
+        "+36 Attack Power when fighting Beasts."
+      ]
+    },
+    "22321": {
+      "origen": "Cumbre de Roca Negra · Señor supremo Vermiothalak",
+      "stats": []
+    },
+    "22325": {
+      "origen": "Cumbre de Roca Negra · Mor Ruciapezuña",
+      "stats": [
+        "22 Agility",
+        "9 Stamina"
+      ]
+    },
+    "22340": {
+      "origen": "Cumbre de Roca Negra · Lord Valthalak",
+      "stats": [
+        "10 Agility",
+        "Improves your chance to hit by 1%."
+      ]
+    },
+    "22410": {
+      "origen": "Stratholme · Barón Osahendido",
+      "stats": [
+        "20 Agility",
+        "10 Stamina",
+        "6 Intellect"
+      ]
+    },
+    "219345": {
+      "origen": "Misión «La bestia domada»",
+      "stats": []
+    },
+    "226881": {
+      "origen": "Vendedor · Mokvar (Orgrimmar) o Deliana (Forjaz)",
+      "stats": [
+        "24 Agility",
+        "13 Stamina",
+        "7 Intellect"
+      ],
+      "conjunto": "Beastmaster Armor"
+    },
+    "226882": {
+      "origen": "Vendedor · Mokvar (Orgrimmar) o Deliana (Forjaz)",
+      "stats": [
+        "28 Agility",
+        "14 Stamina",
+        "11 Intellect"
+      ],
+      "conjunto": "Beastmaster Armor"
+    },
+    "226883": {
+      "origen": "Vendedor · Mokvar (Orgrimmar) o Deliana (Forjaz)",
+      "stats": [
+        "14 Agility",
+        "12 Stamina",
+        "10 Intellect"
+      ],
+      "conjunto": "Beastmaster Armor"
+    },
+    "226884": {
+      "origen": "Vendedor · Mokvar (Orgrimmar) o Deliana (Forjaz)",
+      "stats": [
+        "13 Agility",
+        "18 Stamina",
+        "12 Intellect"
+      ],
+      "conjunto": "Beastmaster Armor"
+    },
+    "226885": {
+      "origen": "Vendedor · Mokvar (Orgrimmar) o Deliana (Forjaz)",
+      "stats": [
+        "16 Agility",
+        "6 Stamina",
+        "7 Intellect"
+      ],
+      "conjunto": "Beastmaster Armor"
+    },
+    "226886": {
+      "origen": "Vendedor · Mokvar (Orgrimmar) o Deliana (Forjaz)",
+      "stats": [
+        "25 Agility",
+        "16 Stamina",
+        "13 Intellect",
+        "Improves your chance to get a critical strike by 1%."
+      ],
+      "conjunto": "Beastmaster Armor"
+    },
+    "226887": {
+      "origen": "Vendedor · Mokvar (Orgrimmar) o Deliana (Forjaz)",
+      "stats": [
+        "23 Agility",
+        "23 Stamina",
+        "14 Intellect",
+        "Improves your chance to hit by 1%."
+      ],
+      "conjunto": "Beastmaster Armor"
+    },
+    "226888": {
+      "origen": "Vendedor · Mokvar (Orgrimmar) o Deliana (Forjaz)",
+      "stats": [
+        "16 Agility",
+        "16 Stamina",
+        "10 Intellect"
+      ],
+      "conjunto": "Beastmaster Armor"
+    },
+    "250619": {
+      "origen": "Herrería",
+      "stats": [
+        "16 Agility",
+        "+54 Attack Power.",
+        "Improves your chance to hit by 1%."
+      ]
+    },
+    "252483": {
+      "origen": "Peletería",
+      "stats": [
+        "37 Agility",
+        "Improves your chance to hit by 1%.",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "252484": {
+      "origen": "Peletería",
+      "stats": [
+        "33 Strength",
+        "18 Agility",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "252605": {
+      "origen": "Peletería",
+      "stats": [
+        "21 Agility",
+        "38 Intellect",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "260205": {
+      "origen": "Solo Alianza · Misión «Tu recompensa final»",
+      "faccion": "alianza",
+      "stats": []
+    },
+    "260217": {
+      "origen": "Misión «Reclamación Faucenegra»",
+      "stats": [
+        "14 Agility",
+        "8 Intellect"
+      ]
+    },
+    "270125": {
+      "origen": "Misión «La Membrana de Lethtendris»",
+      "stats": [
+        "14 Agility",
+        "9 Intellect"
+      ]
+    },
+    "272099": {
+      "origen": "Exaltado con los Trols Lanza Negra (Alianza: Theramore) · o Vendedor · Creeg Bothunk (Los Baldíos)",
+      "faccion": "horda",
+      "alianza": 271948,
+      "stats": [
+        "11 Strength",
+        "27 Agility",
+        "15 Stamina"
+      ]
+    },
+    "272105": {
+      "origen": "Exaltado con los Trols Lanza Negra (Alianza: Theramore) · o Vendedor · Creeg Bothunk (Los Baldíos)",
+      "faccion": "horda",
+      "alianza": 271955,
+      "stats": [
+        "27 Agility",
+        "12 Stamina",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "272106": {
+      "origen": "Exaltado con los Trols Lanza Negra (Alianza: Theramore) · o Vendedor · Creeg Bothunk (Los Baldíos)",
+      "faccion": "horda",
+      "alianza": 271956,
+      "stats": [
+        "27 Agility",
+        "12 Stamina",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "272397": {
+      "origen": "Vendedor · Pix Xizzix (Vega de Tuercespina)",
+      "stats": [
+        "24 Agility",
+        "11 Stamina",
+        "14 Intellect"
+      ]
+    },
+    "272406": {
+      "origen": "Vendedor · Pix Xizzix (Vega de Tuercespina)",
+      "stats": [
+        "14 Intellect",
+        "Improves your chance to hit by 1%."
+      ]
+    },
+    "272408": {
+      "origen": "Vendedor · Pix Xizzix (Vega de Tuercespina)",
+      "stats": [
+        "14 Agility",
+        "8 Stamina",
+        "Improves your chance to hit by 1%."
+      ]
+    },
+    "272414": {
+      "origen": "Vendedor · Pix Xizzix (Vega de Tuercespina)",
+      "stats": [
+        "8 Stamina",
+        "+28 Attack Power.",
+        "Improves your chance to hit by 1%."
+      ]
+    },
+    "272437": {
+      "origen": "Vendedor · Pix Xizzix (Vega de Tuercespina)",
+      "stats": []
+    },
+    "272490": {
+      "origen": "JcJ · equipo Premier (honor)",
+      "stats": [
+        "14 Agility",
+        "19 Stamina",
+        "8 Intellect",
+        "+14 Attack Power."
+      ],
+      "conjunto": "Champion's Pursuit"
+    },
+    "272492": {
+      "origen": "JcJ · equipo Premier (honor)",
+      "stats": [
+        "13 Agility",
+        "19 Stamina",
+        "9 Intellect"
+      ],
+      "conjunto": "Champion's Pursuit"
+    },
+    "272495": {
+      "origen": "JcJ · equipo Premier (honor)",
+      "stats": [
+        "8 Agility",
+        "20 Stamina",
+        "6 Intellect",
+        "+12 Attack Power."
+      ],
+      "conjunto": "Champion's Pursuit"
+    },
+    "272496": {
+      "origen": "JcJ · equipo Premier (honor)",
+      "stats": [
+        "11 Agility",
+        "19 Stamina",
+        "5 Intellect",
+        "+12 Attack Power."
+      ],
+      "conjunto": "Champion's Pursuit"
+    },
+    "272640": {
+      "origen": "JcJ · equipo Premier (honor)",
+      "stats": [
+        "13 Agility",
+        "19 Stamina",
+        "+12 Attack Power."
+      ],
+      "conjunto": "Champion's Pursuit"
+    },
+    "272698": {
+      "origen": "JcJ · equipo Premier (honor)",
+      "stats": [
+        "8 Strength",
+        "8 Agility",
+        "8 Stamina",
+        "8 Intellect"
+      ]
+    },
+    "272736": {
+      "origen": "JcJ · equipo Premier (honor)",
+      "stats": [
+        "13 Agility",
+        "19 Stamina",
+        "+12 Attack Power."
+      ],
+      "conjunto": "Lieutenant Commander's Pursuit"
+    },
+    "276746": {
+      "origen": "Prisión de Alcaz · Rugellama",
+      "stats": [
+        "20 Agility",
+        "Improves your chance to hit by 1%."
+      ],
+      "conjunto": "Defias Enforcer's Garb"
+    },
+    "279910": {
+      "origen": "Misión «Cartografiar el camino»",
+      "stats": [
+        "26 Agility",
+        "Improves your chance to hit by 1.6%.",
+        "+33 Attack Power when fighting Beasts."
+      ]
+    },
+    "280019": {
+      "origen": "El Bancal del Creador · Pezuña Trueno",
+      "stats": [
+        "17 Agility",
+        "24 Stamina",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "280032": {
+      "origen": "El Bancal del Creador · Rayo · o El Bancal del Creador · Vitrix",
+      "stats": []
+    },
+    "280056": {
+      "origen": "Bastión Faucenegra · Diapaan el Diabólico",
+      "stats": [
+        "19 Strength",
+        "8 Intellect",
+        "Improves your chance to hit by 1.5%.",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "280065": {
+      "origen": "Bastión Faucenegra · Behemoth Faucenegra",
+      "stats": [
+        "+34 Attack Power."
+      ]
+    },
+    "280074": {
+      "origen": "Bastión Faucenegra · Varrox Pezuña Lúgubre",
+      "stats": [
+        "4 Strength",
+        "4 Agility",
+        "4 Stamina",
+        "4 Intellect"
+      ]
+    },
+    "280078": {
+      "origen": "Objeto nuevo de Forever (origen aún sin confirmar)",
+      "stats": [
+        "11 Agility",
+        "12 Stamina",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "282049": {
+      "origen": "Las Estepas Ardientes · Morifauces",
+      "stats": [
+        "16 Agility",
+        "6 Stamina",
+        "Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "284866": {
+      "origen": "Feralas · Arash-ethis",
+      "stats": [
+        "10 Agility",
+        "Improves your chance to hit by 0.5%."
+      ]
+    }
+  }
+}

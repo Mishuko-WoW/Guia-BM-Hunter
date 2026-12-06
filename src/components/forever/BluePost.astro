@@ -1,0 +1,70 @@
+---
+// «Blue post» al principio de General (Forever): los cambios de Blizzard que afectan al Cazador de Bestias,
+// al estilo de las notas de los desarrolladores. Desplegable (abierto por defecto); si el visitante lo pliega,
+// se recuerda para ese parche (localStorage `bp-plegado` = fecha). Datos: `parche` en
+// src/content/data/forever-general.json (titulo, fecha, enlace, nota, cambios[{hechizo, antes?, ahora, texto}],
+// resumen[], pie). Solo cambios que afectan al BM. Estilos: bloque «BLUE POST» de forever.css.
+import { getSpell, foreverIcon } from '../../lib/spells';
+import { md } from '../../lib/markup';
+
+type Cambio = { hechizo: string; nombre?: string; antes?: string; ahora: string; texto: string };
+type Parche = { titulo: string; fecha: string; enlace: string; nota: string; cambios: Cambio[]; resumen: string[]; pie?: string };
+interface Props { parche: Parche }
+const { parche } = Astro.props;
+const tip = (nombre: string) => {
+  const s = getSpell(nombre);
+  return { 'data-name': nombre, 'data-type': s?.type ?? '', 'data-desc': s?.desc ?? '' };
+};
+---
+
+<details class="bp" open data-bp={parche.fecha} id="bp">
+  <summary class="bp-cab">
+    <span class="bp-logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2 3 6v6c0 5 3.8 9.4 9 10 5.2-.6 9-5 9-10V6l-9-4z" fill="currentColor" /></svg>
+    </span>
+    <span class="bp-cab__txt">
+      <span class="bp-cab__meta"><span class="bp-nuevo">Nuevo</span> Blue post · {parche.fecha}</span>
+      <span class="bp-cab__titulo">{parche.titulo}</span>
+    </span>
+    <span class="bp-cab__btn" aria-hidden="true"><span class="bp-abrir">Leer</span><span class="bp-cerrar">Ocultar</span></span>
+  </summary>
+
+  <div class="bp-cuerpo">
+    <blockquote class="bp-nota" set:html={md(parche.nota)} />
+    <ul class="bp-cambios">
+      {parche.cambios.map((c) => (
+        <li>
+          <img src={foreverIcon(c.hechizo)} alt="" width="44" height="44" loading="lazy" {...tip(c.hechizo)} />
+          <div>
+            <h3>{c.nombre ?? c.hechizo}</h3>
+            <p class="bp-valor">{c.antes && <><s>{c.antes}</s><span class="bp-flecha" aria-hidden="true">→</span><span class="sr-only"> pasa a </span></>}<b>{c.ahora}</b></p>
+            <p set:html={md(c.texto)} />
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div class="bp-resumen">
+      <h3>Qué cambia en esta guía</h3>
+      <ul>{parche.resumen.map((t) => <li set:html={md(t)} />)}</ul>
+    </div>
+    <footer class="bp-pie">
+      {parche.pie && <span set:html={md(parche.pie)} />}
+      <a href={parche.enlace} target="_blank" rel="noopener">Notas originales de Blizzard (inglés)</a>
+    </footer>
+  </div>
+</details>
+
+<script is:inline>
+  // Si el visitante pliega el blue post, se queda plegado hasta que haya uno nuevo (otra fecha)
+  (() => {
+    const d = document.getElementById('bp');
+    if (!d) return;
+    try {
+      if (localStorage.getItem('bp-plegado') === d.dataset.bp) d.open = false;
+      d.addEventListener('toggle', () => {
+        if (d.open) localStorage.removeItem('bp-plegado');
+        else localStorage.setItem('bp-plegado', d.dataset.bp);
+      });
+    } catch (e) { /* sin localStorage: siempre abierto */ }
+  })();
+</script>

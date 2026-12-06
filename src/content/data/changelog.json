@@ -1,5 +1,40 @@
 [
   {
+    "fecha": "2026-12-06",
+    "version": "forever",
+    "pestana": "mecanicas",
+    "texto": "Nerfeo del Cazador del 4 de diciembre: qué afecta al BM, en",
+    "enlace": "General"
+  },
+  {
+    "fecha": "2026-12-06",
+    "version": "forever",
+    "pestana": "bis",
+    "texto": "BiS pre-raid simulado: presupuesto, reputación, por qué cada pieza y opciones por ranura en",
+    "enlace": "BiS y Consumibles"
+  },
+  {
+    "fecha": "2026-12-06",
+    "version": "forever",
+    "pestana": "estadisticas",
+    "texto": "Prioridad de estadísticas simulada y golpe del nuevo pre-raid en",
+    "enlace": "Stats"
+  },
+  {
+    "fecha": "2026-12-06",
+    "version": "forever",
+    "pestana": "rotacion",
+    "texto": "Lluvia con 30 s de reutilización en el área de",
+    "enlace": "Rotación"
+  },
+  {
+    "fecha": "2026-12-06",
+    "version": "forever",
+    "pestana": "mascotas",
+    "texto": "Rangos máximos nuevos (Pellizco, Flagelo, Desgarro salvaje, Explosión sónica…) en",
+    "enlace": "Mascotas"
+  },
+  {
     "fecha": "2026-11-26",
     "version": "forever",
     "pestana": "bis",

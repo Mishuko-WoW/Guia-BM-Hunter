@@ -1,5 +1,10 @@
 {
   "item": {
+    "9179": {
+      "nombre": "Elixir de intelecto superior",
+      "calidad": 1,
+      "icono": "inv_potion_10"
+    },
     "10309": {
       "nombre": "Pergamino de Agilidad IV",
       "calidad": 1,
@@ -9,6 +14,11 @@
       "nombre": "Mira de francotirador",
       "calidad": 1,
       "icono": "inv_misc_spyglass_02"
+    },
+    "11647": {
+      "nombre": "Arcano de Voracidad inferior",
+      "calidad": 2,
+      "icono": "inv_misc_gem_03"
     },
     "13340": {
       "nombre": "Manteo del Barón negro",
@@ -150,10 +160,20 @@
       "calidad": 3,
       "icono": "inv_shoulder_14"
     },
+    "20745": {
+      "nombre": "Aceite de maná menor",
+      "calidad": 1,
+      "icono": "inv_potion_98"
+    },
     "22410": {
       "nombre": "Guanteletes de Destreza",
       "calidad": 3,
       "icono": "inv_gauntlets_11"
+    },
+    "250072": {
+      "nombre": "Filete Golpeveloz",
+      "calidad": 1,
+      "icono": "inv_misc_food_49"
     },
     "276396": {
       "nombre": "Ezra's Seal of Authenticity",
@@ -167,11 +187,6 @@
     }
   },
   "spell": {
-    "13882": {
-      "nombre": "Encantar capa: agilidad inferior",
-      "calidad": 1,
-      "icono": "inv_enchant_formulagood_01"
-    },
     "13890": {
       "nombre": "Encantar botas: velocidad menor",
       "calidad": 1,
@@ -184,6 +199,26 @@
     },
     "20025": {
       "nombre": "Encantar pechera: estadísticas superiores",
+      "calidad": 1,
+      "icono": "inv_enchant_formulagood_01"
+    },
+    "27837": {
+      "nombre": "Encantar arma 2M: agilidad",
+      "calidad": 1,
+      "icono": "inv_misc_note_01"
+    },
+    "1219587": {
+      "nombre": "Encantar capa: agilidad",
+      "calidad": 1,
+      "icono": "inv_enchant_formulasuperior_01"
+    },
+    "1248599": {
+      "nombre": "Encantar brazal: agilidad excelente",
+      "calidad": 1,
+      "icono": "inv_enchant_formulagood_01"
+    },
+    "1249059": {
+      "nombre": "Encantar collar: agilidad",
       "calidad": 1,
       "icono": "inv_enchant_formulagood_01"
     }

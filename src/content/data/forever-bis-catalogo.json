@@ -13,6 +13,20 @@
       "pecho"
     ]
   },
+  "2099": {
+    "nombre": "Cañón de mano enano",
+    "calidad": 4,
+    "icono": "inv_weapon_rifle_09",
+    "slot": "A distancia",
+    "tipo": "Arma de fuego",
+    "nivel": 53,
+    "ilvl": 58,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "distancia"
+    ]
+  },
   "2245": {
     "nombre": "Yelmo de Narv",
     "calidad": 4,
@@ -56,6 +70,77 @@
       "anillo2"
     ]
   },
+  "10269": {
+    "nombre": "Faja de obra maestra",
+    "calidad": 2,
+    "icono": "inv_belt_11",
+    "slot": "Cintura",
+    "tipo": "Malla",
+    "nivel": 57,
+    "ilvl": 62,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cintura"
+    ]
+  },
+  "10272": {
+    "nombre": "Aro de obra maestra",
+    "calidad": 2,
+    "icono": "inv_jewelry_ring_03",
+    "slot": "Cabeza",
+    "tipo": "Malla",
+    "nivel": 58,
+    "ilvl": 63,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cabeza"
+    ]
+  },
+  "10455": {
+    "nombre": "Esencia encadenada de Eranikus",
+    "calidad": 2,
+    "icono": "inv_stone_03",
+    "slot": "Alhaja",
+    "tipo": "",
+    "nivel": null,
+    "ilvl": 60,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "abalorio1",
+      "abalorio2"
+    ]
+  },
+  "10784": {
+    "nombre": "Peto Atal'ai",
+    "calidad": 3,
+    "icono": "inv_chest_chain_05",
+    "slot": "Pecho",
+    "tipo": "Malla",
+    "nivel": 47,
+    "ilvl": 52,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "pecho"
+    ]
+  },
+  "11627": {
+    "nombre": "Grebas de Pie de flota",
+    "calidad": 3,
+    "icono": "inv_boots_01",
+    "slot": "Pies",
+    "tipo": "Malla",
+    "nivel": 48,
+    "ilvl": 53,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "pies"
+    ]
+  },
   "11726": {
     "nombre": "Cadena de gladiador indómito",
     "calidad": 4,
@@ -68,6 +153,64 @@
     "clases": [],
     "ranuras": [
       "pecho"
+    ]
+  },
+  "11980": {
+    "nombre": "Anillo ópalo",
+    "calidad": 2,
+    "icono": "inv_jewelry_ring_05",
+    "slot": "Dedo",
+    "tipo": "",
+    "nivel": 59,
+    "ilvl": 64,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "anillo1",
+      "anillo2"
+    ]
+  },
+  "12017": {
+    "nombre": "Sortija prismática",
+    "calidad": 2,
+    "icono": "inv_jewelry_ring_09",
+    "slot": "Dedo",
+    "tipo": "",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "anillo1",
+      "anillo2"
+    ]
+  },
+  "12046": {
+    "nombre": "Collar de la selva",
+    "calidad": 2,
+    "icono": "inv_jewelry_necklace_01",
+    "slot": "Cuello",
+    "tipo": "",
+    "nivel": 55,
+    "ilvl": 60,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cuello"
+    ]
+  },
+  "12048": {
+    "nombre": "Colgante prismático",
+    "calidad": 2,
+    "icono": "inv_jewelry_necklace_11",
+    "slot": "Cuello",
+    "tipo": "",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cuello"
     ]
   },
   "12103": {
@@ -170,6 +313,20 @@
       "hombros"
     ]
   },
+  "12963": {
+    "nombre": "Leotardos de maestro del acero",
+    "calidad": 3,
+    "icono": "inv_pants_06",
+    "slot": "Piernas",
+    "tipo": "Cuero",
+    "nivel": 58,
+    "ilvl": 63,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "piernas"
+    ]
+  },
   "13023": {
     "nombre": "Arco largo de cuero de águila",
     "calidad": 3,
@@ -227,6 +384,20 @@
       "anillo2"
     ]
   },
+  "13116": {
+    "nombre": "Bufas de lo oculto",
+    "calidad": 3,
+    "icono": "inv_shoulder_18",
+    "slot": "Hombro",
+    "tipo": "Cuero",
+    "nivel": 56,
+    "ilvl": 61,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "hombros"
+    ]
+  },
   "13120": {
     "nombre": "Brazales Furiahonda",
     "calidad": 3,
@@ -253,6 +424,20 @@
     "clases": [],
     "ranuras": [
       "espalda"
+    ]
+  },
+  "13146": {
+    "nombre": "Escopeta de conchas",
+    "calidad": 3,
+    "icono": "inv_weapon_rifle_08",
+    "slot": "A distancia",
+    "tipo": "Arma de fuego",
+    "nivel": 53,
+    "ilvl": 58,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "distancia"
     ]
   },
   "13211": {
@@ -314,6 +499,20 @@
       "espalda"
     ]
   },
+  "13358": {
+    "nombre": "Hombreras lenguavermis",
+    "calidad": 3,
+    "icono": "inv_shoulder_24",
+    "slot": "Hombro",
+    "tipo": "Cuero",
+    "nivel": 58,
+    "ilvl": 63,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "hombros"
+    ]
+  },
   "13392": {
     "nombre": "Lacre de jefe de correos",
     "calidad": 3,
@@ -358,6 +557,20 @@
       "cabeza"
     ],
     "origen": "Stratholme · El Imperdonable"
+  },
+  "13956": {
+    "nombre": "Garra de Andros",
+    "calidad": 3,
+    "icono": "inv_belt_12",
+    "slot": "Cintura",
+    "tipo": "Tela",
+    "nivel": 56,
+    "ilvl": 61,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cintura"
+    ]
   },
   "13963": {
     "nombre": "Mandiletes de maña de Voone",
@@ -462,6 +675,48 @@
     ],
     "origen": "Peletería"
   },
+  "15258": {
+    "nombre": "Hoja de guerra divina",
+    "calidad": 2,
+    "icono": "inv_sword_26",
+    "slot": "Dos manos",
+    "tipo": "Espada",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "principal"
+    ]
+  },
+  "15289": {
+    "nombre": "Arco Arcogolpe",
+    "calidad": 2,
+    "icono": "inv_weapon_bow_06",
+    "slot": "A distancia",
+    "tipo": "Arco",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "distancia"
+    ]
+  },
+  "15296": {
+    "nombre": "Arco de ojo de halcón",
+    "calidad": 2,
+    "icono": "inv_weapon_bow_12",
+    "slot": "A distancia",
+    "tipo": "Arco",
+    "nivel": 58,
+    "ilvl": 63,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "distancia"
+    ]
+  },
   "15411": {
     "nombre": "Marca de Fordring",
     "calidad": 3,
@@ -474,6 +729,118 @@
     "clases": [],
     "ranuras": [
       "cuello"
+    ]
+  },
+  "15434": {
+    "nombre": "Fajín supremo",
+    "calidad": 2,
+    "icono": "inv_belt_12",
+    "slot": "Cintura",
+    "tipo": "Cuero",
+    "nivel": 56,
+    "ilvl": 61,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cintura"
+    ]
+  },
+  "15437": {
+    "nombre": "Manteo supremo",
+    "calidad": 2,
+    "icono": "inv_misc_cape_02",
+    "slot": "Espalda",
+    "tipo": "",
+    "nivel": 56,
+    "ilvl": 61,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "espalda"
+    ]
+  },
+  "15439": {
+    "nombre": "Corona suprema",
+    "calidad": 2,
+    "icono": "inv_crown_01",
+    "slot": "Cabeza",
+    "tipo": "Cuero",
+    "nivel": 59,
+    "ilvl": 64,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cabeza"
+    ]
+  },
+  "15679": {
+    "nombre": "Brazales triunfantes",
+    "calidad": 2,
+    "icono": "inv_bracer_03",
+    "slot": "Muñeca",
+    "tipo": "Malla",
+    "nivel": 56,
+    "ilvl": 61,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "munecas"
+    ]
+  },
+  "15680": {
+    "nombre": "Coraza triunfante",
+    "calidad": 2,
+    "icono": "inv_chest_plate16",
+    "slot": "Pecho",
+    "tipo": "Malla",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "pecho"
+    ]
+  },
+  "15683": {
+    "nombre": "Faja triunfante",
+    "calidad": 2,
+    "icono": "inv_belt_11",
+    "slot": "Cintura",
+    "tipo": "Malla",
+    "nivel": 55,
+    "ilvl": 60,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cintura"
+    ]
+  },
+  "15684": {
+    "nombre": "Capacete triunfante",
+    "calidad": 2,
+    "icono": "inv_helmet_12",
+    "slot": "Cabeza",
+    "tipo": "Malla",
+    "nivel": 59,
+    "ilvl": 64,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cabeza"
+    ]
+  },
+  "15686": {
+    "nombre": "Hombreras triunfantes",
+    "calidad": 2,
+    "icono": "inv_shoulder_23",
+    "slot": "Hombro",
+    "tipo": "Malla",
+    "nivel": 58,
+    "ilvl": 63,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "hombros"
     ]
   },
   "16675": {
@@ -502,6 +869,48 @@
     "clases": [],
     "ranuras": [
       "piernas"
+    ]
+  },
+  "16681": {
+    "nombre": "Ataduras de acechabestias",
+    "calidad": 3,
+    "icono": "inv_bracer_17",
+    "slot": "Muñeca",
+    "tipo": "Malla",
+    "nivel": 52,
+    "ilvl": 57,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "munecas"
+    ]
+  },
+  "16708": {
+    "nombre": "Bufas Oficioscuro",
+    "calidad": 3,
+    "icono": "inv_shoulder_07",
+    "slot": "Hombro",
+    "tipo": "Cuero",
+    "nivel": 55,
+    "ilvl": 60,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "hombros"
+    ]
+  },
+  "16710": {
+    "nombre": "Brazales Oficioscuro",
+    "calidad": 3,
+    "icono": "inv_bracer_07",
+    "slot": "Muñeca",
+    "tipo": "Cuero",
+    "nivel": 52,
+    "ilvl": 57,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "munecas"
     ]
   },
   "16711": {
@@ -750,6 +1159,20 @@
       "abalorio2"
     ]
   },
+  "18496": {
+    "nombre": "Capa heliotropo",
+    "calidad": 3,
+    "icono": "inv_misc_cape_02",
+    "slot": "Espalda",
+    "tipo": "",
+    "nivel": 55,
+    "ilvl": 60,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "espalda"
+    ]
+  },
   "18500": {
     "nombre": "Anillo élfico deslustrado",
     "calidad": 3,
@@ -849,6 +1272,20 @@
     "ranuras": [
       "abalorio1",
       "abalorio2"
+    ]
+  },
+  "18538": {
+    "nombre": "Aterratreants",
+    "calidad": 4,
+    "icono": "inv_axe_10",
+    "slot": "Dos manos",
+    "tipo": "Hacha",
+    "nivel": 58,
+    "ilvl": 63,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "principal"
     ]
   },
   "18680": {
@@ -979,6 +1416,76 @@
       "anillo2"
     ]
   },
+  "19491": {
+    "nombre": "Amuleto de la Luna Negra",
+    "calidad": 4,
+    "icono": "inv_jewelry_necklace_14",
+    "slot": "Cuello",
+    "tipo": "",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cuello"
+    ]
+  },
+  "19534": {
+    "nombre": "Medallón de explorador",
+    "calidad": 3,
+    "icono": "inv_jewelry_necklace_14",
+    "slot": "Cuello",
+    "tipo": "",
+    "nivel": 58,
+    "ilvl": 63,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "cuello"
+    ]
+  },
+  "19538": {
+    "nombre": "Medallón de centinela",
+    "calidad": 3,
+    "icono": "inv_jewelry_necklace_13",
+    "slot": "Cuello",
+    "tipo": "",
+    "nivel": 58,
+    "ilvl": 63,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "cuello"
+    ]
+  },
+  "19558": {
+    "nombre": "Arco de escolta",
+    "calidad": 3,
+    "icono": "inv_weapon_bow_06",
+    "slot": "A distancia",
+    "tipo": "Arco",
+    "nivel": 58,
+    "ilvl": 63,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "distancia"
+    ]
+  },
+  "19562": {
+    "nombre": "Arco de avanzado",
+    "calidad": 3,
+    "icono": "inv_weapon_bow_02",
+    "slot": "A distancia",
+    "tipo": "Arco",
+    "nivel": 58,
+    "ilvl": 63,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "distancia"
+    ]
+  },
   "19691": {
     "nombre": "Hombreras alma de sangre",
     "calidad": 3,
@@ -991,6 +1498,91 @@
     "clases": [],
     "ranuras": [
       "hombros"
+    ]
+  },
+  "20043": {
+    "nombre": "Faja de anillas de montañés",
+    "calidad": 3,
+    "icono": "inv_belt_20",
+    "slot": "Cintura",
+    "tipo": "Malla",
+    "nivel": 58,
+    "ilvl": 63,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "cintura"
+    ]
+  },
+  "20045": {
+    "nombre": "Faja de cuero de montañés",
+    "calidad": 3,
+    "icono": "inv_belt_17",
+    "slot": "Cintura",
+    "tipo": "Cuero",
+    "nivel": 58,
+    "ilvl": 63,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "cintura"
+    ]
+  },
+  "20150": {
+    "nombre": "Faja de anillas de Rapiñador",
+    "calidad": 3,
+    "icono": "inv_belt_20",
+    "slot": "Cintura",
+    "tipo": "Malla",
+    "nivel": 58,
+    "ilvl": 63,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "cintura"
+    ]
+  },
+  "20190": {
+    "nombre": "Faja de cuero de Rapiñador Faja",
+    "calidad": 3,
+    "icono": "inv_belt_17",
+    "slot": "Cintura",
+    "tipo": "Cuero",
+    "nivel": 58,
+    "ilvl": 63,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "cintura"
+    ]
+  },
+  "20525": {
+    "nombre": "Sigilo terráneo",
+    "calidad": 3,
+    "icono": "spell_nature_nullward",
+    "slot": "Alhaja",
+    "tipo": "",
+    "nivel": null,
+    "ilvl": 52,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "abalorio1",
+      "abalorio2"
+    ]
+  },
+  "21278": {
+    "nombre": "Guantes Velotormenta",
+    "calidad": 3,
+    "icono": "inv_gauntlets_05",
+    "slot": "Manos",
+    "tipo": "Cuero",
+    "nivel": 57,
+    "ilvl": 62,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "manos"
     ]
   },
   "22011": {
@@ -1049,6 +1641,20 @@
       "cintura"
     ]
   },
+  "22231": {
+    "nombre": "Botas de precisión de Kayser",
+    "calidad": 3,
+    "icono": "inv_boots_cloth_02",
+    "slot": "Pies",
+    "tipo": "Tela",
+    "nivel": 56,
+    "ilvl": 61,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "pies"
+    ]
+  },
   "22232": {
     "nombre": "Faja de tirador",
     "calidad": 3,
@@ -1077,6 +1683,20 @@
       "espalda"
     ]
   },
+  "22314": {
+    "nombre": "Arpón de cazador",
+    "calidad": 3,
+    "icono": "inv_spear_06",
+    "slot": "Dos manos",
+    "tipo": "Arma de asta",
+    "nivel": 56,
+    "ilvl": 61,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "principal"
+    ]
+  },
   "22321": {
     "nombre": "Corazón de Vermisthalak",
     "calidad": 3,
@@ -1092,6 +1712,34 @@
       "abalorio2"
     ]
   },
+  "22325": {
+    "nombre": "Cinturón del Timador",
+    "calidad": 3,
+    "icono": "inv_belt_26",
+    "slot": "Cintura",
+    "tipo": "Cuero",
+    "nivel": 56,
+    "ilvl": 61,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cintura"
+    ]
+  },
+  "22340": {
+    "nombre": "Colgante de Celeridad",
+    "calidad": 3,
+    "icono": "inv_jewelry_necklace_04",
+    "slot": "Cuello",
+    "tipo": "",
+    "nivel": 58,
+    "ilvl": 63,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cuello"
+    ]
+  },
   "22403": {
     "nombre": "Collar de conchas nacaradas",
     "calidad": 3,
@@ -1104,6 +1752,35 @@
     "clases": [],
     "ranuras": [
       "cuello"
+    ]
+  },
+  "22410": {
+    "nombre": "Guanteletes de Destreza",
+    "calidad": 3,
+    "icono": "inv_gauntlets_11",
+    "slot": "Manos",
+    "tipo": "Malla",
+    "nivel": 58,
+    "ilvl": 63,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "manos"
+    ]
+  },
+  "219345": {
+    "nombre": "Lazo infernal",
+    "calidad": 3,
+    "icono": "spell_nature_slow",
+    "slot": "Alhaja",
+    "tipo": "",
+    "nivel": 50,
+    "ilvl": 50,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "abalorio1",
+      "abalorio2"
     ]
   },
   "226881": {
@@ -1136,6 +1813,38 @@
     ],
     "ranuras": [
       "piernas"
+    ]
+  },
+  "226883": {
+    "nombre": "Guanteletes de maestro de bestias",
+    "calidad": 4,
+    "icono": "inv_gauntlets_10",
+    "slot": "Manos",
+    "tipo": "Malla",
+    "nivel": null,
+    "ilvl": 55,
+    "unico": false,
+    "clases": [
+      "Cazador"
+    ],
+    "ranuras": [
+      "manos"
+    ]
+  },
+  "226884": {
+    "nombre": "Manto de maestro de bestias",
+    "calidad": 3,
+    "icono": "inv_shoulder_10",
+    "slot": "Hombro",
+    "tipo": "Malla",
+    "nivel": null,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [
+      "Cazador"
+    ],
+    "ranuras": [
+      "hombros"
     ]
   },
   "226885": {
@@ -1184,6 +1893,22 @@
     ],
     "ranuras": [
       "cabeza"
+    ]
+  },
+  "226888": {
+    "nombre": "Cinturón de maestro de bestias",
+    "calidad": 3,
+    "icono": "inv_belt_28",
+    "slot": "Cintura",
+    "tipo": "Malla",
+    "nivel": null,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [
+      "Cazador"
+    ],
+    "ranuras": [
+      "cintura"
     ]
   },
   "249469": {
@@ -1245,6 +1970,20 @@
       "pecho"
     ],
     "origen": "Peletería"
+  },
+  "252484": {
+    "nombre": "Guerrera de los Fauces de Madera",
+    "calidad": 4,
+    "icono": "inv_chest_fur",
+    "slot": "Pecho",
+    "tipo": "Cuero",
+    "nivel": 56,
+    "ilvl": 61,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "pecho"
+    ]
   },
   "252605": {
     "nombre": "Yelmo de escamas de dragón negro",
@@ -1505,6 +2244,131 @@
       "espalda"
     ]
   },
+  "272437": {
+    "nombre": "Ayudante de combate adaptable",
+    "calidad": 3,
+    "icono": "inv_engineering_90_lightningbox",
+    "slot": "Alhaja",
+    "tipo": "",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "abalorio1",
+      "abalorio2"
+    ]
+  },
+  "272490": {
+    "nombre": "Coraza de anillas de gran calidad",
+    "calidad": 3,
+    "icono": "inv_chest_chain_04",
+    "slot": "Pecho",
+    "tipo": "Malla",
+    "nivel": 55,
+    "ilvl": 60,
+    "unico": false,
+    "clases": [
+      "Cazador"
+    ],
+    "ranuras": [
+      "pecho"
+    ]
+  },
+  "272492": {
+    "nombre": "Leotardos de anillas de gran calidad",
+    "calidad": 3,
+    "icono": "inv_pants_03",
+    "slot": "Piernas",
+    "tipo": "Malla",
+    "nivel": 55,
+    "ilvl": 60,
+    "unico": false,
+    "clases": [
+      "Cazador"
+    ],
+    "ranuras": [
+      "piernas"
+    ]
+  },
+  "272495": {
+    "nombre": "Guanteletes de anillas de gran calidad",
+    "calidad": 3,
+    "icono": "inv_gauntlets_17",
+    "slot": "Manos",
+    "tipo": "Malla",
+    "nivel": 55,
+    "ilvl": 60,
+    "unico": false,
+    "clases": [
+      "Cazador"
+    ],
+    "ranuras": [
+      "manos"
+    ]
+  },
+  "272496": {
+    "nombre": "Botas de anillas de gran calidad",
+    "calidad": 3,
+    "icono": "inv_boots_05",
+    "slot": "Pies",
+    "tipo": "Malla",
+    "nivel": 55,
+    "ilvl": 60,
+    "unico": false,
+    "clases": [
+      "Cazador"
+    ],
+    "ranuras": [
+      "pies"
+    ]
+  },
+  "272640": {
+    "nombre": "Hombreras de anillas de gran calidad",
+    "calidad": 3,
+    "icono": "inv_shoulder_01",
+    "slot": "Hombro",
+    "tipo": "Malla",
+    "nivel": 55,
+    "ilvl": 60,
+    "unico": false,
+    "clases": [
+      "Cazador"
+    ],
+    "ranuras": [
+      "hombros"
+    ]
+  },
+  "272698": {
+    "nombre": "Capa de Sargento de gran calidad",
+    "calidad": 3,
+    "icono": "inv_misc_cape_21",
+    "slot": "Espalda",
+    "tipo": "",
+    "nivel": 55,
+    "ilvl": 60,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "espalda"
+    ]
+  },
+  "272736": {
+    "nombre": "Espaldares de malla de anillas de gran calidad",
+    "calidad": 3,
+    "icono": "inv_shoulder_18",
+    "slot": "Hombro",
+    "tipo": "Malla",
+    "nivel": 55,
+    "ilvl": 60,
+    "unico": false,
+    "clases": [
+      "Cazador"
+    ],
+    "ranuras": [
+      "hombros"
+    ]
+  },
   "274387": {
     "nombre": "Flecha Plumaveloz",
     "calidad": 4,
@@ -1721,6 +2585,35 @@
       "secundaria"
     ]
   },
+  "280032": {
+    "nombre": "Bolt's Charged Eyeball",
+    "calidad": 3,
+    "icono": "inv_misc_eye_01",
+    "slot": "Alhaja",
+    "tipo": "",
+    "nivel": 58,
+    "ilvl": 63,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "abalorio1",
+      "abalorio2"
+    ]
+  },
+  "280056": {
+    "nombre": "Flameslash Crescent",
+    "calidad": 3,
+    "icono": "inv_weapon_halberd_10",
+    "slot": "Dos manos",
+    "tipo": "Hacha",
+    "nivel": 54,
+    "ilvl": 59,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "principal"
+    ]
+  },
   "280065": {
     "nombre": "Behemoth Bones",
     "calidad": 3,
@@ -1734,6 +2627,49 @@
     "ranuras": [
       "abalorio1",
       "abalorio2"
+    ]
+  },
+  "280074": {
+    "nombre": "Scalding Flamehoof",
+    "calidad": 3,
+    "icono": "inv_misc_foot_centaur",
+    "slot": "Alhaja",
+    "tipo": "",
+    "nivel": 57,
+    "ilvl": 62,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "abalorio1",
+      "abalorio2"
+    ]
+  },
+  "280078": {
+    "nombre": "Apprentice's Protective Treads",
+    "calidad": 3,
+    "icono": "inv_boots_08",
+    "slot": "Pies",
+    "tipo": "Cuero",
+    "nivel": 52,
+    "ilvl": 57,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "pies"
+    ]
+  },
+  "282049": {
+    "nombre": "Deathmaw's Guise",
+    "calidad": 2,
+    "icono": "inv_helmet_17",
+    "slot": "Cabeza",
+    "tipo": "Cuero",
+    "nivel": 50,
+    "ilvl": 55,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cabeza"
     ]
   },
   "284866": {

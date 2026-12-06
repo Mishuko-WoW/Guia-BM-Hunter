@@ -34,11 +34,11 @@
   "estadisticas": [
     {
       "pregunta": "¿Cuánto golpe necesita un Cazador en WoW Forever?",
-      "respuesta": "Un **8 %** contra jefes de raid. Con la lista **pre-raid completa** de esta guía llegas al **10 %**: las piezas de **demosaurio** de Peletería dan un 2 % cada una, y Armadura del Alba, Grebas Atracavientos, Sortijas de tirador, Sello de degollador, Sortija de Don Julio y Guja de legionita, un 1 %. Pasado el tope, cambia golpe por agilidad. Mientras subes de nivel **no es prioritario**."
+      "respuesta": "Un **8 %** contra jefes de raid. Con el BiS **pre-raid** de esta guía llegas al **7 %** (6,6 % en la versión barata): las simulaciones prefieren quedarse a un 1 % antes que cambiar agilidad o crítico por golpe. Lo más importante son las dos piezas de **demosaurio** de Peletería, que juntas dan un +2 %."
     },
     {
       "pregunta": "¿Cuál es la prioridad de estadísticas del Hunter BM en WoW Forever?",
-      "respuesta": "**Daño del arma a distancia > Golpe (hasta el tope) > Agilidad > Crítico > Poder de ataque > Intelecto, aguante y espíritu**. La fuerza no te sirve."
+      "respuesta": "**Daño del arma a distancia > Golpe (hasta el 8 %) > Agilidad > Crítico > Intelecto > Celeridad > Poder de ataque y maná cada 5 s.** Por debajo del tope, un punto de golpe vale 1,3 de agilidad; el crítico, casi lo mismo que la agilidad; y el intelecto, más de la mitad. La fuerza y el espíritu no te sirven."
     }
   ],
   "rotacion": [
@@ -48,7 +48,7 @@
     },
     {
       "pregunta": "¿Cómo hace daño en área el cazador en WoW Forever?",
-      "respuesta": "Tiene pocas herramientas: **Multidisparo**, **Trampa explosiva** y **Lluvia**. Con pocos enemigos sigues con tu rotación normal; con muchos, la trampa y la Lluvia mandan."
+      "respuesta": "Tiene pocas herramientas: **Multidisparo**, **Trampa explosiva** y **Lluvia**. Con pocos enemigos sigues con tu rotación normal; con muchos, la trampa y la Lluvia mandan. Ojo: desde el 4 de diciembre **Lluvia tiene 30 s de reutilización**, así que úsala con el grupo junto, no de relleno."
     }
   ],
   "mascotas": [
@@ -88,11 +88,11 @@
   "bis": [
     {
       "pregunta": "¿Cuál es el BiS pre-raid del Hunter BM en WoW Forever?",
-      "respuesta": "Una mezcla de **Peletería** (Yelmo de escamas de dragón negro, Armadura del Alba y guantes y leotardos de demosaurio), botín de **Stratholme, Scholomance y La Masacre** y el vendedor **Pix Xizzix** de la Vega de Tuercespina. Tienes la lista completa, ranura a ranura y con dónde se consigue cada pieza, en la ventana de personaje de esta página."
+      "respuesta": "Depende de tu presupuesto y tu reputación, y la guía tiene las tres variantes simuladas. La base es la misma: **Peletería** (Yelmo de escamas de dragón negro, Armadura del Alba y guanteletes y leotardos de demosaurio), **Guja de legionita** de Herrería, botín de **Stratholme, Cumbre de Roca Negra y La Masacre**, el **Sello de degollador** de Pix Xizzix y **Buscasangre** a distancia. Con los hombros de **Lanza Negra/Theramore** o la **Sortija de Don Julio** del Valle de Alterac si estás exaltado."
     },
     {
       "pregunta": "¿Qué arma usa el Cazador de Bestias antes de raid en WoW Forever?",
-      "respuesta": "A distancia, el **Arco largo de cuero de águila** con **Flecha Plumaveloz** y el **Carcaj de Ribbly**. Cuerpo a cuerpo, la **Guja de legionita** (dos manos, de Herrería): con un arma de dos manos no llevas nada en la mano secundaria."
+      "respuesta": "A distancia, **Buscasangre** (recompensa gratis del Valle de Alterac): el **Arco largo de cuero de águila** saca solo un 2,5 % más en un jefe, así que es la mejora si te sobra el oro. Lleva el **Carcaj de Ribbly**. Cuerpo a cuerpo, la **Guja de legionita** (dos manos, de Herrería) o, si vas justo de oro, el tridente de misión: como no pegas cuerpo a cuerpo, solo cuenta por sus estadísticas."
     },
     {
       "pregunta": "¿Qué armadura puede llevar un Cazador en WoW Forever?",
@@ -100,7 +100,7 @@
     },
     {
       "pregunta": "¿Hay ya BiS de raid del Hunter BM en WoW Forever?",
-      "respuesta": "Todavía no: **aún no hay raids abiertas** en WoW Forever. Mientras tanto, usa la lista **pre-raid**; la de raid la iré rellenando en cuanto se abran y haya datos confirmados."
+      "respuesta": "Las raids de WoW Forever abren el **9 de diciembre** (Cavernas del Túmulo, Cima Hyjal y Guarida de Onyxia). En cuanto haya botín y simulaciones con él, rellenaré el BiS de raid; hasta entonces, entra con la lista **pre-raid**."
     }
   ],
   "macros": [

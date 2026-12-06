@@ -1,63 +1,104 @@
 {
   "resumen": "Qué estadísticas buscar en tu equipo como **Cazador de Bestias** en Forever, en qué orden, y qué cambia entre subir de nivel y jugar a nivel 60.",
   "datos": [
-    { "valor": "Arma", "texto": "a distancia: lo más importante" },
-    { "valor": "8 %", "texto": "tope de golpe contra jefes" },
-    { "valor": "Agilidad", "texto": "la mejor estadística general" },
-    { "valor": "Mascota", "texto": "hereda parte de tus stats" }
+    {
+      "valor": "Golpe",
+      "texto": "hasta el 8 %: lo primero"
+    },
+    {
+      "valor": "7 %",
+      "texto": "con el BiS pre-raid"
+    },
+    {
+      "valor": "Agilidad",
+      "texto": "la mejor estadística general"
+    },
+    {
+      "valor": "Mascota",
+      "texto": "hereda parte de tus stats"
+    }
   ],
-  "aviso": "**Datos provisionales.** WoW Forever acaba de salir y ha cambiado las estadísticas del equipo respecto a Classic; Blizzard todavía puede ajustarlas. Lo que ves aquí es lo que ya está claro hoy; **lo iré actualizando** según se juegue y haya simulaciones.",
+  "aviso": "**Actualizado el 6 de diciembre** con las simulaciones del Cazador de Bestias tras los nerfeos del 4 de diciembre. Los valores entre paréntesis (×) dicen cuánto vale cada punto comparado con uno de agilidad.",
   "prioridad": [
     {
       "nombre": "Daño del arma a distancia",
       "icono": "inv_weapon_bow_07",
       "etiqueta": "Imprescindible",
-      "texto": "La base de casi todo tu daño: [[Tiro automático]] y tus disparos salen del daño del arco o del rifle. Compara el **daño por disparo**, no solo el DPS del arma."
+      "texto": "La base de casi todo tu daño: [[Tiro automático]] y tus disparos salen del arma. Cada punto de DPS del arma vale casi **3 de agilidad**. Por eso el arco o el rifle es la primera mejora que debes buscar."
     },
     {
-      "nombre": "Golpe (hasta el tope)",
+      "nombre": "Golpe (hasta el 8 %)",
       "icono": "ability_marksmanship",
       "etiqueta": "Imprescindible",
-      "texto": "Un disparo que falla no hace nada. Apunta al **8 %** contra jefes de raid y recalcúlalo cada vez que cambies piezas. Pasado el tope no sirve."
+      "texto": "Un disparo que falla no hace nada. Por debajo del tope, **cada punto de golpe vale más que uno de agilidad** (×1,3). Pasado el 8 % no sirve."
     },
     {
       "nombre": "Agilidad",
       "icono": "spell_holy_blessingofagility",
       "etiqueta": "Muy buena",
-      "texto": "Da **poder de ataque a distancia y crítico** a la vez. Es la mejor estadística en cuanto tienes el golpe cubierto."
+      "texto": "Da **poder de ataque a distancia y crítico** a la vez, y tu mascota se lleva parte. La referencia con la que se mide todo lo demás."
     },
     {
       "nombre": "Crítico",
       "icono": "ability_criticalstrike",
       "etiqueta": "Muy buena",
-      "texto": "Más daño tuyo y, sobre todo, de la mascota: sus críticos activan [[Frenesí]] y suben su velocidad de ataque."
+      "texto": "Casi tanto como la agilidad (×0,95): más daño tuyo y, sobre todo, de la mascota, cuyos críticos activan [[Frenesí]]."
     },
     {
-      "nombre": "Poder de ataque",
-      "icono": "spell_nature_ravenform",
-      "etiqueta": "Buena",
-      "texto": "Útil, pero cada punto rinde menos que la agilidad."
-    },
-    {
-      "nombre": "Intelecto, aguante y espíritu",
+      "nombre": "Intelecto",
       "icono": "spell_holy_magicalsentry",
+      "etiqueta": "Buena",
+      "texto": "Más de lo que parece (×0,6): en Bestias el maná se acaba en combates largos y sin maná no hay halcones ni disparos."
+    },
+    {
+      "nombre": "Celeridad",
+      "icono": "ability_hunter_runningshot",
+      "etiqueta": "Buena",
+      "texto": "Disparas más rápido (×0,6). Sale en pocas piezas pre-raid; el **Carcaj de Ribbly** ya te da un 14 % de velocidad a distancia."
+    },
+    {
+      "nombre": "Poder de ataque y maná cada 5 s",
+      "icono": "spell_nature_ravenform",
       "etiqueta": "Secundarias",
-      "texto": "Intelecto = más maná para seguir disparando. Aguante para sobrevivir. El espíritu solo ayuda a recuperar maná fuera de combate. La **fuerza no te sirve**."
+      "texto": "Útiles, pero cada punto rinde la tercera parte que uno de agilidad (×0,3-0,4). La **fuerza y el espíritu no te sirven**."
     }
   ],
   "golpe": {
-    "_ayuda": "Piezas del BiS pre-raid que dan golpe (id del catálogo + % del tooltip de Wowhead Forever, revisado el 19-11-2026). Nombre, icono y origen salen solos de forever-bis-catalogo.json y forever-bis-equipo.json.",
-    "intro": "Con la **lista pre-raid completa llegas al 10 %** de golpe, dos por encima del tope: no necesitas buscar más. Si aún te faltan piezas, empieza por las dos de **demosaurio** (Peletería), que dan un 2 % cada una.",
+    "_ayuda": "Piezas del BiS pre-raid por defecto (Máximo · Valle de Alterac) que dan golpe (id + % del tooltip). Nombre, icono y origen salen solos de forever-bis-catalogo.json y forever-bis-equipo.json. `nota` = texto junto al %.",
+    "intro": "Con el BiS pre-raid llegas al **7 %** (6,6 % en la versión barata), uno por debajo del tope. Las simulaciones lo dejan así a propósito: **cambiar agilidad o crítico por ese último 1 % no compensa**. Si aún te faltan piezas, empieza por las dos de **demosaurio** (Peletería): juntas dan un 2 %.",
     "piezas": [
-      { "id": 15062, "golpe": 2 },
-      { "id": 15063, "golpe": 2 },
-      { "id": 252483, "golpe": 1 },
-      { "id": 13967, "golpe": 1 },
-      { "id": 18296, "golpe": 1 },
-      { "id": 272408, "golpe": 1 }, { "id": 19325, "golpe": 1 },
-      { "id": 250619, "golpe": 1 }
+      {
+        "id": 15062,
+        "golpe": 1,
+        "nota": "con los guanteletes, +2 % de conjunto"
+      },
+      {
+        "id": 15063,
+        "golpe": 1,
+        "nota": "con los leotardos, +2 % de conjunto"
+      },
+      {
+        "id": 252483,
+        "golpe": 1
+      },
+      {
+        "id": 272408,
+        "golpe": 1
+      },
+      {
+        "id": 19325,
+        "golpe": 1
+      },
+      {
+        "id": 22232,
+        "golpe": 1
+      },
+      {
+        "id": 250619,
+        "golpe": 1
+      }
     ],
-    "nota": "Las **Sortijas de tirador** solo suben el golpe a distancia, pero es justo el que usas. El golpe del arma cuerpo a cuerpo también cuenta para tus disparos."
+    "nota": "Las dos piezas de **demosaurio** no dan golpe por separado: el **+2 %** es la bonificación de llevar las dos. El golpe del arma cuerpo a cuerpo también cuenta para tus disparos. Con el 8 % completo (por ejemplo, con el [Anillo élfico deslustrado](https://www.wowhead.com/forever/es/item=18500) en lugar de otra pieza) ganarías muy poco."
   },
   "fases": {
     "leveling": [
@@ -86,8 +127,23 @@
     }
   ],
   "siguiente": [
-    { "tab": "mascotas", "icono": "ability_hunter_beasttaming", "titulo": "Mascotas", "texto": "Familias, habilidades y dónde domesticar." },
-    { "tab": "talentos", "icono": "ability_hunter_bestialdiscipline", "titulo": "Talentos", "texto": "La build de raid y la de subir de nivel." },
-    { "tab": "rotacion", "icono": "ability_hunter_aimedshot", "titulo": "Rotación", "texto": "Qué pulsar y en qué orden." }
+    {
+      "tab": "mascotas",
+      "icono": "ability_hunter_beasttaming",
+      "titulo": "Mascotas",
+      "texto": "Familias, habilidades y dónde domesticar."
+    },
+    {
+      "tab": "talentos",
+      "icono": "ability_hunter_bestialdiscipline",
+      "titulo": "Talentos",
+      "texto": "La build de raid y la de subir de nivel."
+    },
+    {
+      "tab": "rotacion",
+      "icono": "ability_hunter_aimedshot",
+      "titulo": "Rotación",
+      "texto": "Qué pulsar y en qué orden."
+    }
   ]
 }

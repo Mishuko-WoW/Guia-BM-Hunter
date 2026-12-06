@@ -10,11 +10,11 @@
         },
         "cuello": {
           "id": 15411,
-          "origen": "Misión «In Dreams» · Tierras de la Peste del Oeste"
+          "origen": "Misión «En sueños»"
         },
         "hombros": {
-          "id": 18742,
-          "origen": "Stratholme"
+          "id": 18686,
+          "origen": "Scholomance · Traquesangre"
         },
         "espalda": {
           "id": 13340,
@@ -26,7 +26,7 @@
         },
         "munecas": {
           "id": 18296,
-          "origen": "La Masacre"
+          "origen": "La Masacre · enemigos normales"
         },
         "manos": {
           "id": 15063,
@@ -41,20 +41,20 @@
           "origen": "Peletería"
         },
         "pies": {
-          "id": 13967,
-          "origen": "Scholomance · Kirtonos el Heraldo"
+          "id": 226881,
+          "origen": "Vendedor · Mokvar (Orgrimmar) o Deliana (Forjaz)"
         },
         "anillo1": {
-          "id": 19325,
-          "origen": "Valle de Alterac · Exaltado con la Guardia Pico Tormenta o el Clan Lobo Gélido"
-        },
-        "anillo2": {
           "id": 272408,
           "origen": "Vendedor · Pix Xizzix (Vega de Tuercespina)"
         },
+        "anillo2": {
+          "id": 19325,
+          "origen": "Exaltado con el Clan Lobo Gélido (Alianza: Guardia Pico Tormenta) · o Vendedor · Grunnda Cuorelupo (Valle de Alterac) · o Vendedor · Jekyll Flandring (Montañas de Alterac)"
+        },
         "abalorio1": {
           "id": 13965,
-          "origen": "Misión de Cumbre de Roca Negra"
+          "origen": "Misión «¡Por la Horda!»"
         },
         "abalorio2": {
           "id": 22321,
@@ -66,8 +66,8 @@
         },
         "secundaria": null,
         "distancia": {
-          "id": 13023,
-          "origen": "Botín del mundo"
+          "id": 19107,
+          "origen": "Misión «La leyenda de Korrak» · o Misión «Héroe de Lobo Gélido»"
         },
         "municion": {
           "id": 274387,

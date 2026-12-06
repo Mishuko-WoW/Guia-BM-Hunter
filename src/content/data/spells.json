@@ -255,7 +255,7 @@
   "Lluvia": {
     "icon": "ability_marksmanship",
     "badge": "sp",
-    "type": "Canalizado · 6 s",
+    "type": "Canalizado · 6 s · 30 s de reutilización (Forever)",
     "desc": "Dispara de forma continua sobre una zona, dañando a todos los enemigos dentro (Volley)."
   },
   "Eficacia": {

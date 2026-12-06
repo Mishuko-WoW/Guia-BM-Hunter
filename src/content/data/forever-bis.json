@@ -1,37 +1,50 @@
 {
-  "resumen": "El equipo que de momento rinde más para el **Cazador de Bestias** en Forever: la **ventana de personaje** con la mejor pieza para cada ranura antes de raid (pre-raid) y en raid (armaduras, armas cuerpo a cuerpo, arma a distancia y munición), los **consumibles** y los **encantamientos**. Pasa el ratón por cualquier objeto para ver sus estadísticas.",
-  "aviso": "**Listas provisionales.** WoW Forever acaba de salir y todo está sujeto a cambios por parte de Blizzard. Las iré actualizando según se pruebe el equipo de alto nivel y se abran las raids.",
-  "construccion": "Aún no hay raids abiertas en WoW Forever, así que **el BiS de raid está por decidir**. Mientras tanto, usa la lista **pre-raid**. Lo iré rellenando pieza a pieza en cuanto se abran las raids y haya datos confirmados.",
+  "resumen": "El equipo que más rinde para el **Cazador de Bestias** en Forever, **simulado pieza a pieza**: elige tu **presupuesto** (máximo o barato) y **qué reputación tienes exaltada**, y verás la ventana de personaje con la mejor pieza para cada ranura, por qué es la mejor y qué pierdes con cada alternativa. Debajo, los **conjuntos**, los **consumibles** y los **encantamientos**.",
+  "aviso": "**Actualizado tras los nerfeos del 4 de diciembre.** Las raids abren el **9 de diciembre**: hasta entonces, este es el equipo con el que conviene entrar. Pasa el ratón por cualquier objeto para ver sus estadísticas.",
+  "construccion": "Las raids de WoW Forever (**Cavernas del Túmulo**, **Cima Hyjal** y **Guarida de Onyxia**) abren el **9 de diciembre**. En cuanto haya botín y simulaciones con él, iré rellenando el BiS de raid pieza a pieza. Mientras tanto, usa la lista **pre-raid**.",
   "consumibles": [
     {
-      "titulo": "Elixir y pergamino",
+      "titulo": "Elixires y pergamino",
       "icono": "inv_potion_32",
       "objetos": [
         {
           "id": 13452,
-          "nota": "+25 agilidad y +2 % de crítico. El elixir principal.",
+          "nota": "+25 de agilidad y +2 % de crítico. El elixir principal.",
           "etiqueta": "Recomendado"
         },
         {
+          "id": 9179,
+          "nota": "+25 de intelecto: en Bestias el maná se nota en combates largos. Se acumula con el de la mangosta."
+        },
+        {
           "id": 10309,
-          "nota": "Más agilidad; se acumula con el elixir."
+          "nota": "Más agilidad; se acumula con los elixires."
         }
       ]
     },
     {
       "titulo": "Comida",
-      "icono": "inv_misc_fish_13",
+      "icono": "inv_misc_food_49",
       "objetos": [
         {
+          "id": 250072,
+          "nota": "Comida de agilidad nueva de Forever: rinde más que el calamar en todas las simulaciones.",
+          "etiqueta": "Recomendado"
+        },
+        {
           "id": 13928,
-          "nota": "Comida: +1 % de crítico."
+          "nota": "+1 % de crítico. Si no tienes el filete, la siguiente opción."
         }
       ]
     },
     {
-      "titulo": "Pociones",
+      "titulo": "Arma y pociones",
       "icono": "inv_potion_76",
       "objetos": [
+        {
+          "id": 20745,
+          "nota": "Aceite en el arma cuerpo a cuerpo: como no pegas con ella, mejor maná cada 5 s que una piedra de afilar."
+        },
         {
           "id": 13444,
           "nota": "Para recuperar maná en combates largos."
@@ -44,7 +57,44 @@
       "ranura": "Arma a distancia",
       "tipo": "item",
       "id": 10548,
-      "nota": "+7 de daño a distancia: lo primero que debes poner."
+      "nota": "+7 de daño a distancia: lo primero que debes poner.",
+      "etiqueta": "Imprescindible"
+    },
+    {
+      "ranura": "Cabeza y piernas",
+      "tipo": "item",
+      "id": 11647,
+      "nota": "+8 de agilidad en cada pieza. Libram de La Masacre."
+    },
+    {
+      "ranura": "Arma de dos manos",
+      "tipo": "spell",
+      "id": 27837,
+      "nota": "+25 de agilidad: tu arma de melé solo vale por sus estadísticas."
+    },
+    {
+      "ranura": "Manos",
+      "tipo": "spell",
+      "id": 20012,
+      "nota": "+10 de agilidad."
+    },
+    {
+      "ranura": "Muñecas",
+      "tipo": "spell",
+      "id": 1248599,
+      "nota": "+9 de agilidad. Nuevo en Forever."
+    },
+    {
+      "ranura": "Cuello",
+      "tipo": "spell",
+      "id": 1249059,
+      "nota": "+5 de agilidad. Nuevo en Forever: los collares se pueden encantar."
+    },
+    {
+      "ranura": "Espalda",
+      "tipo": "spell",
+      "id": 1219587,
+      "nota": "+5 de agilidad. Nuevo en Forever."
     },
     {
       "ranura": "Pecho",
@@ -56,30 +106,18 @@
       "ranura": "Pies",
       "tipo": "spell",
       "id": 13890,
-      "nota": "Velocidad de movimiento: muy útil para colocarte."
-    },
-    {
-      "ranura": "Manos",
-      "tipo": "spell",
-      "id": 20012,
-      "nota": "Lo habitual en Classic; pendiente de confirmar en Forever."
-    },
-    {
-      "ranura": "Espalda",
-      "tipo": "spell",
-      "id": 13882,
-      "nota": "Lo habitual en Classic; pendiente de confirmar en Forever."
+      "nota": "Velocidad de movimiento. En un jefe quieto, Agilidad mayor rinde parecido; la velocidad se nota al colocarte."
     }
   ],
   "extra": "Lleva siempre **munición y comida para la mascota**, además de vendas y pociones de vida. Tienes qué munición usar en cada nivel en la pestaña <a href=\"/forever/leveling/\">Leveling</a>.",
   "datos": [
     {
-      "valor": "19",
-      "texto": "ranuras: armadura, armas, munición y carcaj"
+      "valor": "3",
+      "texto": "variantes simuladas: máximo, barato y por reputación"
     },
     {
-      "valor": "Sin placas",
-      "texto": "solo tela, cuero y malla"
+      "valor": "8 %",
+      "texto": "tope de golpe contra jefes"
     }
   ],
   "siguiente": [
@@ -102,5 +140,105 @@
       "texto": "Qué pulsar y en qué orden."
     }
   ],
-  "consumiblesIntro": "Lo que tienes que llevar en las bolsas a nivel 60. La etiqueta indica cuál usar primero."
+  "consumiblesIntro": "Lo que llevan las simulaciones y lo que tienes que llevar en las bolsas a nivel 60. La etiqueta indica cuál usar primero.",
+  "equipoIntro": "La mejor pieza de nivel 60 para cada hueco de la ventana de personaje del Hunter BM, con el daño simulado de cada combinación. Pulsa un objeto para abrirlo en Wowhead, o el botón de su esquina para ver **por qué es la mejor** y las demás opciones de esa ranura con la **diferencia de DPS**.",
+  "filtrosNota": "**Máximo** incluye piezas caras (Peletería y Herrería de alto nivel, vendedor de cazadores). **Barato** se queda con botín de mazmorra, misiones y vendedores baratos. La reputación solo cambia hombros y un anillo: elige la que ya tengas en **Exaltado**.",
+  "ranurasIntro": "Para cada ranura, la pieza elegida, **por qué** y las mejores alternativas ordenadas por daño. La columna DPS es lo que ganas (**+**) o pierdes (**−**) con esa pieza en lugar de la elegida, con el resto del equipo igual. Diferencias de 1-2 DPS son prácticamente un empate: quédate la que tengas. En **Barato**, las filas con **+** son piezas del presupuesto máximo.",
+  "conjuntoDemosaurio": "**2 piezas (guanteletes y leotardos): +2 % de golpe.** Es la pieza clave para acercarte al tope de golpe sin perder agilidad: por eso está en todas las variantes. Ambas son de **Peletería**.",
+  "encantIntro": "Los mismos en las tres variantes. Los de cabeza y piernas son los **librams de La Masacre** (misión, no Encantamiento); el resto, de Encantamiento, y la mira, de Ingeniería.",
+  "porque": {
+    "13340": {
+      "corto": "La mejor capa que vas a encontrar antes de raid: agilidad y poder de ataque, nada que sobre.",
+      "largo": "Cae del Barón Osahendido, el último jefe de Stratholme, así que te tocará repetir unas cuantas veces. Todo lo que trae lo aprovechas: 15 de agilidad y 20 de poder de ataque. Si no te sale, la Capa heliotropo se queda a menos de 2 DPS, prácticamente lo mismo, así que no te obsesiones con ella."
+    },
+    "252483": {
+      "corto": "Mucha agilidad y, además, golpe y crítico: no hay pecho que se le acerque.",
+      "largo": "Es de Peletería y no es barata, pero es la pieza que más se nota de toda la lista: 37 de agilidad, +1 % de golpe y +1 % de crítico. La Guerrera de maestro de bestias, que es lo siguiente mejor, ya se queda unos 10 DPS por detrás. Si vas justo de oro, el Camisote forjado de ogro del Tributo de La Masacre te sirve mientras tanto."
+    },
+    "226881": {
+      "corto": "Las botas del vendedor de cazadores: mucha agilidad y algo de intelecto para no quedarte sin maná.",
+      "largo": "Se compran al vendedor de cazadores: Mokvar en Orgrimmar (Horda) o Deliana en Forjaz (Alianza). Traen 24 de agilidad, que es mucho para unas botas, y un poco de intelecto, que en Bestias se agradece porque los halcones y los disparos gastan maná. Le sacan unos 10 DPS a cualquier bota de mazmorra. Si no te las puedes permitir, las Grebas Atracavientos de Kirtonos (Scholomance) son la opción barata, y encima dan un 1 % de golpe."
+    },
+    "272408": {
+      "corto": "Un anillo de vendedor con agilidad y golpe: fácil de conseguir y difícil de superar.",
+      "largo": "Lo vende Pix Xizzix en la Vega de Tuercespina, sin reputación ni suerte de por medio. 14 de agilidad y +1 % de golpe en un anillo que compras y te olvidas. Ningún anillo pre-raid lo mejora salvo la Sortija de Don Julio, y esa va en el otro dedo si tienes la reputación del Valle de Alterac."
+    },
+    "18500": {
+      "corto": "Agilidad y golpe sin necesitar reputación: el anillo para el segundo dedo si no tienes la Sortija de Don Julio.",
+      "largo": "Sale del cofre del Tributo de La Masacre (la ruta norte, sin matar a los guardias ogros). Da 10 de agilidad y +1 % de golpe, y es ese golpe lo que lo pone por delante de anillos con más estadísticas, como el Anillo de canalizador. Si llegas a Exaltado en el Valle de Alterac, cámbialo por la Sortija de Don Julio, que rinde unos 5 DPS más."
+    },
+    "15063": {
+      "corto": "Poder de ataque, crítico y la mitad del conjunto de demosaurio, que te da un 2 % de golpe.",
+      "largo": "Por sí solos ya son buenos (28 de poder de ataque y +1 % de crítico), pero la clave es que, junto a los leotardos, activan el conjunto de demosaurio: +2 % de golpe de una tacada. Sin ese bonus te quedarías lejos del tope de golpe. Cualquier otro guante, como los Guanteletes de Puntería, se queda a más de 11 DPS."
+    },
+    "15062": {
+      "corto": "46 de poder de ataque, crítico y la otra mitad del conjunto de demosaurio.",
+      "largo": "Son de Peletería, igual que los guanteletes, y con ellos completas el conjunto de demosaurio (+2 % de golpe). Aunque no tuvieras el conjunto seguirían siendo de los mejores pantalones pre-raid; con él, no hay discusión. Los Leotardos de can de la Peste son lo más parecido, a unos 6-7 DPS."
+    },
+    "252605": {
+      "corto": "El casco con más agilidad e intelecto que puedes llevar antes de raid.",
+      "largo": "Es de Peletería. 21 de agilidad, 38 de intelecto y +1 % de crítico. El intelecto parece raro en un cazador, pero en Bestias el maná se acaba en los combates largos y aquí viene de sobra. Le saca unos 11-13 DPS al Yelmo provinciano, que es la opción gratis (misión del tesoro de los Shen'dralar, en La Masacre)."
+    },
+    "250619": {
+      "corto": "No vas a pegar cuerpo a cuerpo: el arma de melé solo vale por sus estadísticas, y esta es la que más trae.",
+      "largo": "Es de Herrería. Su daño te da igual porque no vas a pegar con ella; lo que cuenta son sus 16 de agilidad, 54 de poder de ataque y +1 % de golpe. Encántala con +25 de agilidad y listo. Si no quieres gastar oro, el tridente de la misión «Cartografiar el camino» rinde casi lo mismo (unos 5 DPS menos)."
+    },
+    "15411": {
+      "corto": "Recompensa de misión con poder de ataque y crítico: el mejor cuello sin pisar una raid.",
+      "largo": "Es la recompensa de «En sueños», la cadena de misiones de las Tierras de la Peste del Oeste: 26 de poder de ataque y +1 % de crítico. El Amuleto de la Luna Negra se queda a solo 2 DPS, así que si ya lo tienes de la Feria, no corras a cambiarlo."
+    },
+    "19107": {
+      "corto": "Gratis del Valle de Alterac y casi tan bueno como el arco largo, que cuesta un dineral.",
+      "largo": "Es la recompensa de una misión del Valle de Alterac, así que no te cuesta oro. En Bestias, un arma lenta como esta rinde casi igual que las caras: el [Arco largo de cuero de águila](https://www.wowhead.com/forever/es/item=13023) le saca unos 25 DPS (alrededor de un 2,5 %) en un jefe. Si te sobra el oro o te cae uno, adelante; si no, con Buscasangre no te estás dejando casi nada."
+    },
+    "272106": {
+      "corto": "Los mejores hombros pre-raid si tienes Exaltado con Lanza Negra (Horda) o Theramore (Alianza).",
+      "largo": "27 de agilidad y +1 % de crítico, unos 10 DPS por encima de cualquier hombro de mazmorra. En la Horda los vende el intendente de los Trols Lanza Negra, en Los Baldíos; en la Alianza son los Cubrehombros de Theramore, con las mismas estadísticas. Los Espaldares Lanza Negra rinden exactamente igual, así que vale cualquiera de los dos."
+    },
+    "13965": {
+      "corto": "+2 % de crítico todo el rato, sin tener que pulsar nada.",
+      "largo": "Es la recompensa de la misión de Cumbre de Roca Negra y da un 2 % de crítico permanente: no tienes que acordarte de usarlo. La Esencia encadenada de Eranikus se queda a unos 3-4 DPS. Si eres Alianza, la Tablilla de investigación de los Altonato rinde prácticamente igual (la diferencia entra en el margen de error)."
+    },
+    "22321": {
+      "corto": "Al golpear puede soltar daño extra que no depende de tu equipo: el compañero ideal de la Amplitud.",
+      "largo": "Cae del Señor supremo Vermiothalak, en Cumbre de Roca Negra. De vez en cuando mete daño de fuego extra y, como no depende de tus estadísticas, rinde igual con equipo bueno o malo. Junto a la Amplitud de Puño Negro es la mejor pareja de abalorios antes de raid; la Esencia encadenada de Eranikus se queda a unos 3 DPS."
+    },
+    "22232": {
+      "corto": "Agilidad y golpe en el cinturón: justo lo que buscas.",
+      "largo": "Cae de Urok Aullapocalipsis, en Cumbre de Roca Negra (hay que invocarlo). 21 de agilidad y +1 % de golpe. Si no te sale, el Cinturón de forestal de Pix Xizzix se queda a apenas 1-2 DPS y se compra, así que no hace falta farmear a Urok."
+    },
+    "18296": {
+      "corto": "Agilidad y aguante en las muñecas; las alternativas están prácticamente empatadas.",
+      "largo": "Caen de los enemigos normales de La Masacre, así que salen solas mientras haces la mazmorra: 12 de agilidad y 8 de aguante. Las Ataduras de maestro de bestias y los Brazales garraja quedan a 2-3 DPS, así que si ya tienes alguno, quédatelo. Y si te falta un 1 % de golpe, los Brazales garraja te lo dan casi sin perder daño."
+    },
+    "19325": {
+      "corto": "Golpe, crítico y poder de ataque en un anillo: el mejor si estás Exaltado en el Valle de Alterac.",
+      "largo": "Se compra con Exaltado en el Clan Lobo Gélido (Horda) o la Guardia Pico Tormenta (Alianza). Trae +1 % de golpe, +1 % de crítico y 14 de poder de ataque, y le saca unos 5 DPS al Anillo élfico deslustrado. Si te falta la reputación, ese anillo élfico es tu sustituto."
+    },
+    "18686": {
+      "corto": "Los mejores hombros sin reputación; los de la milicia de Stratholme rinden igual.",
+      "largo": "Caen de Traquesangre, en Scholomance: 19 de agilidad y algo de intelecto. Los Guardahombros de la milicia de Stratholme rinden exactamente igual, así que quédate el que te salga antes. Si algún día llegas a Exaltado con Lanza Negra o Theramore, sus hombros te darán unos 10 DPS más."
+    },
+    "18530": {
+      "corto": "El mejor pecho gratis: sale del cofre del Tributo de La Masacre.",
+      "largo": "Agilidad, un poco de todo y +1 % de crítico, sin gastar un solo oro. La Armadura del Alba de Peletería da unos 10 DPS más: cuando la tengas, cámbialo."
+    },
+    "13967": {
+      "corto": "Botas de mazmorra con agilidad y un 1 % de golpe.",
+      "largo": "Caen de Kirtonos el Heraldo, en Scholomance: 20 de agilidad y +1 % de golpe, que en la versión barata hace mucha falta. Los Botines de maestro de bestias del vendedor de cazadores dan unos 4 DPS más si te los puedes permitir."
+    },
+    "18421": {
+      "corto": "El mejor casco que no cuesta oro, de la misión de los Shen'dralar.",
+      "largo": "Es la recompensa de «El tesoro de los Shen'dralar», en La Masacre: agilidad, aguante, intelecto y +1 % de crítico. El Yelmo de escamas de dragón negro de Peletería le saca unos 10 DPS; es de las mejoras que más se notan cuando tengas el oro."
+    },
+    "279910": {
+      "corto": "Gratis y casi igual que la Guja de legionita: como no pegas cuerpo a cuerpo, solo cuentan sus estadísticas.",
+      "largo": "Sale de la misión «Cartografiar el camino». Trae 26 de agilidad y un 1,6 % de golpe, que en la versión barata viene de maravilla. Rinde prácticamente igual que la Guja de legionita de Herrería, así que no hay motivo para gastar oro en el arma de melé."
+    },
+    "272397": {
+      "corto": "Se compra, trae mucha agilidad e intelecto y rinde casi como la Faja de tirador.",
+      "largo": "Lo vende Pix Xizzix en la Vega de Tuercespina, el mismo que el Sello de degollador: 24 de agilidad, 11 de aguante y 14 de intelecto. En la versión barata incluso rinde más que la Faja de tirador, y en la máxima la Faja solo le saca 1-2 DPS, así que no hace falta farmear a Urok."
+    }
+  },
+  "golpeNota": "El tope contra jefes es un 8 %, pero ese último 1 % vale más o menos lo mismo que la agilidad y el crítico que pierdes para conseguirlo. El cambio más barato, llevar los **Brazales garraja** en las muñecas, cuesta unos 2-3 DPS, dentro del margen de error de la simulación. Así que con 7 % o con 8 % rindes igual. Lo que sí debes evitar es pasarte: por encima del 8 % el golpe no hace nada contra jefes, y te conviene cambiar esa pieza por otra con agilidad o crítico."
 }

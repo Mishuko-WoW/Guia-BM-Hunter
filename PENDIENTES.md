@@ -14,10 +14,14 @@ Los miércoles salen parches y hotfixes: se revisa **toda la web, las dos versio
 - BiS: cambiar solo si la mayoría de guías apunta claramente a otro objeto.
 - Lo hace la tarea programada «Revisión semanal de la guía» (miércoles 10:00): aplica los cambios en local, hace el build y deja el resumen y las entradas de `changelog.json` propuestas. **Sin commit**: Mishuko revisa en local y da el visto bueno.
 - [x] 2026-11-26 · Primera revisión: cinturón pre-raid de Forever y hotfix de halcones (25-11). Midnight sin cambios.
+- En cada revisión: `node scripts/gen-forever-bis-sims.mjs` (BiS pre-raid simulado) y `node scripts/gen-forever-mascotas.mjs` (Petopia); si cambia un hotfix del Cazador, el blue post (`parche` de `forever-general.json`).
+- [x] 2026-12-06 · Nerfeo del 4-12 (blue post), BiS simulado con selectores, Stats, Lluvia y mascotas.
 
 ## 1. Urgente (esta semana, mientras dura el tirón de Forever)
 
-- [ ] **62 sesiones «(sin definir)» con 0 % de interacción en GA4 desde el 18-11** (C, 30 min): antes solo había 1. Comprobar si las causa el `gtag('set')` de `MainLayout.astro` (sesiones sin `session_start`/fuente). **20-11:** el `page_view` ya sale al cargar el HTML (`DOMContentLoaded`) y no en `load`; comprobar el 2-12 si bajan y, si no, mirar país y dispositivo de esas sesiones en GA4 (pueden ser robots).
+- [x] 2026-11-26 · **Sesiones «(sin definir)»**: de 62 (18-20 nov) a 9 en toda la semana del 19 al 25. El arreglo de `DOMContentLoaded` funcionó.
+- [x] Títulos de General y Talentos de Forever y Ta'shkal al principio de la descripción de Mascotas (26-11; la FAQ ya tenía su pregunta). Medir su CTR el 2-12.
+- [ ] **Resto de propuestas del análisis del 26-11** (`informes/analisis-2026-11-26.md`, decide M): RestedXP en Mascotas, cosas para que vuelvan los usuarios (84 % nuevos), mensaje de Ko-fi más personal.
 
 ## 2. Mejoras de la web (código, C)
 
@@ -30,7 +34,7 @@ Los miércoles salen parches y hotfixes: se revisa **toda la web, las dos versio
   - Simulación de Midnight lleva el único `<main>` de la web y solo envuelve su panel: mejor un `<main>` en `MainLayout` para todas las páginas y quitar ese.
 - [ ] ⏸ *De momento no (Mishuko, 18-11)* · **Ampliar Mascotas** (2-4 h): mejor mascota para PvE, bestias raras por zona, tiempos de reaparición (lo preguntan en los comentarios de TikTok).
 
-- [ ] **BiS de Forever: pre-raid rellena (18-11); falta la de raid** cuando abran las raids (M, con el editor local, botón «Objetos BiS»). Ya en Google (sin `noindex`, 18-11). Pedir indexación de `/forever/bis/` en Search Console tras publicar.
+- [ ] **BiS de Forever: falta la de raid** (raids el 9-12-2026: Cavernas del Túmulo, Cima Hyjal, Guarida de Onyxia) cuando abran las raids (M, con el editor local, botón «Objetos BiS»). Ya en Google (sin `noindex`, 18-11). Pedir indexación de `/forever/bis/` en Search Console tras publicar.
 - [ ] **BiS de Forever: imagen central** (M pasa la imagen de los Hunters; C la pone en `imagen` de `forever-bis-equipo.json`). Hoy: emblema provisional.
 
 ## 2b. Vigilancia de cambios de Forever (desde 21-11-2026)
@@ -38,7 +42,7 @@ Los miércoles salen parches y hotfixes: se revisa **toda la web, las dos versio
 - El vigilante diario mira solo Forever; Midnight se revisa en la revisión semanal de los miércoles (sección 0, desde 26-11). Los hotfixes atrasados del 10-11 no se ponen.
 - Aviso diario a Discord a las 3:15: `Desktop\Proyecto Guia BM\icy_veins.py` (tarea «Icy Veins Monitor»). Mira los hotfixes de Forever de Blizzard, y BiS pre-raid y talentos de wowforeverbislist, mythicsim, conquestcapped y foreverwow.gg. Registro en `vigilante.log`; prueba sin enviar: `python icy_veins.py --prueba`.
 - Regla para el BiS: cambiar solo si la mayoría de guías apunta claramente a otro objeto; si no se ponen de acuerdo, se deja.
-- [ ] Hombros pre-raid: 4 de 5 guías ponen los de reputación de facción (Charreteras de Theramore / de Lanza Negra) y nosotros los de la milicia de Stratholme. La ventana de BiS no distingue facción: decidir si se añade o se deja.
+- [x] 2026-12-06 · Hombros de reputación: resuelto con el selector «Exaltado con» del BiS simulado.
 
 ## 3. SEO fuera de la web (M)
 

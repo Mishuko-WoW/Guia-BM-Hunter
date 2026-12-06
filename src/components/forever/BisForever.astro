@@ -1,22 +1,22 @@
 ---
 // Pestaña BiS y consumibles (Forever): cabecera con datos, aviso, VENTANA DE PERSONAJE (emblema del Cazador
-// en el centro y las 19 ranuras alrededor), consumibles, encantamientos y «Sigue con la guía».
-// Estilos: bloque «BIS Y CONSUMIBLES» de forever.css (clases bf-*, más lv-*/gn-* de General/Leveling).
+// en el centro y las 19 ranuras alrededor), opciones de cada ranura, conjuntos, consumibles, encantamientos y
+// «Sigue con la guía». Estilos: bloque «BIS Y CONSUMIBLES» de forever.css (clases bf-*, más lv-*/gn-*).
 // Datos:
 //   - Ranuras: src/lib/ranuras-forever.mjs (orden, qué acepta cada una).
-//   - Pieza elegida por ranura: src/content/data/forever-bis-equipo.json → la rellena el EDITOR LOCAL
-//     (botón «Objetos BiS» con `npm run dev`), solo con objetos de forever-bis-catalogo.json.
-//   - Catálogo (nombre, calidad, icono, ranura, tipo): forever-bis-catalogo.json, generado con
-//     `node scripts/gen-forever-catalogo.mjs` y ampliado por el editor local.
-//   - Otras opciones por ranura, de mejor a peor (ficha que abre el botón de cada ranura):
-//     forever-bis-alternativas.json, GENERADO con `python scripts/gen-forever-alternativas.py`.
-//   - Resto (aviso «En construcción», consumibles, encantamientos): forever-bis.json (+ forever-objetos.json, generado
-//     con `node scripts/gen-forever-objetos.mjs`).
+//   - BiS pre-raid SIMULADO en tres variantes (Máximo · Lanza Negra/Theramore, Máximo · Valle de Alterac, Barato),
+//     con las opciones de cada ranura (diferencia de DPS), conjuntos y enlace a wowsims:
+//     forever-bis-sims.json, GENERADO con `node scripts/gen-forever-bis-sims.mjs` (también copia la variante por
+//     defecto a forever-bis-equipo.json para Stats, el editor local y el vigilante).
+//   - Munición, carcaj y BiS de raid: forever-bis-equipo.json (editor local, botón «Objetos BiS»).
+//   - Catálogo (nombre es, calidad, icono, ranura): forever-bis-catalogo.json (`node scripts/gen-forever-catalogo.mjs ids`).
+//   - Textos: forever-bis.json (resumen, aviso, `porque` = por qué cada pieza, consumibles, encantamientos…)
+//     + forever-objetos.json (consumibles y encantamientos, `node scripts/gen-forever-objetos.mjs`).
 import data from '../../content/data/forever-bis.json';
 import equipo from '../../content/data/forever-bis-equipo.json';
 import catalogo from '../../content/data/forever-bis-catalogo.json';
 import objetos from '../../content/data/forever-objetos.json';
-import alternativas from '../../content/data/forever-bis-alternativas.json';
+import sims from '../../content/data/forever-bis-sims.json';
 import { RANURAS } from '../../lib/ranuras-forever.mjs';
 import { md } from '../../lib/markup';
 import { iconUrl } from '../../lib/spells';
@@ -26,44 +26,100 @@ import MochilaConsumibles from '../MochilaConsumibles.astro';
 
 type Tipo = 'item' | 'spell';
 type Obj = { nombre: string; calidad: number; icono: string };
-type Pieza = Obj & { slot: string; tipo: string; nivel: number | null; ranuras: string[]; origen?: string };
+type Pieza = Obj & { slot: string; tipo: string; nivel: number | null; ranuras: string[] };
 const info = (id: number, tipo: Tipo = 'item'): Obj => {
   const o = (objetos as Record<Tipo, Record<string, Obj>>)[tipo][id];
   if (!o) throw new Error(`forever-objetos.json: falta ${tipo} ${id}. Ejecuta node scripts/gen-forever-objetos.mjs`);
   return o;
 };
 const url = (id: number, tipo: Tipo = 'item') => `https://www.wowhead.com/forever/es/${tipo}=${id}`;
-// Consumibles en la «mochila» compartida con Midnight (MochilaConsumibles.astro): `nota` = para qué sirve
 const consumibles = data.consumibles.map((g) => ({ ...g, objetos: g.objetos.map((c: { id: number; nota: string; etiqueta?: string }) => { const o = info(c.id); return { nombre: o.nombre, url: url(c.id), icono: o.icono, uso: c.nota, etiqueta: c.etiqueta }; }) }));
 
-// ── Ventana de personaje: una por fase (pre-raid, raid…), con selector arriba ──
-type Elegida = { id: number; origen?: string } | null;
-type Opcion = { id: number; origen: string; faccion?: 'alianza' | 'horda' };
-const ALT = alternativas as unknown as Record<string, Record<string, Opcion[]>>;
-const FACCION = { alianza: 'Alianza', horda: 'Horda' } as const;
-type Fase = { boton: string; ranuras: Record<string, Elegida> };
 const CAT = catalogo as Record<string, Pieza>;
-const fases = Object.entries((equipo as { fases: Record<string, Fase> }).fases).map(([id, f]) => {
+const pieza = (id: number, donde: string) => {
+  const o = CAT[id];
+  if (!o) throw new Error(`${donde}: el objeto ${id} no está en forever-bis-catalogo.json. Ejecuta node scripts/gen-forever-catalogo.mjs ${id}`);
+  return o;
+};
+
+// ── Simulaciones ──
+type SimObj = { origen: string; faccion?: 'horda' | 'alianza'; alianza?: number; stats: string[]; conjunto?: string };
+type SimOp = { id: number; dps: number; margen: number };
+type SimVar = {
+  presupuesto: 'max' | 'barato'; rep: 'lanza' | 'av' | null; dps: number; golpe: string | null; sim: string;
+  ranuras: Record<string, number>; opciones: Record<string, SimOp[]>;
+  conjuntos: { nombre: string; bonus: string; donde: string; piezas: { ranura: string; id: number }[]; dps: number }[];
+  largo: { piezas: { ranura: string; id: number }[]; a: { t: string; dps: number }[] } | null;
+};
+const S = sims as unknown as { fecha: string; porDefecto: string; variantes: Record<string, SimVar>; objetos: Record<string, SimObj> };
+const SO = (id: number) => S.objetos[id];
+// Por qué de cada pieza, escrito a mano: `corto` en la ficha de la ventana, `largo` en «Opciones de cada ranura»
+const PORQUE = (data as unknown as { porque: Record<string, { corto: string; largo: string }> }).porque;
+const ETIQUETA_VAR: Record<string, string> = { 'max-lanza': 'Máximo · exaltado con Lanza Negra o Theramore', 'max-av': 'Máximo · exaltado en el Valle de Alterac', barato: 'Barato' };
+
+// Estadísticas del objeto (inglés de los datos) → español corto
+const STAT: Record<string, string> = { Agility: 'agilidad', Stamina: 'aguante', Intellect: 'intelecto', Strength: 'fuerza', Spirit: 'espíritu' };
+const statsEs = (st: string[] = []) => st.map((s) => {
+  let m;
+  if ((m = s.match(/^(\d+) (\w+)$/))) return `${m[1]} de ${STAT[m[2]] ?? m[2]}`;
+  if ((m = s.match(/chance to hit by (\d+)%/))) return `+${m[1]} % de golpe`;
+  if ((m = s.match(/critical strike by (\d+)%/))) return `+${m[1]} % de crítico`;
+  if ((m = s.match(/^\+(\d+) Ranged Attack Power/))) return `+${m[1]} de poder de ataque a distancia`;
+  if ((m = s.match(/^\+(\d+) Attack Power/))) return `+${m[1]} de poder de ataque`;
+  if ((m = s.match(/^Restores (\d+) mana per 5 sec/))) return `+${m[1]} de maná cada 5 s`;
+  return null;
+}).filter(Boolean).join(', ');
+// Origen corto para la ventana de personaje (el completo va en la ficha y en las tablas)
+const corto = (o: string) => o
+  .split(' · o ')[0]
+  .replace(/^Exaltado con el Clan Lobo Gélido.*$/, 'Valle de Alterac · Exaltado')
+  .replace(/^Exaltado con los Trols Lanza Negra.*$/, 'Exaltado con Lanza Negra o Theramore')
+  .replace(/ \(Alianza:[^)]*\)/, '')
+  .replace(/^Vendedor · .+? \((.+?)\) o .+? \((.+?)\)$/, 'Vendedor · $1 o $2')
+  .replace(/^Misión «(.{28}).+»$/, 'Misión «$1…»');
+const dpsTxt = (d: number) => `${d > 0 ? '+' : ''}${d.toFixed(1).replace('.', ',')}`;
+
+const ANTIGUAS = equipo.fases.preraid.ranuras as Record<string, { id: number; origen?: string } | null>;
+const variantes = Object.entries(S.variantes).map(([id, v]) => {
   const ranuras = RANURAS.map((r) => {
-    const e = f.ranuras[r.id] ?? null;
-    const o = e ? CAT[e.id] : null;
-    if (e && !o) throw new Error(`forever-bis-equipo.json (${id}): el objeto ${e.id} (${r.id}) no está en forever-bis-catalogo.json`);
-    if (o && !o.ranuras.includes(r.id)) throw new Error(`forever-bis-equipo.json (${id}): «${o.nombre}» no va en la ranura ${r.id}`);
-    const opciones = (ALT[id]?.[r.id] ?? []).map((a) => {
-      const ao = CAT[a.id];
-      if (!ao) throw new Error(`forever-bis-alternativas.json (${id}): el objeto ${a.id} (${r.id}) no está en forever-bis-catalogo.json. Ejecuta node scripts/gen-forever-catalogo.mjs ${a.id}`);
-      return { ...a, o: ao };
-    });
-    return { ...r, id_obj: e?.id, o, origen: e?.origen || '', opciones };
+    // Munición y carcaj no se simulan: salen de forever-bis-equipo.json. La mano secundaria la ocupa el arma de dos manos.
+    const idObj = v.ranuras[r.id] ?? (['municion', 'carcaj'].includes(r.id) ? ANTIGUAS[r.id]?.id : undefined);
+    const o = idObj ? pieza(idObj, `forever-bis-sims.json (${id}, ${r.id})`) : null;
+    const so = idObj ? SO(idObj) : undefined;
+    const origen = so?.origen ?? (idObj ? ANTIGUAS[r.id]?.origen ?? '' : '');
+    const opciones = (v.opciones[r.id] ?? []).map((a) => ({ ...a, o: pieza(a.id, `forever-bis-sims.json (${id}, ${r.id})`), so: SO(a.id) }));
+    const ali = so?.alianza ? { id: so.alianza, o: pieza(so.alianza, `forever-bis-sims.json (alianza de ${idObj})`) } : null;
+    // Por qué: texto propio (forever-bis.json → porque) o, si no hay, sus estadísticas y lo que saca a la siguiente opción
+    let porque = idObj ? PORQUE[idObj]?.corto ?? '' : '';
+    let porqueTabla = idObj ? PORQUE[idObj]?.largo ?? porque : '';
+    if (idObj && !porque && so) {
+      const st = statsEs(so.stats);
+      const sig = opciones[0];
+      const ventaja = sig && sig.dps < 0 ? `Saca ${dpsTxt(-sig.dps).replace('+', '')} DPS a la siguiente opción (${sig.o.nombre}).` : '';
+      porque = [st && `${st[0].toUpperCase()}${st.slice(1)}.`, ventaja].filter(Boolean).join(' ');
+      porqueTabla = ventaja;
+    }
+    return { ...r, idObj, o, origen, origenCorto: corto(origen), statsCortas: statsEs(so?.stats), opciones, ali, porque, porqueTabla, simulada: !!v.ranuras[r.id] };
   });
-  const dosManos = ranuras.find((r) => r.id === 'principal')?.o?.slot === 'Dos manos';
-  const usadas = ranuras.filter((r) => !(dosManos && r.id === 'secundaria'));
-  return { id, boton: f.boton, ranuras, dosManos, usadas, nElegidas: usadas.filter((r) => r.o).length };
+  return { id, ...v, etiqueta: ETIQUETA_VAR[id] ?? id, ranuras, usadas: ranuras.filter((r) => r.id !== 'secundaria') };
 });
+const defecto = S.porDefecto;
+
+// BiS de raid (aún vacío): ventana del editor local
+type Elegida = { id: number; origen?: string } | null;
+const raid = (equipo.fases as Record<string, { boton: string; ranuras: Record<string, Elegida> }>).raid;
+const raidRanuras = RANURAS.map((r) => {
+  const e = raid.ranuras[r.id] ?? null;
+  const o = e ? pieza(e.id, `forever-bis-equipo.json (raid, ${r.id})`) : null;
+  return { ...r, idObj: e?.id, o, origen: e?.origen || '', opciones: [] as never[], ali: null, porque: '', simulada: false };
+});
+const raidElegidas = raidRanuras.filter((r) => r.o).length;
 const imagen = (equipo as { imagen?: string | null }).imagen;
+const fechaSim = new Date(S.fecha + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
 
 const INDICE = [
   { id: 'bf-equipo', texto: 'Equipo BiS' },
+  { id: 'bf-ranuras', texto: 'Opciones de cada ranura' },
   { id: 'bf-consumibles', texto: 'Consumibles' },
   { id: 'bf-encant', texto: 'Encantamientos' },
 ];
@@ -83,57 +139,85 @@ const INDICE = [
 
   <section class="lv-sec" id="bf-equipo">
     <h3>Equipo BiS del Cazador de Bestias por ranura</h3>
-    <p class="lv-lead">La mejor pieza de nivel 60 para cada hueco de la ventana de personaje del Hunter BM, antes de raid (pre-raid) y en raid. Pulsa un objeto para abrirlo en Wowhead, o el botón de su esquina para ver las demás opciones de esa ranura, de mejor a peor.</p>
-    {fases.length > 1 && (
-      <div class="toggle-wrap bf-fases" role="group" aria-label="Fase del equipo">
-        {fases.map((f, i) => <button type="button" class:list={['toggle-btn', 'bf-fase', { active: i === 0 }]} data-bf-fase={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.boton}</button>)}
+    <p class="lv-lead" set:html={md(data.equipoIntro)} />
+
+    <div class="toggle-wrap bf-fases" role="group" aria-label="Fase del equipo">
+      <button type="button" class="toggle-btn bf-fase active" data-bf-fase="preraid" aria-pressed="true">{equipo.fases.preraid.boton}</button>
+      <button type="button" class="toggle-btn bf-fase" data-bf-fase="raid" aria-pressed="false">{raid.boton}</button>
+    </div>
+
+    <div class="bf-filtros" data-bf-filtros>
+      <div class="bf-filtro">
+        <span class="bf-filtro__t">Presupuesto</span>
+        <div class="toggle-wrap" role="group" aria-label="Presupuesto">
+          <button type="button" class="toggle-btn" data-bf-pres="max" aria-pressed="false">Máximo</button>
+          <button type="button" class="toggle-btn" data-bf-pres="barato" aria-pressed="false">Barato</button>
+        </div>
       </div>
-    )}
-    {fases.map((f, i) => (
-      <div class="bf-fase-panel" data-bf-fase-panel={f.id} hidden={i > 0}>
-        {f.nElegidas === 0 && data.construccion && (
-          <div class="box box-warn bf-obras">
-            <div class="box-title">En construcción</div>
-            <p set:html={md(data.construccion)} />
+      <div class="bf-filtro" data-bf-repgrupo>
+        <span class="bf-filtro__t">Exaltado con</span>
+        <div class="toggle-wrap" role="group" aria-label="Reputación exaltada">
+          <button type="button" class="toggle-btn" data-bf-rep="lanza" aria-pressed="false">Lanza Negra o Theramore</button>
+          <button type="button" class="toggle-btn" data-bf-rep="av" aria-pressed="false">Valle de Alterac</button>
+        </div>
+      </div>
+      <p class="bf-filtros__nota" set:html={md(data.filtrosNota)} />
+    </div>
+
+    {variantes.map((v) => (
+      <div class="bf-fase-panel" data-bf-panel={v.id} hidden={v.id !== defecto}>
+        <div class="bf-resumen">
+          <div class="bf-resumen__dato"><b>{v.dps}</b><span>DPS simulado</span></div>
+          <div class="bf-resumen__dato"><b>{v.golpe ? `${v.golpe.replace('.', ',')} %` : '—'}</b><span>de golpe (tope 8 %)</span></div>
+          <div class="bf-resumen__txt">
+            <b>{v.etiqueta}</b>
+            <span>Simulado el {fechaSim} contra un jefe de nivel 63, ya con los nerfeos del 4 de diciembre.</span>
           </div>
-        )}
-        <div class="bf-pj" data-elegidas={f.nElegidas}>
+          <a class="bf-sim" href={v.sim} target="_blank" rel="noopener">Ver la simulación en wowsims</a>
+          <details class="bf-golpe">
+            <summary>¿Por qué {v.golpe ? `${v.golpe.replace('.', ',')} %` : 'menos del 8 %'} de golpe y no 8 %?</summary>
+            <p set:html={md(data.golpeNota)} />
+          </details>
+        </div>
+        <div class="bf-pj">
           {['izq', 'der', 'armas'].map((l) => (
             <ul class:list={['bf-col', `bf-col--${l}`]} aria-label={l === 'armas' ? 'Armas y munición' : l === 'izq' ? 'Armadura (1)' : 'Armadura (2) y accesorios'}>
-              {f.ranuras.filter((r) => r.lado === l).map((r) => {
-                const bloqueada = f.dosManos && r.id === 'secundaria';
+              {v.ranuras.filter((r) => r.lado === l).map((r) => {
+                const bloqueada = r.id === 'secundaria';
                 const Tag = r.o ? 'a' : 'div';
+                const fid = `bf-op-${v.id}-${r.id}`;
                 return (
                   <li class:list={['bf-ranura', r.o ? `q${r.o.calidad}` : 'is-vacia', { 'is-bloqueada': bloqueada }]} data-bf-ranura={r.id}>
-                    <Tag class="bf-ranura__in" {...(r.o ? { href: url(r.id_obj!), target: '_blank', rel: 'noopener', 'data-wh-icon-added': 'true' } : {})}>
+                    <Tag class="bf-ranura__in" {...(r.o ? { href: url(r.idObj!), target: '_blank', rel: 'noopener', 'data-wh-icon-added': 'true' } : {})}>
                       <span class="bf-ranura__icono">
                         <img src={iconUrl(r.o ? r.o.icono : r.icono)} alt="" width="52" height="52" loading="lazy" />
                       </span>
                       <span class="bf-ranura__txt">
                         <small>{r.label}</small>
                         {r.o ? <b>{r.o.nombre}</b> : <b class="bf-ranura__vacio">{bloqueada ? 'Ocupada por el arma de dos manos' : 'Por decidir'}</b>}
-                        {r.o ? (r.origen && <em set:html={md(r.origen)} />) : (!bloqueada && r.nota && <em>{r.nota}</em>)}
+                        {r.o && r.origenCorto && <em title={r.origen}>{r.origenCorto}</em>}
                       </span>
                     </Tag>
-                    {r.o && r.opciones.length > 0 && !bloqueada && (
+                    {r.o && r.opciones.length > 0 && (
                       <>
-                        <button type="button" class="bf-mas" data-bf-abrir={`bf-op-${f.id}-${r.id}`} aria-haspopup="dialog" aria-label={`Ver más opciones para ${r.label}`} title="Más opciones">
+                        <button type="button" class="bf-mas" data-bf-abrir={fid} aria-haspopup="dialog" aria-label={`Ver más opciones para ${r.label}`} title="Más opciones">
                           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
                           <span>{r.opciones.length + 1}</span>
                         </button>
-                        <dialog class="bf-ficha" id={`bf-op-${f.id}-${r.id}`} aria-labelledby={`bf-op-${f.id}-${r.id}-t`}>
+                        <dialog class="bf-ficha" id={fid} aria-labelledby={`${fid}-t`}>
                           <div class="bf-ficha__cab">
                             <img src={iconUrl(r.icono)} alt="" width="36" height="36" loading="lazy" />
                             <div>
-                              <h4 id={`bf-op-${f.id}-${r.id}-t`}>{r.label}</h4>
-                              <p>De mejor a peor, por si no puedes conseguir la primera</p>
+                              <h4 id={`${fid}-t`}>{r.label}</h4>
+                              <p>Diferencia de DPS frente a la pieza elegida</p>
                             </div>
                             <button type="button" class="bf-ficha__cerrar" data-bf-cerrar aria-label="Cerrar">
                               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
                             </button>
                           </div>
+                          {r.porque && <p class="bf-ficha__porque"><b>Por qué esta pieza:</b> <span set:html={md(r.porque)} /></p>}
                           <ol class="bf-ficha__lista">
-                            {[{ id: r.id_obj!, o: r.o, origen: r.origen, faccion: undefined, mejor: true }, ...r.opciones.map((a) => ({ ...a, mejor: false }))].map((a, n) => (
+                            {[{ id: r.idObj!, o: r.o, origen: r.origen, dps: 0, mejor: true }, ...r.opciones.map((a) => ({ id: a.id, o: a.o, origen: a.so?.origen ?? '', dps: a.dps, mejor: false }))].map((a, n) => (
                               <li class:list={[`q${a.o.calidad}`, { 'is-mejor': a.mejor }]}>
                                 <span class="bf-ficha__n">{n + 1}</span>
                                 <a class="bf-ficha__obj" href={url(a.id)} target="_blank" rel="noopener" data-wh-icon-added="true">
@@ -143,8 +227,9 @@ const INDICE = [
                                     {a.origen && <em set:html={md(a.origen)} />}
                                   </span>
                                 </a>
-                                {a.mejor && <span class="bf-ficha__tag is-mejor">Mejor opción</span>}
-                                {a.faccion && <span class:list={['bf-ficha__tag', `is-${a.faccion}`]}>{FACCION[a.faccion]}</span>}
+                                {a.mejor
+                                  ? <span class="bf-ficha__tag is-mejor">Elegida</span>
+                                  : <span class:list={['bf-ficha__tag', 'bf-delta', a.dps > 0 ? 'is-mas' : 'is-menos']}>{dpsTxt(a.dps)} DPS</span>}
                               </li>
                             ))}
                           </ol>
@@ -166,64 +251,171 @@ const INDICE = [
             <figcaption>
               <b>Cazador</b>
               <span>Dominio de bestias</span>
-              <span class="bf-centro__cuenta"><strong>{f.nElegidas}</strong> de {f.usadas.length} piezas elegidas</span>
+              <span class="bf-centro__cuenta"><strong>{v.dps}</strong> DPS simulado</span>
             </figcaption>
             <img class="bf-centro__logo" src="/brand/realms/forever-360.webp" alt="WoW Forever" width="180" height="146" loading="lazy" />
           </figure>
         </div>
-
-        <details class="mk-fold bf-lista">
-          <summary>Ver el equipo en lista</summary>
-          <div class="lv-table-wrap">
-            <table class="lv-table bf-table">
-              <caption class="sr-only">{`${f.boton} del Cazador de Bestias en WoW Forever por ranura`}</caption>
-              <thead><tr><th>Ranura</th><th>Objeto</th><th>Dónde se consigue</th></tr></thead>
-              <tbody>
-                {f.usadas.map((r) => (
-                  <tr>
-                    <td><b>{r.label}</b></td>
-                    <td>{r.o
-                      ? <a class={`bf-obj q${r.o.calidad}`} href={url(r.id_obj!)} target="_blank" rel="noopener" data-wh-icon-added="true"><img src={iconUrl(r.o.icono)} alt="" width="28" height="28" loading="lazy" />{r.o.nombre}</a>
-                      : <span class="bf-pendiente">Por decidir</span>}</td>
-                    <td>
-                      <span set:html={r.o ? md(r.origen || '—') : '—'} />
-                      {r.opciones.length > 0 && <small class="bf-otras">Otras opciones: {r.opciones.map((a, n) => <>{n > 0 && ', '}<a href={url(a.id)} target="_blank" rel="noopener" data-wh-icon-added="true">{a.o.nombre}</a>{a.faccion && ` (${FACCION[a.faccion]})`}</>)}</small>}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <details class="bf-conj" open>
+          <summary>Bonificaciones de conjunto</summary>
+          <div class="bf-conj__in">
+            <!-- Solo el de demosaurio está activo en el BiS; los demás se atenúan para que nadie crea que también los lleva -->
+            <div class="bf-conj__item is-activo">
+              <img src={iconUrl('inv_pants_wolf')} alt="" width="40" height="40" loading="lazy" />
+              <div>
+                <h4>Armadura de demosaurio <span class="bf-conj__estado is-on">Activa en este BiS</span></h4>
+                <p set:html={md(data.conjuntoDemosaurio)} />
+              </div>
+            </div>
+            {v.conjuntos.map((c) => (
+              <div class="bf-conj__item is-inactivo">
+                <img src={iconUrl(pieza(c.piezas[0].id, 'conjunto').icono)} alt="" width="40" height="40" loading="lazy" />
+                <div>
+                  <h4>{c.nombre} <span class="bf-conj__estado">No activa · {dpsTxt(c.dps)} DPS</span></h4>
+                  <p>{c.bonus} <em>{c.donde}.</em></p>
+                </div>
+              </div>
+            ))}
+            {v.largo && (
+              <p class="bf-conj__largo">
+                <b>Combates largos (4-5 min):</b> cambia {v.largo.piezas.map((p, n) => <>{n > 0 && ', '}<a class={`bf-obj q${pieza(p.id, 'largo').calidad}`} href={url(p.id)} target="_blank" rel="noopener" data-wh-icon-added="true">{pieza(p.id, 'largo').nombre}</a></>)}: {v.largo.a.map((x) => `${x.t}: ${dpsTxt(x.dps)}`).join(' · ')} DPS. Solo compensa si el combate pasa de 4 minutos y te quedas sin maná.
+              </p>
+            )}
           </div>
         </details>
       </div>
     ))}
-    <script is:inline>
-      // Selector de fase (pre-raid / raid): muestra un panel y recuerda la elección en la URL (#bf-raid)
-      (() => {
-        const bs = document.querySelectorAll('[data-bf-fase]');
-        const ver = (id) => {
-          bs.forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.bfFase === id)); b.classList.toggle('active', b.dataset.bfFase === id); });
-          document.querySelectorAll('[data-bf-fase-panel]').forEach((p) => (p.hidden = p.dataset.bfFasePanel !== id));
-        };
-        bs.forEach((b) => b.addEventListener('click', () => {
-          ver(b.dataset.bfFase);
-          history.replaceState(null, '', b === bs[0] ? location.pathname + location.search : '#bf-' + b.dataset.bfFase);
-        }));
-        const h = location.hash.replace('#bf-', '');
-        if ([...bs].some((b) => b.dataset.bfFase === h)) ver(h);
 
-        // Fichas de opciones por ranura: el botón de la esquina abre un <dialog>; se cierra con la X, Esc o
-        // pulsando fuera. El enlace de la pieza sigue llevando a Wowhead.
-        document.querySelectorAll('[data-bf-abrir]').forEach((b) => b.addEventListener('click', () => {
-          const d = document.getElementById(b.dataset.bfAbrir);
-          if (d && d.showModal) d.showModal();
-        }));
-        document.querySelectorAll('dialog.bf-ficha').forEach((d) => {
-          d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-bf-cerrar]')) d.close(); });
-        });
-      })();
-    </script>
+    <div class="bf-fase-panel" data-bf-panel="raid" hidden>
+      {raidElegidas === 0 && data.construccion && (
+        <div class="box box-warn bf-obras">
+          <div class="box-title">En construcción</div>
+          <p set:html={md(data.construccion)} />
+        </div>
+      )}
+      <div class="bf-pj">
+        {['izq', 'der', 'armas'].map((l) => (
+          <ul class:list={['bf-col', `bf-col--${l}`]}>
+            {raidRanuras.filter((r) => r.lado === l).map((r) => (
+              <li class:list={['bf-ranura', r.o ? `q${r.o.calidad}` : 'is-vacia']} data-bf-ranura={r.id}>
+                <div class="bf-ranura__in">
+                  <span class="bf-ranura__icono"><img src={iconUrl(r.o ? r.o.icono : r.icono)} alt="" width="52" height="52" loading="lazy" /></span>
+                  <span class="bf-ranura__txt">
+                    <small>{r.label}</small>
+                    {r.o ? <b>{r.o.nombre}</b> : <b class="bf-ranura__vacio">Por decidir</b>}
+                    {r.o ? (r.origen && <em set:html={md(r.origen)} />) : (r.nota && <em>{r.nota}</em>)}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ))}
+        <figure class="bf-centro">
+          <div class="bf-emblema"><span class="bf-emblema__aro"><img src={iconUrl('classicon_hunter')} alt="Emblema del Cazador" width="128" height="128" loading="lazy" /></span></div>
+          <figcaption>
+            <b>Cazador</b>
+            <span>Dominio de bestias</span>
+            <span class="bf-centro__cuenta"><strong>{raidElegidas}</strong> de {raidRanuras.length - 1} piezas elegidas</span>
+          </figcaption>
+          <img class="bf-centro__logo" src="/brand/realms/forever-360.webp" alt="WoW Forever" width="180" height="146" loading="lazy" />
+        </figure>
+      </div>
+    </div>
   </section>
+
+  <section class="lv-sec" id="bf-ranuras" data-bf-solo-preraid>
+    <h3>Opciones de cada ranura</h3>
+    <p class="lv-lead" set:html={md(data.ranurasIntro)} />
+    {variantes.map((v) => (
+      <div class="bf-ranuras" data-bf-panel={v.id} hidden={v.id !== defecto}>
+        {v.usadas.filter((r) => r.o && r.simulada).map((r) => (
+          <details class="bf-ranura-tabla" id={`bf-${v.id}-${r.id}`}>
+            <summary>
+              <img src={iconUrl(r.o!.icono)} alt="" width="40" height="40" loading="lazy" />
+              <span class="bf-rt__txt">
+                <small>{r.label}</small>
+                <b class={`q${r.o!.calidad}`}>{r.o!.nombre}</b>
+                {r.statsCortas && <span class="bf-rt__stats">{r.statsCortas}</span>}
+              </span>
+              {r.opciones.length > 0 && <span class="bf-rt__n">{r.opciones.length} opciones</span>}
+            </summary>
+            <div class="bf-rt__cuerpo">
+              {r.ali && <p class="bf-ali">Alianza: <a href={url(r.ali.id)} target="_blank" rel="noopener" data-wh-icon-added="true">{r.ali.o.nombre}</a></p>}
+              {r.porqueTabla && <p class="bf-porque"><b>Por qué:</b> <span set:html={md(r.porqueTabla)} /></p>}
+              {r.opciones.length > 0 && (
+                <div class="lv-table-wrap">
+                  <table class="lv-table bf-table">
+                    <caption class="sr-only">{`Opciones de ${r.label} del Cazador de Bestias en WoW Forever (${v.etiqueta})`}</caption>
+                    <thead><tr><th>Objeto</th><th>Dónde se consigue</th><th>DPS</th></tr></thead>
+                    <tbody>
+                      <tr class="is-elegida">
+                        <td><a class={`bf-obj q${r.o!.calidad}`} href={url(r.idObj!)} target="_blank" rel="noopener" data-wh-icon-added="true"><img src={iconUrl(r.o!.icono)} alt="" width="28" height="28" loading="lazy" />{r.o!.nombre}</a></td>
+                        <td set:html={md(r.origen || '—')} />
+                        <td><span class="gn-tag is-new">Elegida</span></td>
+                      </tr>
+                      {r.opciones.map((a) => (
+                        <tr>
+                          <td><a class={`bf-obj q${a.o.calidad}`} href={url(a.id)} target="_blank" rel="noopener" data-wh-icon-added="true"><img src={iconUrl(a.o.icono)} alt="" width="28" height="28" loading="lazy" />{a.o.nombre}</a>{a.so?.faccion && <small class="bf-faccion">Solo {a.so.faccion === 'horda' ? 'Horda' : 'Alianza'}</small>}</td>
+                          <td set:html={md(a.so?.origen || '—')} />
+                          <td><b class:list={['bf-delta', a.dps > 0 ? 'is-mas' : 'is-menos']}>{dpsTxt(a.dps)}</b></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
+    ))}
+  </section>
+
+
+  <script is:inline>
+    // Selectores del BiS: fase (pre-raid / raid), presupuesto (máximo / barato) y reputación (Lanza Negra o
+    // Theramore / Valle de Alterac). Recuerda la elección en la URL: #bf-raid, #bf-max-lanza, #bf-max-av, #bf-barato.
+    (() => {
+      const raiz = document.getElementById('bf');
+      if (!raiz) return;
+      const POR_DEFECTO = raiz.querySelector('[data-bf-panel]:not([hidden])')?.dataset.bfPanel || 'max-av';
+      const st = { fase: 'preraid', pres: 'max', rep: 'av' };
+      const leer = (id) => {
+        if (id === 'raid') st.fase = 'raid';
+        else if (id === 'barato') Object.assign(st, { fase: 'preraid', pres: 'barato' });
+        else if (/^max-(lanza|av)$/.test(id)) Object.assign(st, { fase: 'preraid', pres: 'max', rep: id.slice(4) });
+      };
+      const panel = () => (st.fase === 'raid' ? 'raid' : st.pres === 'barato' ? 'barato' : 'max-' + st.rep);
+      const marcar = (sel, val) => raiz.querySelectorAll(sel).forEach((b) => {
+        const on = Object.values(b.dataset).includes(val);
+        b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on));
+      });
+      const pintar = (guardar) => {
+        const id = panel();
+        raiz.querySelectorAll('[data-bf-panel]').forEach((p) => (p.hidden = p.dataset.bfPanel !== id));
+        raiz.querySelectorAll('[data-bf-solo-preraid], [data-bf-filtros]').forEach((s) => (s.hidden = st.fase === 'raid'));
+        const rep = raiz.querySelector('[data-bf-repgrupo]');
+        if (rep) rep.classList.toggle('is-off', st.pres === 'barato');
+        marcar('[data-bf-fase]', st.fase); marcar('[data-bf-pres]', st.pres); marcar('[data-bf-rep]', st.rep);
+        if (guardar) history.replaceState(null, '', id === POR_DEFECTO ? location.pathname + location.search : '#bf-' + id);
+      };
+      raiz.querySelectorAll('[data-bf-fase]').forEach((b) => b.addEventListener('click', () => { st.fase = b.dataset.bfFase; pintar(true); }));
+      raiz.querySelectorAll('[data-bf-pres]').forEach((b) => b.addEventListener('click', () => { st.pres = b.dataset.bfPres; pintar(true); }));
+      raiz.querySelectorAll('[data-bf-rep]').forEach((b) => b.addEventListener('click', () => { st.rep = b.dataset.bfRep; st.pres = 'max'; pintar(true); }));
+      leer(POR_DEFECTO);
+      leer(location.hash.replace('#bf-', ''));
+      pintar(false);
+
+      // Fichas de opciones por ranura: el botón de la esquina abre un <dialog>; se cierra con la X, Esc o pulsando fuera.
+      raiz.querySelectorAll('[data-bf-abrir]').forEach((b) => b.addEventListener('click', () => {
+        const d = document.getElementById(b.dataset.bfAbrir);
+        if (d && d.showModal) d.showModal();
+      }));
+      raiz.querySelectorAll('dialog.bf-ficha').forEach((d) => {
+        d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-bf-cerrar]')) d.close(); });
+      });
+    })();
+  </script>
 
   <section class="lv-sec" id="bf-consumibles">
     <h3>Consumibles</h3>
@@ -234,16 +426,16 @@ const INDICE = [
 
   <section class="lv-sec" id="bf-encant">
     <h3>Encantamientos</h3>
+    <p class="lv-lead" set:html={md(data.encantIntro)} />
     <div class="gn-cambios">
       {data.encantamientos.map((e) => {
         const tipo = e.tipo as Tipo;
         const o = info(e.id, tipo);
-        // De momento todos «Por confirmar» (Mishuko, 18-11-2026): sin datos de Forever a nivel 60
         return (
           <div class="gn-cambio">
             <img src={iconUrl(o.icono)} alt="" width="48" height="48" loading="lazy" />
             <div>
-              <h4>{e.ranura} <span class="gn-tag">Por confirmar</span></h4>
+              <h4>{e.ranura}{e.etiqueta && <span class="gn-tag is-new">{e.etiqueta}</span>}</h4>
               <p><a class={`bf-obj q${o.calidad}`} href={url(e.id, tipo)} target="_blank" rel="noopener" data-wh-icon-added="true">{o.nombre}</a></p>
               <p set:html={md(e.nota)} />
             </div>
