@@ -4,6 +4,8 @@
    Verde ácido del logo = color de marca. Ámbar = Pack Leader. Violeta = Dark Ranger.
    ═══════════════════════════════════════════════════════════════ */
 :root {
+  /* Mochila de la pestaña Bandas (Forever): colores de bolsa del juego */
+  --bolsa-1: #2a2116; --bolsa-2: #17120c; --bolsa-borde: #5b4a2f; --bolsa-titulo: #f0d58a; --bolsa-casilla: #0d0a07; --bolsa-vacia: #2e261b; --bolsa-num: #ffffff;
   /* Superficies (negro de bosque) */
   --bg:      #0a0d09;
   --bg2:     #10150e;

@@ -15,6 +15,7 @@ import GeneralForever from './GeneralForever.astro';
 import MacrosForever from './MacrosForever.astro';
 import BisForever from './BisForever.astro';
 import StatsForever from './StatsForever.astro';
+import BandasForever from './BandasForever.astro';
 import { TABS_FOREVER } from '../../lib/tabs';
 import { SEO } from '../../lib/seo';
 import { formatLong, latestChangeDate } from '../../lib/changelog';
@@ -45,6 +46,7 @@ const visibles = TABS_FOREVER.filter((t) => t.id === tab || (tab === 'rotacion' 
       {t.id === 'macros' && <MacrosForever />}
       {t.id === 'bis' && <BisForever />}
       {t.id === 'estadisticas' && <StatsForever />}
+      {t.id === 'bandas' && <BandasForever />}
     </SeccionForever>
   ))}
 </div>

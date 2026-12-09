@@ -44,6 +44,11 @@
     ]
   },
   "forever": {
+    "bandas": [
+      { "tab": "bis", "texto": "El equipo pre-raid simulado para entrar con buen pie." },
+      { "tab": "rotacion", "texto": "Cómo encajar la poción de frenesí con Ira de bestias en el pull." },
+      { "tab": "estadisticas", "texto": "Por qué la agilidad y el golpe mandan en tu equipo." }
+    ],
     "talentos": [
       { "tab": "rotacion", "texto": "Qué pulsar y en qué orden con la build 31/20/0." },
       { "tab": "leveling", "texto": "Talentos, instructor, mascotas y munición nivel a nivel." },

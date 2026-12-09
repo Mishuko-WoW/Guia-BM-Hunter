@@ -124,5 +124,23 @@
       "pregunta": "¿Cómo curo, revivo y llamo a la mascota con un solo botón?",
       "respuesta": "Con la macro **Mascota todo en uno**: si la mascota está viva la cura con [[Sanar mascota]], si está muerta la revive con [[Revivir mascota]] y si no la tienes fuera la llama con [[Llamar a mascota]]."
     }
+  ],
+  "bandas": [
+    {
+      "pregunta": "¿Se pueden usar frasco y elixires a la vez en WoW Forever?",
+      "respuesta": "Sí. Puedes llevar **un frasco y además un elixir por cada estadística**: en Forever los elixires ya no se separan en «de batalla» y «de guardián». Lo que no se suma son dos elixires de la **misma estadística** (por ejemplo, dos de agilidad): solo cuenta el más alto."
+    },
+    {
+      "pregunta": "¿Qué consumibles necesita un Hunter BM para raid en WoW Forever?",
+      "respuesta": "Lo imprescindible: **Elixir de la mangosta**, **Filete Golpeveloz** (comida de agilidad), **Aceite de maná inferior** en el arma cuerpo a cuerpo, **Ron Rumsey etiqueta negra** y pociones de curación. Para progreso, añade la **Poción de frenesí sublime** con Ira de bestias, el Polvo de scorpok y elixires de vida y de maná."
+    },
+    {
+      "pregunta": "¿Cuánto dura la comida en WoW Forever?",
+      "respuesta": "El bufo de bien alimentado dura **15 minutos**, así que hay que comer casi antes de cada jefe. El alcohol también dura 15 min; los elixires nuevos, 30 min; los antiguos, 1 h, y los frascos, 2 h (y no se pierden al morir)."
+    },
+    {
+      "pregunta": "¿Las pociones comparten tiempo de reutilización en WoW Forever?",
+      "respuesta": "Sí: **todas las pociones comparten 2 minutos**. Las runas, piedras de salud y gemas de maná tienen otros 2 min aparte, y los explosivos 1 min. Por eso el Cazador usa la poción de frenesí en el pull y saca el maná de la runa."
+    }
   ]
 }

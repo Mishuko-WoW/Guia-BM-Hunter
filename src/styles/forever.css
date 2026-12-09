@@ -1969,3 +1969,110 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
   box-shadow: inset 0 0 0 1px var(--borde);
   background: var(--diag) top right / var(--cut) var(--cut) no-repeat, var(--diag) bottom left / var(--cut) var(--cut) no-repeat;
 }
+
+/* ═══ BANDAS: preparación de raid (BandasForever.astro) ═══ */
+/* Etiquetas de veredicto: verde = sí la buena · azul = la barata vale · ámbar = solo progreso · rojo = no sale a cuenta */
+.bd-tag { --tc: var(--brand); display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 4px; font: 700 12.5px/1.2 var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; color: color-mix(in srgb, var(--tc) 80%, var(--text)); background: color-mix(in srgb, var(--tc) 16%, var(--card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 55%, transparent); }
+.bd-tag.is-barata { --tc: var(--q-raro); }
+.bd-tag.is-progreso { --tc: var(--gold); }
+.bd-tag.is-no { --tc: var(--horda); }
+
+/* Mochila del resumen (como una bolsa del juego) */
+.bd-bolsa { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; margin: 28px 0 0; padding: 22px 24px; background: var(--card); clip-path: var(--clip-card); box-shadow: inset 0 0 0 1px var(--border); scroll-margin-top: 90px; }
+.bd-bolsa__txt h3 { margin: 0 0 10px; }
+.bd-bolsa__txt p { margin: 0 0 10px; font-size: 17px; line-height: 1.6; color: var(--text2); }
+.bd-bolsa__pie { color: var(--text) !important; }
+.bd-bolsa__leyenda { display: flex; align-items: center; gap: 8px; font-size: 14.5px !important; color: var(--text3) !important; margin: 0 !important; }
+.bd-bolsa__opc { width: 18px; height: 18px; border-radius: 3px; border: 2px dashed var(--text3); }
+.bd-saco { width: 268px; padding: 10px 12px 14px; border-radius: 10px; background: linear-gradient(180deg, var(--bolsa-1), var(--bolsa-2)); box-shadow: inset 0 0 0 2px var(--bolsa-borde), inset 0 0 0 4px var(--bolsa-2), 0 10px 24px -10px rgb(0 0 0 / 0.9); }
+.bd-saco__cab { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--bolsa-borde); }
+.bd-saco__cab img { border-radius: 50%; box-shadow: 0 0 0 2px var(--bolsa-borde); }
+.bd-saco__cab b { font: 700 15px/1 var(--font-display); letter-spacing: 0.04em; color: var(--bolsa-titulo); }
+.bd-saco__rejilla { display: grid; grid-template-columns: repeat(4, 56px); gap: 6px; justify-content: center; }
+.bd-saco__casilla { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 6px; background: var(--bolsa-casilla); box-shadow: inset 0 0 0 2px var(--qc, var(--bolsa-vacia)), inset 0 0 10px rgb(0 0 0 / 0.8); }
+.bd-saco__casilla img { width: 48px; height: 48px; border-radius: 4px; }
+.bd-saco__casilla span { position: absolute; right: 5px; bottom: 3px; font: 700 14px/1 var(--font-body, sans-serif); color: var(--bolsa-num); text-shadow: 0 0 2px var(--bolsa-casilla), 1px 1px 0 var(--bolsa-casilla), -1px -1px 0 var(--bolsa-casilla); }
+.bd-saco__casilla.is-opc { box-shadow: inset 0 0 10px rgb(0 0 0 / 0.8); outline: 2px dashed color-mix(in srgb, var(--qc, var(--bolsa-borde)) 80%, transparent); outline-offset: -2px; }
+.bd-saco__casilla.is-opc img { opacity: 0.75; }
+.bd-saco__casilla.is-vacia { box-shadow: inset 0 0 0 2px var(--bolsa-vacia), inset 0 0 10px rgb(0 0 0 / 0.8); }
+.bd-precios { margin: 14px 0 0; padding: 10px 14px; border-radius: 6px; font-size: 15.5px; line-height: 1.5; color: var(--text2); background: color-mix(in srgb, var(--gold) 8%, var(--card)); box-shadow: inset 3px 0 0 var(--gold); }
+
+/* Qué se acumula: una regla por tarjeta */
+.bd-reglas-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--lv-gap); align-items: stretch; }
+.bd-regla { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; background: var(--card); clip-path: var(--clip-card); box-shadow: inset 0 0 0 1px var(--border); border-top: 3px solid var(--brand); }
+.bd-regla img { flex: none; border-radius: 6px; box-shadow: 0 0 0 1px var(--border2); }
+.bd-regla h4 { margin: 0 0 6px; font: 700 18px/1.25 var(--font-display); color: var(--text); }
+.bd-regla p { margin: 0; font-size: 16.5px; line-height: 1.55; color: var(--text2); }
+.bd-tabla { margin-top: 18px; }
+.bd-tabla summary { cursor: pointer; font: 700 15px/1.3 var(--font-display); color: var(--brand-text); }
+.bd-tabla > p { color: var(--text2); font-size: 16px; }
+.bd-reglas th[scope='row'] { color: var(--text); font-weight: 700; white-space: nowrap; }
+
+/* Una noche de banda: tabla cuándo · cada cuánto */
+.bd-noche th[scope='row'] { font-weight: 400; }
+.bd-noche__obj { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.bd-noche__obj img { border-radius: 5px; box-shadow: 0 0 0 1px var(--border2); }
+.bd-noche__obj b { color: var(--qc, var(--text)); }
+.bd-cada { --tc: var(--brand); display: inline-block; padding: 3px 10px; border-radius: 4px; font: 700 14px/1.3 var(--font-display); white-space: nowrap; color: color-mix(in srgb, var(--tc) 80%, var(--text)); background: color-mix(in srgb, var(--tc) 14%, var(--card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 50%, transparent); }
+.bd-cada.is-jefe { --tc: var(--gold); }
+.bd-cada.is-falta { --tc: var(--text3); }
+
+/* Grupos y tarjetas */
+.bd-grupo { margin-top: 30px; }
+.bd-grupo__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.bd-grupo__head h4 { margin: 0; font: 700 22px/1.2 var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; color: var(--brand-text); }
+.bd-grupo__head span { font-size: 15.5px; color: var(--text3); }
+.bd-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--lv-gap); align-items: stretch; }
+.bd-cat { display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; background: var(--card); clip-path: var(--clip-card); box-shadow: inset 0 0 0 1px var(--border); scroll-margin-top: 90px; }
+.bd-cat__head { display: flex; align-items: center; gap: 12px; }
+.bd-cat__head img { border-radius: 6px; box-shadow: 0 0 0 1px var(--border2); }
+.bd-cat__head h5 { margin: 0; flex: 1; font: 700 21px/1.2 var(--font-display); color: var(--text); }
+.bd-cat__filas { margin: 0; }
+.bd-cat__filas li { font-size: 16.5px; }
+.bd-ops { list-style: none; padding: 0; margin: auto 0 0; display: grid; gap: 8px; }
+.bd-op { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 88px 96px 100px; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 6px; background: var(--bg3); box-shadow: inset 0 0 0 1px var(--border2); }
+.bd-op.is-top { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 55%, var(--border2)); background: color-mix(in srgb, var(--brand) 8%, var(--bg3)); }
+.bd-op__obj { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; }
+.bd-op__obj img { flex: none; border-radius: 5px; box-shadow: 0 0 0 1px var(--border2); }
+.bd-op__obj > span { display: grid; gap: 2px; min-width: 0; }
+.bd-op__obj b { color: var(--qc, var(--text)); font-size: 15.5px; line-height: 1.3; }
+.bd-op__obj small { color: var(--text2); font-size: 14px; line-height: 1.35; }
+.bd-op__dato { display: grid; gap: 2px; font-size: 15px; color: var(--text); font-variant-numeric: tabular-nums; }
+.bd-op__dato small { font: 700 11.5px/1.2 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); }
+.bd-op__origen { font-size: 13.5px; color: var(--text2); }
+.bd-op__barra { display: block; height: 6px; margin-top: 3px; border-radius: 3px; background: color-mix(in srgb, var(--text3) 25%, transparent); overflow: hidden; }
+.bd-op__barra i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--gold), var(--horda)); }
+.bd-op__tag { position: absolute; top: -8px; right: 10px; padding: 2px 8px; border-radius: 4px; font: 700 11.5px/1.3 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--bg); background: var(--brand); }
+.bd-nota { margin: 14px 0 0; font-size: 14.5px; color: var(--text3); }
+
+/* Trampas y kits */
+.bd-trampas { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.bd-trampas li { padding: 10px 14px 10px 40px; position: relative; font-size: 17px; line-height: 1.55; color: var(--text2); background: var(--card); border-radius: 6px; box-shadow: inset 0 0 0 1px var(--border); }
+.bd-trampas li::before { content: '✕'; position: absolute; left: 14px; top: 10px; font-weight: 700; color: var(--horda); }
+.bd-kits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--lv-gap); }
+.bd-kit { display: grid; align-content: start; gap: 10px; padding: 18px 20px; background: var(--card); clip-path: var(--clip-card); box-shadow: inset 0 0 0 1px var(--border); }
+.bd-kit.is-top { box-shadow: inset 0 0 0 2px var(--brand); }
+.bd-kit header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.bd-kit h4 { margin: 0; font: 700 21px/1.2 var(--font-display); color: var(--text); }
+.bd-kit header b { font: 700 22px/1 var(--font-display); color: var(--gold); }
+.bd-kit p { margin: 0; color: var(--text2); font-size: 15.5px; }
+.bd-kit ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.bd-kit li { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--text2); }
+.bd-kit li img { border-radius: 4px; }
+
+@media (max-width: 1100px) {
+  .bd-cats { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .bd-bolsa { grid-template-columns: 1fr; justify-items: center; }
+}
+@media (max-width: 600px) {
+  .bd-bolsa { padding: 16px; }
+  .bd-cada { white-space: normal; }
+  .bd-cat { padding: 14px; }
+  .bd-cat__head h5 { font-size: 19px; }
+  .bd-op { grid-template-columns: repeat(3, 1fr); padding-top: 12px; }
+  .bd-op__obj { grid-column: 1 / -1; }
+  .bd-op__obj small, .bd-op__dato { font-size: 14.5px; }
+  .bd-op__dato small, .bd-tag { font-size: 12.5px; }
+}

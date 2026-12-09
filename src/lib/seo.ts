@@ -108,6 +108,11 @@ export const SEO: Record<GuideRealm, Record<string, Meta>> = {
       description: 'Macros del Cazador en WoW Forever para controlar a tu mascota y no perder Tiro automático, listas para copiar.',
       h1sub: 'Macros del Cazador en WoW Forever',
     },
+    bandas: {
+      title: 'Consumibles de raid Hunter BM WoW Forever: qué llevar',
+      description: 'Preparación de banda del Cazador de Bestias (Hunter BM) en WoW Forever: qué consumibles se acumulan, cuándo usarlos y si sale a cuenta la versión barata.',
+      h1sub: 'Bandas: consumibles del Cazador de Bestias en WoW Forever',
+    },
     leveling: {
       title: 'Leveling Hunter WoW Forever 1-60 rápido: ruta y talentos',
       description: 'Sube tu Cazador de Bestias del 1 al 60 rápido en WoW Forever: ruta por niveles, talentos, qué comprar en el instructor, munición, carcaj y mejores pets.',

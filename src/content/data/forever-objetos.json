@@ -1,9 +1,29 @@
 {
   "item": {
+    "3928": {
+      "nombre": "Poción de curación excelente",
+      "calidad": 1,
+      "icono": "inv_potion_53"
+    },
+    "8412": {
+      "nombre": "Polvo de scorpok",
+      "calidad": 1,
+      "icono": "inv_misc_dust_02"
+    },
+    "8949": {
+      "nombre": "Elixir de agilidad",
+      "calidad": 1,
+      "icono": "inv_potion_93"
+    },
     "9179": {
       "nombre": "Elixir de intelecto superior",
       "calidad": 1,
       "icono": "inv_potion_10"
+    },
+    "9187": {
+      "nombre": "Elixir de agilidad superior",
+      "calidad": 1,
+      "icono": "inv_potion_94"
     },
     "10309": {
       "nombre": "Pergamino de Agilidad IV",
@@ -19,6 +39,21 @@
       "nombre": "Arcano de Voracidad inferior",
       "calidad": 2,
       "icono": "inv_misc_gem_03"
+    },
+    "12460": {
+      "nombre": "Poderío juju",
+      "calidad": 1,
+      "icono": "inv_misc_monsterscales_07"
+    },
+    "12654": {
+      "nombre": "Tiro maldito",
+      "calidad": 3,
+      "icono": "ability_hunter_criticalshot"
+    },
+    "12662": {
+      "nombre": "Runa demoníaca",
+      "calidad": 2,
+      "icono": "inv_misc_rune_04"
     },
     "13340": {
       "nombre": "Manteo del Barón negro",
@@ -39,6 +74,11 @@
       "nombre": "Sortija de Carne",
       "calidad": 3,
       "icono": "inv_misc_bone_04"
+    },
+    "13377": {
+      "nombre": "Balas de cañón en miniatura",
+      "calidad": 3,
+      "icono": "inv_ammo_bullet_02"
     },
     "13380": {
       "nombre": "Obús portátil de Willey",
@@ -85,15 +125,30 @@
       "calidad": 3,
       "icono": "inv_misc_bandana_01"
     },
+    "13443": {
+      "nombre": "Poción de maná excelente",
+      "calidad": 1,
+      "icono": "inv_potion_74"
+    },
     "13444": {
       "nombre": "Poción de maná sublime",
       "calidad": 1,
       "icono": "inv_potion_76"
     },
+    "13446": {
+      "nombre": "Poción de curación sublime",
+      "calidad": 1,
+      "icono": "inv_potion_54"
+    },
     "13452": {
       "nombre": "Elixir de la mangosta",
       "calidad": 1,
       "icono": "inv_potion_32"
+    },
+    "13511": {
+      "nombre": "Frasco de sabiduría destilada",
+      "calidad": 1,
+      "icono": "inv_potion_97"
     },
     "13528": {
       "nombre": "Brazales del Vacío del crepúsculo",
@@ -115,6 +170,11 @@
       "calidad": 1,
       "icono": "inv_misc_fish_13"
     },
+    "15997": {
+      "nombre": "Proyectiles de torio",
+      "calidad": 2,
+      "icono": "inv_ammo_bullet_03"
+    },
     "16675": {
       "nombre": "Botas de acechabestias",
       "calidad": 3,
@@ -124,6 +184,21 @@
       "nombre": "Pantalones de acechabestias",
       "calidad": 3,
       "icono": "inv_pants_03"
+    },
+    "18042": {
+      "nombre": "Espada con punta de torio",
+      "calidad": 2,
+      "icono": "inv_ammo_arrow_02"
+    },
+    "18045": {
+      "nombre": "Chuleta de lobo tierno",
+      "calidad": 1,
+      "icono": "inv_misc_food_47"
+    },
+    "18588": {
+      "nombre": "Dinamita EZ-Thro 2",
+      "calidad": 1,
+      "icono": "inv_misc_bomb_03"
     },
     "18721": {
       "nombre": "Faja de bombardeo",
@@ -160,10 +235,35 @@
       "calidad": 3,
       "icono": "inv_shoulder_14"
     },
+    "20520": {
+      "nombre": "Runa oscura",
+      "calidad": 2,
+      "icono": "spell_shadow_sealofkings"
+    },
     "20745": {
       "nombre": "Aceite de maná menor",
       "calidad": 1,
       "icono": "inv_potion_98"
+    },
+    "20747": {
+      "nombre": "Aceite de maná inferior",
+      "calidad": 1,
+      "icono": "inv_potion_99"
+    },
+    "20748": {
+      "nombre": "Aceite de maná luminoso",
+      "calidad": 1,
+      "icono": "inv_potion_100"
+    },
+    "21114": {
+      "nombre": "Ron Rumsey oscuro",
+      "calidad": 1,
+      "icono": "inv_drink_04"
+    },
+    "21151": {
+      "nombre": "Ron Rumsey etiqueta negra",
+      "calidad": 1,
+      "icono": "inv_drink_04"
     },
     "22410": {
       "nombre": "Guanteletes de Destreza",
@@ -174,6 +274,51 @@
       "nombre": "Filete Golpeveloz",
       "calidad": 1,
       "icono": "inv_misc_food_49"
+    },
+    "250334": {
+      "nombre": "Elixir de entereza",
+      "calidad": 1,
+      "icono": "inv_potion_44"
+    },
+    "250335": {
+      "nombre": "Elixir de entereza superior",
+      "calidad": 1,
+      "icono": "inv_potion_45"
+    },
+    "250340": {
+      "nombre": "Elixir de sangre de mago inferior",
+      "calidad": 1,
+      "icono": "inv_potion_126"
+    },
+    "250341": {
+      "nombre": "Elixir de sangre de mago superior",
+      "calidad": 1,
+      "icono": "inv_potion_168"
+    },
+    "250943": {
+      "nombre": "Poción de frenesí sublime",
+      "calidad": 1,
+      "icono": "inv_potione_6"
+    },
+    "260814": {
+      "nombre": "SECUR-dinamita ingeniosa",
+      "calidad": 1,
+      "icono": "inv_misc_bomb_06"
+    },
+    "274274": {
+      "nombre": "Frasco de agresividad natural",
+      "calidad": 2,
+      "icono": "inv_potionc_1"
+    },
+    "274387": {
+      "nombre": "Flecha Plumaveloz",
+      "calidad": 4,
+      "icono": "inv_ammo_arrow_06"
+    },
+    "274388": {
+      "nombre": "Bala golpeveloz",
+      "calidad": 4,
+      "icono": "inv_ammo_bullet_06"
     },
     "276396": {
       "nombre": "Ezra's Seal of Authenticity",

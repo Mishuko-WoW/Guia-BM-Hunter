@@ -22,6 +22,7 @@ export const TABS_FOREVER: Tab[] = [
   { id: 'estadisticas', label: 'Stats' },
   { id: 'rotacion', label: 'Rotación y Opener' }, // incluye el inicio del combate (no hay pestaña Opener aparte)
   { id: 'bis', label: 'BiS y Consumibles' },
+  { id: 'bandas', label: 'Bandas', nuevo: true },
   { id: 'mascotas', label: 'Mascotas' },
   { id: 'macros', label: 'Macros' },
   { id: 'coaching', label: 'Coaching', cta: true },
@@ -38,6 +39,7 @@ export const ICONO_TAB: Record<string, string> = {
   estadisticas: 'spell_holy_blessingofagility',
   rotacion: 'ability_hunter_aimedshot',
   bis: 'inv_chest_leather_08',
+  bandas: 'inv_potion_32',
   mascotas: 'ability_hunter_beasttaming',
   macros: 'inv_misc_note_01',
   simulacion: 'inv_misc_enggizmos_18',

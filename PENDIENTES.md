@@ -37,6 +37,7 @@ Los miércoles salen parches y hotfixes: se revisa **toda la web, las dos versio
 - [ ] ⏸ *De momento no (Mishuko, 18-11)* · **Ampliar Mascotas** (2-4 h): mejor mascota para PvE, bestias raras por zona, tiempos de reaparición (lo preguntan en los comentarios de TikTok).
 
 - [ ] **BiS de Forever: falta la de raid** (raids el 9-12-2026: Cavernas del Túmulo, Cima Hyjal, Guarida de Onyxia) cuando abran las raids (M, con el editor local, botón «Objetos BiS»). Ya en Google (sin `noindex`, 18-11). Pedir indexación de `/forever/bis/` en Search Console tras publicar.
+- [ ] **Bandas (Forever)**: cuando se sepa de dónde salen los esquemas de Flecha Plumaveloz / Bala golpeveloz (274389/274390), quitar «Aún no se puede conseguir» y ponerlas como recomendadas.  probar en el juego si el Pergamino de Agilidad se suma al elixir de agilidad (no sale en las reglas de Forever; si suma, añadirlo a la pestaña). Revisar precios de `forever-bandas.json` en la revisión semanal y añadir el Frasco de agresividad natural cuando haya receta. La pestaña BiS aún recomienda el Aceite de maná **menor** (20745) y el Pergamino de Agilidad IV: alinearla con Bandas (inferior, 20747).
 - [ ] **BiS de Forever: imagen central** (M pasa la imagen de los Hunters; C la pone en `imagen` de `forever-bis-equipo.json`). Hoy: emblema provisional.
 
 ## 2b. Vigilancia de cambios de Forever (desde 21-11-2026)

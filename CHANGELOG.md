@@ -16,6 +16,15 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 - Revisados Rotación, Talentos, Mascotas, Leveling y BiS: nada más que cambiar. Las simulaciones públicas siguen siendo del 5-12 (anteriores al hotfix).
 - Entrada en `changelog.json` (General).
 
+## 2026-12-08 — Forever: pestaña nueva «Bandas» (consumibles de raid)
+
+- Nueva pestaña `bandas` (`/forever/bandas/`, etiqueta «Nuevo») entre BiS y Mascotas: `tabs.ts` (+ icono `inv_potion_32`), `seo.ts`, `paginas/bandas.md`, `GuideForever.astro`.
+- `BandasForever.astro` + `forever-bandas.json`: reglas de acumulación de Forever (frasco + un elixir por estadística, comida 15 min, pociones 2 min compartidos, runas aparte, explosivos 1 min), una tarjeta por tipo de consumible con sus versiones (efecto, duración, precio, coste por hora calculado en el componente) y veredicto de si sale a cuenta la barata, momentos de uso, trampas para el Cazador y tres kits con su coste total.
+- Precios: TSM (AppData.lua, valor de mercado del reino, 8-12-2026). Actualizarlos a mano en `forever-bandas.json` (`precio`, `fechaPrecios`).
+- `gen-forever-objetos.mjs` también lee los ids de `forever-bandas.json` (nombres es-ES e iconos en `forever-objetos.json`).
+- Presentación visual: **mochila** de una noche de 2 h tras el resumen (`mochila`, 16 casillas como una bolsa del juego; borde punteado = solo progreso; colores `--bolsa-*` en `tokens.css`) y aviso de **precios orientativos** (`preciosNota`). «Qué se acumula»: 6 reglas en tarjetas (`acumula`) + tabla plegada. «Una noche de banda»: tabla consumible · cuándo · cada cuánto (`noche.filas`, `tipo` dura/jefe/falta; sin cantidades fijas). «Qué llevar»: tarjetas abiertas en 2 columnas de igual altura, `filas` cortas como General, etiqueta en color y coste por hora. Munición: azules de mazmorra (Tiro maldito 12654, Balas de cañón en miniatura 13377) como recomendadas; Plumaveloz/Golpeveloz marcadas «Aún no se puede conseguir» (esquemas sin origen). Kits a 2 h y 8 jefes (Cavernas del Túmulo).
+- Estilos `bd-*` en `forever.css` (bloque «BANDAS»). FAQ (4), «En resumen», «Sigue con la guía» y entrada en `changelog.json`.
+
 ## 2026-12-06 (6.ª revisión) — Forever BiS: BiS personalizado con DPS estimado
 
 - `BisForever.astro`: cada fila de la ficha de opciones lleva «Ponérmela» (`data-bf-usar`; datos en `data-bf-op`, `data-dps`, `data-golpe`, nombre, icono, origen). Al pulsarla, la pieza se pone en la ventana (icono, nombre, calidad, origen, enlace y marca de «ya la tengo») y la ranura queda marcada «· tu elección».
