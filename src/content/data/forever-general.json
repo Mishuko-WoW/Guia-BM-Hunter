@@ -248,6 +248,12 @@
   },
   "siguiente": [
     {
+      "tab": "bandas",
+      "titulo": "Bandas",
+      "icono": "inv_potion_32",
+      "texto": "Consumibles de raid: qué llevar, cuándo tomarlo y cuánto cuesta."
+    },
+    {
       "tab": "leveling",
       "titulo": "Leveling 1-60",
       "icono": "inv_misc_map_01",

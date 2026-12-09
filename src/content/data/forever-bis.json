@@ -128,10 +128,10 @@
       "texto": "Qué estadísticas buscar en cada pieza."
     },
     {
-      "tab": "leveling",
-      "icono": "inv_misc_map_01",
-      "titulo": "Leveling 1-60",
-      "texto": "Munición, talentos y mascotas mientras subes."
+      "tab": "bandas",
+      "icono": "inv_potion_32",
+      "titulo": "Bandas",
+      "texto": "Qué consumibles llevar a la raid y tu mochila para una noche de 2 h."
     },
     {
       "tab": "rotacion",
@@ -140,7 +140,7 @@
       "texto": "Qué pulsar y en qué orden."
     }
   ],
-  "consumiblesIntro": "Lo que llevan las simulaciones y lo que tienes que llevar en las bolsas a nivel 60. La etiqueta indica cuál usar primero.",
+  "consumiblesIntro": "Lo que llevan las simulaciones y lo que tienes que llevar en las bolsas a nivel 60. La etiqueta indica cuál usar primero. Para la raid, qué se acumula y cuándo tomar cada cosa: <a href=\"/forever/bandas/\">Bandas</a>.",
   "equipoIntro": "La mejor pieza de nivel 60 para cada hueco de la ventana de personaje del Hunter BM, con el daño simulado de cada combinación. Pulsa un objeto para abrirlo en Wowhead, o el botón de su esquina para ver **por qué es la mejor** y las demás opciones de esa ranura con la **diferencia de DPS**.",
   "filtrosNota": "**Máximo** incluye piezas caras (Peletería y Herrería de alto nivel, vendedor de cazadores). **Barato** se queda con botín de mazmorra, misiones y vendedores baratos. La reputación solo cambia hombros y un anillo: elige la que ya tengas en **Exaltado**.",
   "ranurasIntro": "Para cada ranura, la pieza elegida, **por qué** y las mejores alternativas ordenadas por daño. La columna DPS es lo que ganas (**+**) o pierdes (**−**) con esa pieza en lugar de la elegida, con el resto del equipo igual. Diferencias de 1-2 DPS son prácticamente un empate: quédate la que tengas. En **Barato**, las filas con **+** son piezas del presupuesto máximo.",

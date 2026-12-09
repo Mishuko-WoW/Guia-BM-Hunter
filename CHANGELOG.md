@@ -9,6 +9,10 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 ---
 
+## 2026-12-09 — Forever: enlaces internos a Bandas
+
+- Bandas enlazada desde General (`siguiente` de `forever-general.json`), BiS (`siguiente` en lugar de Leveling y enlace en `consumiblesIntro`) y Rotación (`relacionadas.json`, en lugar de Macros). Descripción de Bandas en `seo.ts` con mochila y noche de 2 h.
+
 ## 2026-12-09 — Forever: blue post del hotfix del 8 de diciembre
 
 - `forever-general.json` → `parche`: mascotas −20 % de ataque automático, golpe = golpe a distancia del cazador, +25 % de vida (base y escalado), Sanar mascota +25 %, arreglo de Invocar halcón. Resumen: rotación, talentos y mascotas sin cambios; BiS pendiente de volver a simular (el golpe vale más).

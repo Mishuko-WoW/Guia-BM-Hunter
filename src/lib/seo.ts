@@ -110,7 +110,7 @@ export const SEO: Record<GuideRealm, Record<string, Meta>> = {
     },
     bandas: {
       title: 'Consumibles de raid Hunter BM WoW Forever: qué llevar',
-      description: 'Preparación de banda del Cazador de Bestias (Hunter BM) en WoW Forever: qué consumibles se acumulan, cuándo usarlos y si sale a cuenta la versión barata.',
+      description: 'Consumibles de raid del Cazador de Bestias (Hunter BM) en WoW Forever: tu mochila para una noche de 2 h, qué se acumula, cuándo tomar cada cosa y cuánto cuesta.',
       h1sub: 'Bandas: consumibles del Cazador de Bestias en WoW Forever',
     },
     leveling: {

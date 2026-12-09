@@ -56,7 +56,7 @@
     ],
     "rotacion": [
       { "tab": "talentos", "texto": "La build 31/20/0 y el árbol para copiar." },
-      { "tab": "macros", "texto": "Tiro automático que no se corta y la mascota con una tecla." },
+      { "tab": "bandas", "texto": "La poción de frenesí en el pull y el resto de consumibles de raid." },
       { "tab": "estadisticas", "texto": "Golpe, agilidad y crítico: qué buscar primero." }
     ],
     "mascotas": [
