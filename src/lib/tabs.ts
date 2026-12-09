@@ -21,7 +21,7 @@ export const TABS_FOREVER: Tab[] = [
   { id: 'talentos', label: 'Talentos' },
   { id: 'estadisticas', label: 'Stats' },
   { id: 'rotacion', label: 'Rotación y Opener' }, // incluye el inicio del combate (no hay pestaña Opener aparte)
-  { id: 'bis', label: 'BiS y Consumibles' },
+  { id: 'bis', label: 'BiS' },
   { id: 'bandas', label: 'Bandas', nuevo: true },
   { id: 'mascotas', label: 'Mascotas' },
   { id: 'macros', label: 'Macros' },

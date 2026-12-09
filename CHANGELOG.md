@@ -11,6 +11,7 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 ## 2026-12-09 — Forever: enlaces internos a Bandas
 
+- Pestaña `bis` de Forever pasa a llamarse «BiS» en el menú (`tabs.ts`; los consumibles de raid están en Bandas). La ruta no cambia.
 - Bandas enlazada desde General (`siguiente` de `forever-general.json`), BiS (`siguiente` en lugar de Leveling y enlace en `consumiblesIntro`) y Rotación (`relacionadas.json`, en lugar de Macros). Descripción de Bandas en `seo.ts` con mochila y noche de 2 h.
 
 ## 2026-12-09 — Forever: blue post del hotfix del 8 de diciembre
