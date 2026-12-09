@@ -16,6 +16,8 @@ Los miércoles salen parches y hotfixes: se revisa **toda la web, las dos versio
 - [x] 2026-11-26 · Primera revisión: cinturón pre-raid de Forever y hotfix de halcones (25-11). Midnight sin cambios.
 - En cada revisión: `node scripts/gen-forever-bis-sims.mjs` (BiS pre-raid simulado) y `node scripts/gen-forever-mascotas.mjs` (Petopia); si cambia un hotfix del Cazador, el blue post (`parche` de `forever-general.json`).
 - [x] 2026-12-06 · Nerfeo del 4-12 (blue post), BiS simulado con selectores, Stats, Lluvia y mascotas.
+- [x] 2026-12-09 · Hotfix del 8-12 (mascotas −20 % de daño, golpe del cazador, +25 % de vida; arreglo de halcones): blue post.
+- [ ] **BiS tras el hotfix del 8-12**: en cuanto las simulaciones públicas pasen del 5-12, `node scripts/gen-forever-bis-sims.mjs` y revisar `golpeNota` de `forever-bis.json` (la mascota ya usa tu golpe a distancia: el último 1 % puede valer más).
 
 ## 1. Urgente (esta semana, mientras dura el tirón de Forever)
 

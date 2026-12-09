@@ -9,6 +9,13 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 ---
 
+## 2026-12-09 — Forever: blue post del hotfix del 8 de diciembre
+
+- `forever-general.json` → `parche`: mascotas −20 % de ataque automático, golpe = golpe a distancia del cazador, +25 % de vida (base y escalado), Sanar mascota +25 %, arreglo de Invocar halcón. Resumen: rotación, talentos y mascotas sin cambios; BiS pendiente de volver a simular (el golpe vale más).
+- `Header.astro`: franja `parche` de Forever al hotfix del 8 de diciembre.
+- Revisados Rotación, Talentos, Mascotas, Leveling y BiS: nada más que cambiar. Las simulaciones públicas siguen siendo del 5-12 (anteriores al hotfix).
+- Entrada en `changelog.json` (General).
+
 ## 2026-12-06 (6.ª revisión) — Forever BiS: BiS personalizado con DPS estimado
 
 - `BisForever.astro`: cada fila de la ficha de opciones lleva «Ponérmela» (`data-bf-usar`; datos en `data-bf-op`, `data-dps`, `data-golpe`, nombre, icono, origen). Al pulsarla, la pieza se pone en la ventana (icono, nombre, calidad, origen, enlace y marca de «ya la tengo») y la ranura queda marcada «· tu elección».

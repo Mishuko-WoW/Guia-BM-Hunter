@@ -1,47 +1,47 @@
 {
   "_ayuda": "Pestaña General de Forever (lo pinta GeneralForever.astro). Textos con mini-formato [[Hechizo]]; todo hechizo citado debe estar en spells.json.",
   "parche": {
-    "titulo": "Nerfeo del Cazador: lo que afecta al Cazador de Bestias",
-    "fecha": "4 de diciembre de 2026",
-    "enlace": "https://worldofwarcraft.blizzard.com/en-us/news/24315281/wow-forever-hotfixes-december-4-2026",
-    "nota": "Blizzard **reduce el daño de todas las especializaciones del Cazador**, también para bajar su daño explosivo en JcJ. Aquí tienes solo lo que toca a un **Hunter BM**; el resto del hotfix (Lobo solitario, la patada de Supervivencia) no nos afecta.",
+    "titulo": "Mascotas con más vida y menos daño: lo que cambia para el Cazador de Bestias",
+    "fecha": "8 de diciembre de 2026",
+    "enlace": "https://worldofwarcraft.blizzard.com/en-us/news/24315281/wow-forever-hotfixes-december-8-2026",
+    "nota": "Blizzard ajusta **todas las mascotas** al aumento de aguante de los jugadores, corrige un error que les daba **más daño y más golpe de la cuenta** y devuelve parte del daño que quitó de más a [[Invocar halcón]] el 4 de diciembre. Al Hunter BM le afecta todo: tu mascota pega menos, pero aguanta más.",
     "cambios": [
       {
+        "hechizo": "Llamar a mascota",
+        "nombre": "Ataque automático de la mascota",
+        "ahora": "−20 % de daño",
+        "texto": "Era un error que le daba daño extra sin querer. **Es el cambio que más se nota**: tu mascota sigue siendo una parte enorme de tu daño, pero menos que antes."
+      },
+      {
+        "hechizo": "Llamar a mascota",
+        "nombre": "Golpe de la mascota",
+        "ahora": "Igual que tu golpe a distancia",
+        "texto": "Las mascotas tenían más probabilidad de golpe de la que tocaba. Ahora **copian la tuya a distancia**: cada punto de golpe que llevas también hace que tu mascota falle menos."
+      },
+      {
         "hechizo": "Invocar halcón",
-        "ahora": "−25 % de daño",
-        "texto": "Corrige un aumento del daño de mascotas que se coló por error en un arreglo anterior. **Sigue siendo tu habilidad más importante**: mantén los 2 halcones."
+        "ahora": "Más daño (arreglo)",
+        "texto": "El nerfeo del 4 de diciembre le quitó más daño del previsto y Blizzard lo corrige. **Sigue siendo tu habilidad más importante**: mantén los 2 halcones."
       },
       {
-        "hechizo": "Tiro Arcano",
-        "ahora": "−30 % de daño (todos los rangos)",
-        "texto": "Sigue ocupando el mismo hueco del ciclo (**halcón, halcón, Arcano**): la rotación no cambia, solo pega menos."
+        "hechizo": "Llamar a mascota",
+        "nombre": "Vida de la mascota",
+        "ahora": "+25 % (base y escalado)",
+        "texto": "Para seguir el ritmo del aguante de los jugadores. Tu mascota **muere menos** en mazmorras y raid."
       },
       {
-        "hechizo": "Marca del cazador",
-        "antes": "143",
-        "ahora": "90 de poder de ataque a distancia",
-        "texto": "En el rango máximo (los demás bajan en proporción). Sigue mereciendo la pena: **pónsela siempre** al objetivo antes de empezar."
-      },
-      {
-        "hechizo": "Aura de disparo certero",
-        "antes": "100",
-        "ahora": "90 de poder de ataque a distancia",
-        "texto": "La llevamos en la build (1 punto en Puntería). Sigue siendo el mejor punto para tu grupo: no cambies nada."
-      },
-      {
-        "hechizo": "Lluvia",
-        "antes": "Sin reutilización",
-        "ahora": "30 s de reutilización",
-        "texto": "En área **ya no sirve de relleno**: guárdala para cuando el grupo esté junto. Rotación de área actualizada."
+        "hechizo": "Sanar mascota",
+        "ahora": "+25 % de curación",
+        "texto": "Va a la par con la vida extra: cura lo mismo en proporción."
       }
     ],
     "resumen": [
-      "**Talentos:** la build **31/20/0 no cambia**; sigue siendo la que más daño hace tras el nerfeo.",
-      "**Rotación:** en un objetivo, igual. En área, [[Lluvia]] pasa a usarse a reutilización.",
-      "**BiS pre-raid:** simulado de nuevo con los valores del nerfeo y ahora con **opciones de presupuesto y reputación**.",
-      "**Bestias sale ganando:** tras el hotfix es la especialización de cazador que **más daño hace desde lejos** contra un jefe en las simulaciones, por delante de Puntería."
+      "**Rotación:** no cambia. Halcón, halcón, Arcano en un objetivo y [[Lluvia]] a reutilización en área.",
+      "**Talentos:** la build **31/20/0 no cambia**.",
+      "**Mascotas:** el felino sigue siendo la mejor mascota de daño; el cambio es igual para todas las familias.",
+      "**BiS pre-raid:** las piezas no cambian por ahora, pero **el golpe vale algo más que antes** porque ahora también lo usa tu mascota. Lo volveremos a simular en cuanto haya simulaciones con este hotfix."
     ],
-    "pie": "Las raids abren el **9 de diciembre** a las 15:00 PST (00:00 del 10 en España peninsular)."
+    "pie": "Siguen en vigor los cambios del 4 de diciembre (Tiro Arcano, Marca del cazador, Aura de disparo certero y Lluvia)."
   },
   "resumen": "El **Cazador de Bestias** (en el árbol de talentos, *Dominio de bestias*) es el especialista en mascotas: tu mascota es a la vez **tu mayor fuente de daño y tu tanque**, y tú disparas a distancia con [[Tiro automático]] y tus disparos. Forever mantiene casi todo el Classic original y añade dos cosas clave: [[Invocar halcón]] y que **las mascotas escalan con tus estadísticas**, así que el BM crece con tu equipo hasta el final.",
   "datos": [
