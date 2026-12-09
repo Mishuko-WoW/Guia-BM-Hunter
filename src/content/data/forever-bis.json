@@ -4,7 +4,7 @@
   "construccion": "Las raids de WoW Forever (**Cavernas del Túmulo**, **Cima Hyjal** y **Guarida de Onyxia**) abren el **9 de diciembre**. En cuanto haya botín y simulaciones con él, iré rellenando el BiS de raid pieza a pieza. Mientras tanto, usa la lista **pre-raid**.",
   "consumibles": [
     {
-      "titulo": "Elixires y pergamino",
+      "titulo": "Elixires",
       "icono": "inv_potion_32",
       "objetos": [
         {
@@ -14,16 +14,12 @@
         },
         {
           "id": 9179,
-          "nota": "+25 de intelecto: en Bestias el maná se nota en combates largos. Se acumula con el de la mangosta."
-        },
-        {
-          "id": 10309,
-          "nota": "Más agilidad; se acumula con los elixires."
+          "nota": "+25 de intelecto. Solo si no hay mago en la banda: con Intelecto Arcano no suma."
         }
       ]
     },
     {
-      "titulo": "Comida",
+      "titulo": "Comida y bebida",
       "icono": "inv_misc_food_49",
       "objetos": [
         {
@@ -34,6 +30,10 @@
         {
           "id": 13928,
           "nota": "+1 % de crítico. Si no tienes el filete, la siguiente opción."
+        },
+        {
+          "id": 21151,
+          "nota": "+15 de aguante por unas platas. Se suma a la comida."
         }
       ]
     },
@@ -42,12 +42,17 @@
       "icono": "inv_potion_76",
       "objetos": [
         {
-          "id": 20745,
-          "nota": "Aceite en el arma cuerpo a cuerpo: como no pegas con ella, mejor maná cada 5 s que una piedra de afilar."
+          "id": 20747,
+          "nota": "En el arma de cuerpo a cuerpo: como no pegas con ella, mejor maná cada 5 s que una piedra de afilar.",
+          "etiqueta": "Recomendado"
         },
         {
-          "id": 13444,
-          "nota": "Para recuperar maná en combates largos."
+          "id": 250943,
+          "nota": "En el pull, a la vez que Ira de bestias. Solo en jefes."
+        },
+        {
+          "id": 13446,
+          "nota": "Solo para no morir: comparte espera con la de frenesí."
         }
       ]
     }
@@ -64,7 +69,7 @@
       "ranura": "Cabeza y piernas",
       "tipo": "item",
       "id": 11647,
-      "nota": "+8 de agilidad en cada pieza. Libram de La Masacre."
+      "nota": "+8 de agilidad en cada pieza. No lo hace un encantador: sale de un tratado (ver arriba)."
     },
     {
       "ranura": "Arma de dos manos",
@@ -145,7 +150,7 @@
   "filtrosNota": "**Máximo** incluye piezas caras (Peletería y Herrería de alto nivel, vendedor de cazadores). **Barato** se queda con botín de mazmorra, misiones y vendedores baratos. La reputación solo cambia hombros y un anillo: elige la que ya tengas en **Exaltado**.",
   "ranurasIntro": "Para cada ranura, la pieza elegida, **por qué** y las mejores alternativas ordenadas por daño. La columna DPS es lo que ganas (**+**) o pierdes (**−**) con esa pieza en lugar de la elegida, con el resto del equipo igual. Diferencias de 1-2 DPS son prácticamente un empate: quédate la que tengas. En **Barato**, las filas con **+** son piezas del presupuesto máximo.",
   "conjuntoDemosaurio": "**2 piezas (guanteletes y leotardos): +2 % de golpe.** Es la pieza clave para acercarte al tope de golpe sin perder agilidad: por eso está en todas las variantes. Ambas son de **Peletería**.",
-  "encantIntro": "Los mismos en las tres variantes. Los de cabeza y piernas son los **librams de La Masacre** (misión, no Encantamiento); el resto, de Encantamiento, y la mira, de Ingeniería.",
+  "encantIntro": "Los mismos en las tres variantes. Los de **cabeza y piernas** no los hace un encantador: consigues un **Tratado sobre Voracidad** (un libro que cae en mazmorras de nivel 60) y se lo llevas al **Tradicionalista Lydros**, en la biblioteca de La Masacre, con unos materiales. A cambio te da el **Arcano de Voracidad inferior**. El resto son de Encantamiento, y la mira, de Ingeniería.",
   "porque": {
     "13340": {
       "corto": "La mejor capa que vas a encontrar antes de raid: agilidad y poder de ataque, nada que sobre.",

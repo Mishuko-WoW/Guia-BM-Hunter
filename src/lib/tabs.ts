@@ -17,11 +17,11 @@ export const TABS_MIDNIGHT: Tab[] = [
 
 export const TABS_FOREVER: Tab[] = [
   { id: 'mecanicas', label: 'General' },
-  { id: 'leveling', label: 'Leveling 1-60', nuevo: true },
+  { id: 'leveling', label: 'Leveling 1-60' },
   { id: 'talentos', label: 'Talentos' },
   { id: 'estadisticas', label: 'Stats' },
   { id: 'rotacion', label: 'Rotación y Opener' }, // incluye el inicio del combate (no hay pestaña Opener aparte)
-  { id: 'bis', label: 'BiS' },
+  { id: 'bis', label: 'Equipo BiS' },
   { id: 'bandas', label: 'Bandas', nuevo: true },
   { id: 'mascotas', label: 'Mascotas' },
   { id: 'macros', label: 'Macros' },
