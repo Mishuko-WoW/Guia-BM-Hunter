@@ -9,6 +9,11 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 ---
 
+## 2026-12-10 — Forever Bandas: maná a CD y sin precios
+
+- Raids difíciles y jefes con mucha vida: pociones de maná sublimes y runas a CD (tarjetas Pociones y Runas, tabla de la noche, mochila, resumen y FAQ). Elixir de maná pasa a «Ahora sí compensa»; Frasco de agresividad natural y Plumaveloz/Golpeveloz ya en subasta (caros).
+- **Fuera los precios** (Mishuko: cambian a diario y obligan a actualizar sin parar): sin `precio`, `fechaPrecios`, columnas Precio/Por hora, kits «Cuánto cuesta» ni simulación de coste. Las comparaciones entre versiones quedan en relativo («por una quinta parte», «cuesta el doble»). Estilos `bd-kit*`, `bd-full*`, `bd-precios` y barras de coste eliminados.
+
 ## 2026-12-09 — Forever: enlaces internos a Bandas
 
 - Menú de Forever: «Equipo BiS» (antes «BiS»; más claro para quien no conoce la sigla) y Leveling sin la etiqueta «Nuevo» (solo la lleva Bandas).

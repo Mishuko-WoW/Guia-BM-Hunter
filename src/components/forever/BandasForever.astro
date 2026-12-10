@@ -1,12 +1,12 @@
 ---
-// Pestaña Bandas (Forever): preparación de raid del Cazador de Bestias.
+// Pestaña Bandas (Forever): preparación de raid del Cazador de Bestias. Sin precios (cambian a diario; Mishuko, 10-12).
 // 1. Cabecera con 4 datos e índice.
-// 1b. Mochila de una noche de 2 h (`mochila`) como una bolsa del juego, y aviso de precios orientativos.
+// 1b. Mochila de una noche de 2 h (`mochila`) como una bolsa del juego.
 // 2. «Qué se acumula»: 6 reglas en tarjetas (`acumula`); la tabla completa queda plegada debajo.
-// 3. «Una noche de banda»: tabla consumible · cuándo · cada cuánto (por duración, por jefe o si hace falta).
+// 3. «Una noche de banda»: tabla consumible · cuándo · cada cuánto (por duración, por jefe, a CD o si hace falta).
 // 4. «Qué llevar»: tarjetas por grupo, todas abiertas y en parejas de altura parecida (el orden de `categorias`
-//    decide las parejas). Cada una: etiqueta, filas cortas (como General) y opciones con coste por hora.
-// 5. Trampas y kits con su coste total.
+//    decide las parejas). Cada una: etiqueta, filas cortas (como General) y opciones con duración y origen.
+// 5. Lo que no te sirve.
 // Contenido: src/content/data/forever-bandas.json. Nombres e iconos: forever-objetos.json. Estilos: «BANDAS» en forever.css.
 import data from '../../content/data/forever-bandas.json';
 import objetos from '../../content/data/forever-objetos.json';
@@ -21,44 +21,9 @@ const info = (id: number): Obj => {
   return o;
 };
 const url = (id: number) => `https://www.wowhead.com/forever/es/item=${id}`;
-const precioDe = new Map<number, number>();
-for (const c of data.categorias) for (const o of c.opciones as any[]) if (o.precio != null) precioDe.set(o.id, o.precio);
-
-// 1,10 g · 25 pl · 0,25 pl
-const oro = (g: number) => {
-  if (g >= 1) return `${g.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} g`;
-  const p = g * 100;
-  return `${p.toLocaleString('es-ES', { maximumFractionDigits: p < 1 ? 2 : 0 })} pl`;
-};
 const duracion = (m?: number | null) => (m == null ? 'Al momento' : m >= 60 ? `${m / 60} h` : `${m} min`);
-// Coste por hora (o por uso si es instantáneo): sirve para la barra comparativa dentro de cada categoría
-const coste = (o: any): number | null => {
-  if (o.precio == null) return null;
-  if (o.dura == null) return o.duraTexto ? null : o.precio;
-  return o.precio / ((o.dura * (o.usos ?? 1)) / 60);
-};
-const costeTxt = (o: any) => {
-  const c = coste(o);
-  if (c == null) return '—';
-  return o.dura == null ? `${oro(c)}/uso` : `${oro(c)}/h`;
-};
-
-const categorias = data.categorias.map((c: any) => {
-  const max = Math.max(0, ...c.opciones.map((o: any) => coste(o) ?? 0));
-  return {
-    ...c,
-    opciones: c.opciones.map((o: any) => {
-      const v = coste(o);
-      return { ...info(o.id), ...o, barra: v != null && max > 0 ? Math.max(4, Math.round((v / max) * 100)) : null };
-    }),
-  };
-});
+const categorias = data.categorias.map((c: any) => ({ ...c, opciones: c.opciones.map((o: any) => ({ ...info(o.id), ...o })) }));
 const grupos = data.grupos.map((g: any) => ({ ...g, cats: categorias.filter((c: any) => c.grupo === g.id) }));
-
-const kits = data.kits.map((k: any) => {
-  const total = k.objetos.reduce((s: number, x: any) => s + (precioDe.get(x.id) ?? 0) * x.n, 0);
-  return { ...k, total, objetos: k.objetos.map((x: any) => ({ ...x, ...info(x.id) })) };
-});
 
 // Una noche de banda: qué se toma, cuándo y cada cuánto (por duración o por jefe)
 const N = data.noche;
@@ -67,7 +32,6 @@ const noche = N.filas.map((f: any) => ({ ...info(f.id), ...f }));
 const CASILLAS = 16;
 const bolsa = data.mochila.items.map((x: any) => ({ ...info(x.id), ...x }));
 const vacias = Math.max(0, CASILLAS - bolsa.length);
-const preciosNota = data.preciosNota.replace('{fecha}', data.fechaPrecios);
 
 const INDICE = [
   { id: 'bd-bolsa', texto: 'Tu mochila' },
@@ -75,7 +39,6 @@ const INDICE = [
   { id: 'bd-noche', texto: 'Una noche de banda' },
   { id: 'bd-mochila', texto: 'Qué llevar' },
   { id: 'bd-trampas', texto: 'Lo que no te sirve' },
-  { id: 'bd-kits', texto: 'Cuánto cuesta' },
 ];
 ---
 
@@ -83,7 +46,7 @@ const INDICE = [
   <div class="gn-hero">
     <p set:html={md(data.resumen)} />
     <ul class="gn-datos">
-      {data.datos.map((d) => <li><b>{d.valor}</b><span>{d.texto}</span></li>)}
+      {data.datos.map((d: any) => <li><b>{d.valor}</b><span>{d.texto}</span></li>)}
     </ul>
   </div>
 
@@ -108,8 +71,6 @@ const INDICE = [
       </div>
     </div>
   </section>
-
-  <p class="bd-precios" set:html={md(preciosNota)} />
 
   <IndiceForever items={INDICE} />
 
@@ -164,7 +125,7 @@ const INDICE = [
     <p class="bd-nota">{N.nota}</p>
   </section>
 
-  <!-- 3 y 4. Tarjetas por grupo, con etiqueta de veredicto y barras de coste -->
+  <!-- 3 y 4. Tarjetas por grupo, con etiqueta de veredicto -->
   <section class="lv-sec" id="bd-mochila">
     <h3>Qué llevar a la banda</h3>
     <p class="lv-lead" set:html={md(data.mochilaIntro)} />
@@ -189,15 +150,7 @@ const INDICE = [
                       <span><b class={`q${o.calidad}`}>{o.nombre}</b><small>{o.efecto}</small></span>
                     </a>
                     <span class="bd-op__dato"><small>Dura</small>{o.duraTexto ?? duracion(o.dura)}{o.usos ? ` · ${o.usos} usos` : ''}</span>
-                    {o.precio != null ? (
-                      <span class="bd-op__dato"><small>Precio</small>{oro(o.precio)}</span>
-                    ) : (
-                      <span class="bd-op__dato bd-op__origen"><small>Dónde</small>{o.origen}</span>
-                    )}
-                    <span class="bd-op__dato bd-op__coste">
-                      <small>{o.dura == null ? 'Por uso' : 'Por hora'}</small>{costeTxt(o)}
-                      {o.barra != null && <span class="bd-op__barra" aria-hidden="true"><i style={`width:${o.barra}%`} /></span>}
-                    </span>
+                    {o.origen && <span class="bd-op__dato bd-op__origen"><small>Dónde</small>{o.origen}</span>}
                     {o.top && <span class="bd-op__tag">Recomendada</span>}
                   </li>
                 ))}
@@ -207,7 +160,6 @@ const INDICE = [
         </div>
       </div>
     ))}
-    <p class="bd-nota">Precios orientativos de la casa de subastas de Forever (Europa) del {data.fechaPrecios}. Cambian cada día y pueden variar en tu reino.</p>
   </section>
 
   <section class="lv-sec" id="bd-trampas">
@@ -217,21 +169,4 @@ const INDICE = [
     </ul>
   </section>
 
-  <section class="lv-sec" id="bd-kits">
-    <h3>Cuánto cuesta una noche de banda</h3>
-    <p class="lv-lead" set:html={md(data.kitsNota)} />
-    <div class="bd-kits">
-      {kits.map((k) => (
-        <article class:list={['bd-kit', { 'is-top': k.top }]}>
-          <header><h4>{k.nombre}</h4><b>≈ {oro(k.total)}</b></header>
-          <p>{k.nota}</p>
-          <ul>
-            {k.objetos.map((o: any) => (
-              <li><img src={iconUrl(o.icono)} alt="" width="24" height="24" loading="lazy" /><span>{o.n} × {o.nombre}</span></li>
-            ))}
-          </ul>
-        </article>
-      ))}
-    </div>
-  </section>
 </div>

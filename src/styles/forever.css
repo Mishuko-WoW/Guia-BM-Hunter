@@ -1995,7 +1995,6 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 .bd-saco__casilla.is-opc { box-shadow: inset 0 0 10px rgb(0 0 0 / 0.8); outline: 2px dashed color-mix(in srgb, var(--qc, var(--bolsa-borde)) 80%, transparent); outline-offset: -2px; }
 .bd-saco__casilla.is-opc img { opacity: 0.75; }
 .bd-saco__casilla.is-vacia { box-shadow: inset 0 0 0 2px var(--bolsa-vacia), inset 0 0 10px rgb(0 0 0 / 0.8); }
-.bd-precios { margin: 14px 0 0; padding: 10px 14px; border-radius: 6px; font-size: 15.5px; line-height: 1.5; color: var(--text2); background: color-mix(in srgb, var(--gold) 8%, var(--card)); box-shadow: inset 3px 0 0 var(--gold); }
 
 /* Qué se acumula: una regla por tarjeta */
 .bd-reglas-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--lv-gap); align-items: stretch; }
@@ -2029,8 +2028,8 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 .bd-cat__head h5 { margin: 0; flex: 1; font: 700 21px/1.2 var(--font-display); color: var(--text); }
 .bd-cat__filas { margin: 0; }
 .bd-cat__filas li { font-size: 16.5px; }
-.bd-ops { list-style: none; padding: 0; margin: auto 0 0; display: grid; gap: 8px; }
-.bd-op { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 88px 96px 100px; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 6px; background: var(--bg3); box-shadow: inset 0 0 0 1px var(--border2); }
+.bd-ops { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.bd-op { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 110px 190px; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 6px; background: var(--bg3); box-shadow: inset 0 0 0 1px var(--border2); }
 .bd-op.is-top { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 55%, var(--border2)); background: color-mix(in srgb, var(--brand) 8%, var(--bg3)); }
 .bd-op__obj { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; }
 .bd-op__obj img { flex: none; border-radius: 5px; box-shadow: 0 0 0 1px var(--border2); }
@@ -2040,25 +2039,13 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 .bd-op__dato { display: grid; gap: 2px; font-size: 15px; color: var(--text); font-variant-numeric: tabular-nums; }
 .bd-op__dato small { font: 700 11.5px/1.2 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); }
 .bd-op__origen { font-size: 13.5px; color: var(--text2); }
-.bd-op__barra { display: block; height: 6px; margin-top: 3px; border-radius: 3px; background: color-mix(in srgb, var(--text3) 25%, transparent); overflow: hidden; }
-.bd-op__barra i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--gold), var(--horda)); }
 .bd-op__tag { position: absolute; top: -8px; right: 10px; padding: 2px 8px; border-radius: 4px; font: 700 11.5px/1.3 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--bg); background: var(--brand); }
 .bd-nota { margin: 14px 0 0; font-size: 14.5px; color: var(--text3); }
 
-/* Trampas y kits */
+/* Lo que no te sirve */
 .bd-trampas { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .bd-trampas li { padding: 10px 14px 10px 40px; position: relative; font-size: 17px; line-height: 1.55; color: var(--text2); background: var(--card); border-radius: 6px; box-shadow: inset 0 0 0 1px var(--border); }
 .bd-trampas li::before { content: '✕'; position: absolute; left: 14px; top: 10px; font-weight: 700; color: var(--horda); }
-.bd-kits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--lv-gap); }
-.bd-kit { display: grid; align-content: start; gap: 10px; padding: 18px 20px; background: var(--card); clip-path: var(--clip-card); box-shadow: inset 0 0 0 1px var(--border); }
-.bd-kit.is-top { box-shadow: inset 0 0 0 2px var(--brand); }
-.bd-kit header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.bd-kit h4 { margin: 0; font: 700 21px/1.2 var(--font-display); color: var(--text); }
-.bd-kit header b { font: 700 22px/1 var(--font-display); color: var(--gold); }
-.bd-kit p { margin: 0; color: var(--text2); font-size: 15.5px; }
-.bd-kit ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-.bd-kit li { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--text2); }
-.bd-kit li img { border-radius: 4px; }
 
 @media (max-width: 1100px) {
   .bd-cats { grid-template-columns: 1fr; }
@@ -2071,7 +2058,7 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
   .bd-cada { white-space: normal; }
   .bd-cat { padding: 14px; }
   .bd-cat__head h5 { font-size: 19px; }
-  .bd-op { grid-template-columns: repeat(3, 1fr); padding-top: 12px; }
+  .bd-op { grid-template-columns: 1fr 1fr; padding-top: 12px; }
   .bd-op__obj { grid-column: 1 / -1; }
   .bd-op__obj small, .bd-op__dato { font-size: 14.5px; }
   .bd-op__dato small, .bd-tag { font-size: 12.5px; }

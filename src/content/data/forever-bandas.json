@@ -1,7 +1,6 @@
 {
-  "_ayuda": "Pestaña Bandas de Forever (BandasForever.astro). Precios orientativos en oro (subasta de Forever EU, `fechaPrecios`); `dura` en minutos (null = efecto al momento) y `usos` = cargas por objeto (aceites: 5). El coste por hora lo calcula el componente. `top: true` = la recomendada. Sin precio: `origen` dice de dónde sale. `mochila` = la bolsa del resumen (noche de 2 h). Nombres e iconos de cada id en forever-objetos.json (node scripts/gen-forever-objetos.mjs).",
-  "fechaPrecios": "8 de diciembre de 2026",
-  "resumen": "En Forever cabe **un frasco y además un elixir por cada estadística**, y la comida solo dura 15 minutos. Eso cambia bastante la forma de preparar una banda. Lo que de verdad sube tu daño como Hunter BM es poco y barato: el **Elixir de la mangosta**, la **comida de agilidad**, el **aceite de maná** en el arma de cuerpo a cuerpo y la **Poción de frenesí** junto a [[Ira de bestias]]. Lo demás depende de si vas a progresar o a farmear.",
+  "_ayuda": "Pestaña Bandas de Forever (BandasForever.astro). Guía sin precios (decisión de Mishuko, 10-12-2026: cambian a diario). `dura` en minutos (null = efecto al momento), `usos` = cargas por objeto (aceites: 5), `top: true` = la recomendada, `origen` = de dónde sale (solo si no se compra en la subasta). `mochila` = la bolsa del resumen (noche de 2 h). Nombres e iconos de cada id en forever-objetos.json (node scripts/gen-forever-objetos.mjs).",
+  "resumen": "En Forever cabe **un frasco y además un elixir por cada estadística**, y la comida solo dura 15 minutos. Las raids han salido **difíciles**: los jefes tienen mucha vida, los combates se alargan y **el maná se acaba**. Lo que no puede faltar como Hunter BM: **Elixir de la mangosta**, **comida de agilidad**, **aceite de maná** en el arma de cuerpo a cuerpo, la **Poción de frenesí** en el pull con [[Ira de bestias]] y, a partir de ahí, **pociones de maná y runas a CD**.",
   "datos": [
     {
       "valor": "1 + 1",
@@ -16,8 +15,8 @@
       "texto": "Espera compartida de todas las pociones"
     },
     {
-      "valor": "≈ 8 g",
-      "texto": "Lo imprescindible para una noche de 2 h"
+      "valor": "A CD",
+      "texto": "Maná y runas en jefes largos"
     }
   ],
   "reglasIntro": "Cada consumible pertenece a una categoría. Dentro de una categoría solo cuenta uno; categorías distintas se suman. La regla nueva de Forever: **los elixires se agrupan por estadística**. Dos elixires de agilidad no se suman (cuenta el más alto), pero uno de agilidad y otro de maná sí.",
@@ -94,7 +93,7 @@
         "texto": "Merece la pena"
       },
       "filas": [
-        "**El de la mangosta, siempre:** +25 de agilidad y +2 % de crítico por algo más de 1 g. No vas a encontrar crítico más barato.",
+        "**El de la mangosta, siempre:** +25 de agilidad y +2 % de crítico. Es el crítico más barato que vas a encontrar.",
         "Dura **30 minutos**: en una noche de 2 h te bebes 4.",
         "No bebas dos de agilidad a la vez: solo cuenta el más alto.",
         "¿Noche de farmeo o vas justo de oro? El **de agilidad superior** dura 1 h y cumple, aunque no lleva crítico."
@@ -104,20 +103,17 @@
           "id": 13452,
           "efecto": "+25 agilidad y +2 % de crítico",
           "dura": 30,
-          "precio": 1.1,
           "top": true
         },
         {
           "id": 9187,
           "efecto": "+25 agilidad",
-          "dura": 60,
-          "precio": 0.37
+          "dura": 60
         },
         {
           "id": 8949,
           "efecto": "+15 agilidad",
-          "dura": 60,
-          "precio": 0.14
+          "dura": 60
         }
       ]
     },
@@ -132,7 +128,7 @@
       },
       "filas": [
         "En Forever el bufo de comida dura **15 minutos**: se come antes de cada jefe, no una vez al entrar.",
-        "El **Filete Golpeveloz** (+20 de agilidad) es el mejor y apenas son 2 g en toda la noche.",
+        "El **Filete Golpeveloz** (+20 de agilidad) es el mejor y sale barato.",
         "Para ahorrar, la **chuleta de lobo tierno** da 15 de agilidad por una quinta parte del precio.",
         "En el trash no hace falta: guárdala para los jefes."
       ],
@@ -141,20 +137,17 @@
           "id": 250072,
           "efecto": "+20 agilidad",
           "dura": 15,
-          "precio": 0.21,
           "top": true
         },
         {
           "id": 13928,
           "efecto": "+1 % de crítico",
-          "dura": 15,
-          "precio": 0.06
+          "dura": 15
         },
         {
           "id": 18045,
           "efecto": "+15 agilidad",
-          "dura": 15,
-          "precio": 0.04
+          "dura": 15
         }
       ]
     },
@@ -169,7 +162,7 @@
       },
       "filas": [
         "Con el arma de cuerpo a cuerpo no pegas, así que su hueco lo aprovechas con **aceite de maná**.",
-        "**El inferior es el que compensa:** 10 de maná cada 5 s por 20 platas, y cada uno trae 5 usos de 30 min.",
+        "**El inferior es el que compensa:** 10 de maná cada 5 s por muy poco, y cada uno trae 5 usos de 30 min. El luminoso da algo más, pero apenas se ve en la subasta.",
         "En Forever el aceite solo va en la mano principal o en un arma de dos manos.",
         "Las piedras de afilar y los contrapesos no te sirven: tú disparas."
       ],
@@ -178,23 +171,20 @@
           "id": 20748,
           "efecto": "15 de maná cada 5 s",
           "dura": 30,
-          "usos": 5,
-          "origen": "Sin datos de precio"
+          "usos": 5
         },
         {
           "id": 20747,
           "efecto": "10 de maná cada 5 s",
           "dura": 30,
           "usos": 5,
-          "precio": 0.2,
           "top": true
         },
         {
           "id": 20745,
           "efecto": "5 de maná cada 5 s",
           "dura": 30,
-          "usos": 5,
-          "precio": 0.07
+          "usos": 5
         }
       ]
     },
@@ -209,7 +199,7 @@
       },
       "filas": [
         "Se suma a la comida y a los elixires, y también dura 15 min: bébelo a la vez que comes.",
-        "El **ron etiqueta negra** da +15 de aguante por 7 platas. No hay motivo para no llevarlo.",
+        "El **ron etiqueta negra** da +15 de aguante por casi nada. No hay motivo para no llevarlo.",
         "Solo cuenta uno. Y si te pasas bebiendo, la pantalla empieza a moverse."
       ],
       "opciones": [
@@ -217,14 +207,12 @@
           "id": 21151,
           "efecto": "+15 aguante",
           "dura": 15,
-          "precio": 0.07,
           "top": true
         },
         {
           "id": 21114,
           "efecto": "+10 aguante",
-          "dura": 15,
-          "precio": 0.02
+          "dura": 15
         }
       ]
     },
@@ -235,46 +223,42 @@
       "grupo": "imprescindible",
       "etiqueta": {
         "tipo": "buena",
-        "texto": "Frenesí en jefes"
+        "texto": "Frenesí y maná a CD"
       },
       "filas": [
-        "**Todas comparten 2 minutos de espera.** Si te bebes una de maná, la de frenesí tiene que esperar.",
-        "La **de frenesí** va en el pull, a la vez que [[Ira de bestias]] y [[Fuego rápido]]. Cuesta 2,35 g: en el trash, ni se te ocurra.",
-        "La **de curación sublime** cuesta casi lo mismo que la excelente y cura el doble. Úsala solo si vas a morir.",
-        "Para el maná, tira primero de la runa: así la poción queda libre para el frenesí."
+        "**Todas comparten 2 minutos de espera**: cada 2 minutos eliges una.",
+        "Los jefes de estas raids tienen mucha vida y los combates se alargan, así que el plan es: **frenesí en el pull** con [[Ira de bestias]] y, desde ahí, **maná sublime cada vez que esté lista**.",
+        "La de maná sublime cuesta el doble que la excelente, pero como solo puedes beber una cada 2 min, manda el maná por uso: la sublime da un 50 % más.",
+        "La de curación sublime, solo si vas a morir: te come el hueco de una de maná."
       ],
       "opciones": [
         {
           "id": 250943,
           "efecto": "+80 poder de ataque 30 s",
           "dura": null,
-          "precio": 2.35,
+          "top": true
+        },
+        {
+          "id": 13444,
+          "efecto": "Recupera 1350-2250 de maná",
+          "dura": null,
           "top": true
         },
         {
           "id": 13446,
           "efecto": "Cura 1313-2188",
           "dura": null,
-          "precio": 0.34,
           "top": true
-        },
-        {
-          "id": 3928,
-          "efecto": "Cura 875-1125",
-          "dura": null,
-          "precio": 0.04
-        },
-        {
-          "id": 13444,
-          "efecto": "Recupera 1350-2250 de maná",
-          "dura": null,
-          "precio": 1.44
         },
         {
           "id": 13443,
           "efecto": "Recupera 900-1500 de maná",
-          "dura": null,
-          "precio": 0.68
+          "dura": null
+        },
+        {
+          "id": 3928,
+          "efecto": "Cura 875-1125",
+          "dura": null
         }
       ]
     },
@@ -290,8 +274,8 @@
       "filas": [
         "**Arco y ballesta usan flechas; las armas de fuego, balas.** El daño es el mismo: lleva la que pida tu arma.",
         "Lo mejor que puedes conseguir hoy son las azules de mazmorra: la flecha **Tiro maldito** la suelta el Cazador de las Sombras Vosh'gajin (Cumbre de Roca Negra inferior) y las **Balas de cañón en miniatura**, el Cañonero Jefe Willey (Stratholme).",
-        "La **Flecha Plumaveloz** y la **Bala golpeveloz** (+24,5) son mejores y las hacen los ingenieros, pero **su esquema aún no se puede conseguir**.",
-        "Para el día a día, la **flecha con punta de torio** y los **proyectiles de torio** salen por unos 3 g los mil. Lleva dos carcajes llenos."
+        "La **Flecha Plumaveloz** y la **Bala golpeveloz** (+24,5) ya salen en la subasta, pero hay muy pocas y son caras. Para progreso, si las encuentras, son lo mejor.",
+        "Para el día a día, la **flecha con punta de torio** y los **proyectiles de torio**: baratas y en cualquier subasta. Lleva dos carcajes llenos."
       ],
       "opciones": [
         {
@@ -316,29 +300,25 @@
           "nombre": "Flecha con punta de torio",
           "efecto": "Flecha · +17,5 daño por segundo",
           "dura": null,
-          "duraTexto": "Cada disparo",
-          "precio": 0.003
+          "duraTexto": "Cada disparo"
         },
         {
           "id": 15997,
           "efecto": "Bala · +17,5 daño por segundo",
           "dura": null,
-          "duraTexto": "Cada disparo",
-          "precio": 0.0025
+          "duraTexto": "Cada disparo"
         },
         {
           "id": 274387,
           "efecto": "Flecha · +24,5 daño por segundo",
           "dura": null,
-          "duraTexto": "Cada disparo",
-          "origen": "Aún no se puede conseguir"
+          "duraTexto": "Cada disparo"
         },
         {
           "id": 274388,
           "efecto": "Bala · +24,5 daño por segundo",
           "dura": null,
-          "duraTexto": "Cada disparo",
-          "origen": "Aún no se puede conseguir"
+          "duraTexto": "Cada disparo"
         }
       ]
     },
@@ -348,27 +328,54 @@
       "icono": "inv_potion_168",
       "grupo": "progreso",
       "etiqueta": {
-        "tipo": "progreso",
-        "texto": "Si te quedas seco"
+        "tipo": "buena",
+        "texto": "Ahora sí compensa"
       },
       "filas": [
-        "Si en jefes largos acabas a cero de maná, este te da 20 de maná cada 5 s.",
-        "Es de lo más caro por hora (más de 3 g). Antes de comprarlo, pon el aceite de maná y usa la runa.",
-        "En combates cortos o si nunca te quedas seco, ahórratelo."
+        "Con jefes tan largos es fácil quedarse a cero de maná: este te da 20 de maná cada 5 s durante 30 min.",
+        "Es de lo más caro de la lista, pero **ahora mismo compensa**: cada disparo que no lanzas por falta de maná es daño perdido.",
+        "Cuando tengáis los jefes dominados y los combates se acorten, ahórratelo."
       ],
       "opciones": [
         {
           "id": 250341,
           "efecto": "20 de maná cada 5 s",
           "dura": 30,
-          "precio": 1.64,
           "top": true
         },
         {
           "id": 250340,
           "efecto": "6 de maná cada 5 s",
-          "dura": 30,
-          "precio": 0.14
+          "dura": 30
+        }
+      ]
+    },
+    {
+      "id": "bd-runas",
+      "titulo": "Runas de maná",
+      "icono": "spell_shadow_sealofkings",
+      "grupo": "progreso",
+      "etiqueta": {
+        "tipo": "buena",
+        "texto": "A CD en jefes largos"
+      },
+      "filas": [
+        "Tienen **su propia espera de 2 min**, aparte de las pociones: en jefes largos, úsala **también a CD**, junto a la de maná.",
+        "La **demoníaca** cae de demonios y no se vende: si tienes, gasta esas primero. Si no, la oscura, que es bastante más cara.",
+        "Te quita hasta 1000 de vida: úsala cuando los sanadores vayan holgados, no en una fase de mucho daño."
+      ],
+      "opciones": [
+        {
+          "id": 20520,
+          "efecto": "900-1500 de maná por 600-1000 de vida",
+          "dura": null
+        },
+        {
+          "id": 12662,
+          "efecto": "900-1500 de maná por 600-1000 de vida",
+          "dura": null,
+          "origen": "Cae de demonios; no se vende",
+          "top": true
         }
       ]
     },
@@ -391,44 +398,12 @@
           "id": 250335,
           "efecto": "+400 de vida máxima",
           "dura": 30,
-          "precio": 0.99,
           "top": true
         },
         {
           "id": 250334,
           "efecto": "+200 de vida máxima",
-          "dura": 30,
-          "precio": 0.42
-        }
-      ]
-    },
-    {
-      "id": "bd-runas",
-      "titulo": "Runas de maná",
-      "icono": "spell_shadow_sealofkings",
-      "grupo": "progreso",
-      "etiqueta": {
-        "tipo": "progreso",
-        "texto": "La que tengas"
-      },
-      "filas": [
-        "Te dan maná a cambio de vida y **tienen su propia espera**: puedes usar runa y poción de frenesí en el mismo combate.",
-        "La **demoníaca** cae de demonios y no se vende: si tienes, gasta esas primero. La oscura cuesta unos 2,5 g.",
-        "Úsala cuando te falten unos 1500 de maná y los sanadores vayan sobrados. Con poca vida, no: te quita hasta 1000."
-      ],
-      "opciones": [
-        {
-          "id": 20520,
-          "efecto": "900-1500 de maná por 600-1000 de vida",
-          "dura": null,
-          "precio": 2.47
-        },
-        {
-          "id": 12662,
-          "efecto": "900-1500 de maná por 600-1000 de vida",
-          "dura": null,
-          "origen": "Cae de demonios; no se vende",
-          "top": true
+          "dura": 30
         }
       ]
     },
@@ -438,27 +413,26 @@
       "icono": "inv_potionc_1",
       "grupo": "progreso",
       "etiqueta": {
-        "tipo": "no",
-        "texto": "Hoy no compensa"
+        "tipo": "progreso",
+        "texto": "Caro: progreso serio"
       },
       "filas": [
         "Dura **2 horas y aguanta los wipes**: es lo único que no pierdes al morir.",
-        "El que quieres es el de **agresividad natural**: su +2 % de crítico se suma al de la mangosta. Ojo, solo funciona en Monte Hyjal y en sus raids, y la receta cae en las propias bandas, así que de momento cuesta encontrarlo.",
-        "El de sabiduría destilada cuesta 34 g y solo da maná. Para un Cazador, hoy no compensa."
+        "El de **agresividad natural** ya se vende, pero es muy caro. Su +2 % de crítico se suma al de la mangosta, y solo funciona en Monte Hyjal y sus raids.",
+        "Es la mejora más cara de la lista: merece la pena en noches de progreso serio si te sobra oro. El de sabiduría destilada solo da maná y no compensa."
       ],
       "opciones": [
         {
           "id": 274274,
           "efecto": "+30 aguante y +2 % de crítico en Monte Hyjal, Cima Hyjal y las Cavernas del Túmulo",
           "dura": 120,
-          "origen": "Receta que cae en las bandas",
           "top": true
         },
         {
           "id": 13511,
           "efecto": "+2000 de maná máximo",
           "dura": 120,
-          "precio": 34.06
+          "top": false
         }
       ]
     },
@@ -521,14 +495,13 @@
       },
       "filas": [
         "+25 de intelecto, es decir, más maná máximo. **Solo sirve si no hay mago**: con Intelecto Arcano no suma.",
-        "Cuesta 20 platas: llévate uno en la bolsa por si acaso."
+        "Es barato: llévate uno en la bolsa por si acaso."
       ],
       "opciones": [
         {
           "id": 9179,
           "efecto": "+25 intelecto",
           "dura": 60,
-          "precio": 0.21,
           "top": true
         }
       ]
@@ -545,21 +518,19 @@
       "filas": [
         "Daño de fuego en área con su propia espera de 1 min. Sin ingeniería puedes usar los «EZ-Thro» y los «SAF-T».",
         "Para trash grande o jefes con muchos adds. Contra un jefe solo, no te molestes.",
-        "La **EZ-Thro 2** basta: la ingeniosa pega un 60 % más, pero cuesta 11 veces más."
+        "La **EZ-Thro 2** basta: la ingeniosa pega un 60 % más, pero cuesta 10 veces más."
       ],
       "opciones": [
         {
           "id": 18588,
           "efecto": "213-287 de fuego en 5 m",
           "dura": null,
-          "precio": 0.13,
           "top": true
         },
         {
           "id": 260814,
           "efecto": "340-460 de fuego en 5 m",
-          "dura": null,
-          "precio": 1.5
+          "dura": null
         }
       ]
     }
@@ -572,110 +543,16 @@
     "**Otro elixir con +2 % de crítico** encima del de la mangosta (búho, sabios, ballena, pardos): el segundo crítico no cuenta.",
     "**Piedras de afilar o contrapesos**: van en el arma cuerpo a cuerpo y tú no pegas con ella."
   ],
-  "kits": [
-    {
-      "nombre": "Barato",
-      "nota": "Para farmeo o si vas justo de oro.",
-      "objetos": [
-        {
-          "id": 9187,
-          "n": 2
-        },
-        {
-          "id": 18045,
-          "n": 10
-        },
-        {
-          "id": 20745,
-          "n": 1
-        },
-        {
-          "id": 21114,
-          "n": 10
-        },
-        {
-          "id": 3928,
-          "n": 3
-        }
-      ]
-    },
-    {
-      "nombre": "Imprescindible",
-      "nota": "Lo mínimo para cualquier banda.",
-      "top": true,
-      "objetos": [
-        {
-          "id": 13452,
-          "n": 4
-        },
-        {
-          "id": 250072,
-          "n": 10
-        },
-        {
-          "id": 20747,
-          "n": 1
-        },
-        {
-          "id": 21151,
-          "n": 10
-        },
-        {
-          "id": 13446,
-          "n": 3
-        }
-      ]
-    },
-    {
-      "nombre": "Progreso",
-      "nota": "Lo imprescindible más frenesí, vida y maná, para jefes nuevos.",
-      "objetos": [
-        {
-          "id": 13452,
-          "n": 4
-        },
-        {
-          "id": 250072,
-          "n": 10
-        },
-        {
-          "id": 20747,
-          "n": 1
-        },
-        {
-          "id": 21151,
-          "n": 10
-        },
-        {
-          "id": 13446,
-          "n": 3
-        },
-        {
-          "id": 250943,
-          "n": 8
-        },
-        {
-          "id": 250335,
-          "n": 4
-        },
-        {
-          "id": 250341,
-          "n": 4
-        }
-      ]
-    }
-  ],
-  "kitsNota": "Para una noche de 2 horas con unos 8 jefes (Cavernas del Túmulo). Si consigues el Polvo de scorpok o el Poderío juju, súmalos. Precios orientativos.",
   "grupos": [
     {
       "id": "imprescindible",
       "titulo": "Imprescindible",
-      "texto": "Para todas las bandas, también las de farmeo."
+      "texto": "Para todas las bandas."
     },
     {
       "id": "progreso",
       "titulo": "Para progreso",
-      "texto": "Jefes nuevos o que se os atragantan."
+      "texto": "Jefes con mucha vida o que se os atragantan: ahora mismo, casi todos."
     },
     {
       "id": "opcional",
@@ -684,7 +561,7 @@
     }
   ],
   "noche": {
-    "intro": "Cuándo se toma cada cosa y cada cuánto hay que renovarla. Lo que va por jefe depende de cuántos jefes hagáis esa noche.",
+    "intro": "Cuándo se toma cada cosa y cada cuánto hay que renovarla. Lo que va por jefe o a CD depende de cuántos intentos hagáis y de cuánto duren los combates.",
     "filas": [
       {
         "id": 274274,
@@ -694,6 +571,12 @@
       },
       {
         "id": 13452,
+        "cuando": "Al entrar y cuando se acabe",
+        "cada": "Dura 30 min",
+        "tipo": "dura"
+      },
+      {
+        "id": 250341,
         "cuando": "Al entrar y cuando se acabe",
         "cada": "Dura 30 min",
         "tipo": "dura"
@@ -735,29 +618,38 @@
         "tipo": "jefe"
       },
       {
+        "id": 13444,
+        "cuando": "Desde los 2 min del pull, cada vez que esté lista",
+        "cada": "A CD (2 min)",
+        "tipo": "jefe"
+      },
+      {
         "id": 12662,
-        "cuando": "Cuando te falten unos 1500 de maná",
-        "cada": "Si hace falta",
-        "tipo": "falta"
+        "cuando": "En jefes largos, a CD junto a la de maná",
+        "cada": "A CD (2 min, aparte)",
+        "tipo": "jefe"
       },
       {
         "id": 13446,
-        "cuando": "Solo para no morir",
+        "cuando": "Solo para no morir (gasta el hueco de una de maná)",
         "cada": "Si hace falta",
         "tipo": "falta"
       }
     ],
     "nota": "Si hay wipe, la comida, el ron y los elixires se pierden: vuelve a tomarlos antes del siguiente intento. El frasco sigue puesto."
   },
-  "mochilaIntro": "Ordenado de más a menos importante. En cada tarjeta, la **Recomendada** es la que deberías comprar, y «Por hora» te dice lo que cuesta de verdad cada opción.",
-  "preciosNota": "**Los precios son orientativos.** Salen de la casa de subastas de Forever (Europa) del {fecha} y cambian cada día: tómalos como una idea aproximada de lo que cuesta cada cosa.",
+  "mochilaIntro": "Ordenado de más a menos importante. Las raids de Forever han salido **difíciles**: los jefes tienen mucha vida y los combates son largos, así que el maná pesa más que en una banda normal. En cada tarjeta, la **Recomendada** es la que deberías llevar.",
   "mochila": {
     "titulo": "Tu mochila para una noche de banda",
-    "texto": "Lo que deberías llevar a una noche normal de **2 horas**, pensada para las **Cavernas del Túmulo** (10 jugadores, 8 jefes) con algún wipe por medio. En **Cima Hyjal** (20 jugadores, 13 jefes) necesitas más de lo que va por jefe; para **Onyxia** (1 jefe), con la mitad te sobra.",
+    "texto": "Lo que deberías llevar a una noche de **2 horas** en las **Cavernas del Túmulo** (10 jugadores, 8 jefes). Los jefes tienen mucha vida, así que va cargada de **maná**: pociones y runas para usarlas a CD. En **Cima Hyjal** (20 jugadores, 13 jefes) necesitas más de lo que va por jefe; para **Onyxia** (1 jefe), con la mitad te sobra.",
     "pie": "Y además: el carcaj lleno de munición y comida para tu mascota.",
     "items": [
       {
         "id": 13452,
+        "n": 4
+      },
+      {
+        "id": 250341,
         "n": 4
       },
       {
@@ -777,11 +669,15 @@
         "n": 8
       },
       {
-        "id": 13446,
-        "n": 3
+        "id": 13444,
+        "n": 12
       },
       {
-        "id": 12662,
+        "id": 20520,
+        "n": 10
+      },
+      {
+        "id": 13446,
         "n": 3
       },
       {
