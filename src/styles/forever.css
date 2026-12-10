@@ -2028,7 +2028,7 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 .bd-cat__head h5 { margin: 0; flex: 1; font: 700 21px/1.2 var(--font-display); color: var(--text); }
 .bd-cat__filas { margin: 0; }
 .bd-cat__filas li { font-size: 16.5px; }
-.bd-ops { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.bd-ops { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
 .bd-op { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 110px 190px; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 6px; background: var(--bg3); box-shadow: inset 0 0 0 1px var(--border2); }
 .bd-op.is-top { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 55%, var(--border2)); background: color-mix(in srgb, var(--brand) 8%, var(--bg3)); }
 .bd-op__obj { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; }
