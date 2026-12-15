@@ -9,6 +9,14 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 ---
 
+## 2026-12-15 — Forever · BiS de raid y hotfixes
+
+- Equipo interactivo de Wowhead (Phase 1 BiS), contador de conjunto y golpe por pieza. DPS solo en pre-raid. Tooltips de las alternativas dentro del diálogo modal. General recoge trampas y botín. Bandas actualiza la receta de maná. Fecha pública en changelog.json.
+
+## 2026-12-13 — BiS de raid del Cazador de Bestias en Forever
+
+- BisForever.astro comparte la ventana, las fichas y las tablas con el pre-raid. Datos de fase 1 en forever-bis-raid.json (SixtySim, 12 de diciembre), forever-bis-equipo.json y el catálogo es-ES. Se excluye la secundaria incompatible con el hacha de dos manos. El DPS personalizado es orientativo.
+
 ## 2026-12-10 — Forever Bandas: maná a CD y sin precios
 
 - Raids difíciles y jefes con mucha vida: pociones de maná sublimes y runas a CD (tarjetas Pociones y Runas, tabla de la noche, mochila, resumen y FAQ). Elixir de maná pasa a «Ahora sí compensa»; Frasco de agresividad natural y Plumaveloz/Golpeveloz ya en subasta (caros).

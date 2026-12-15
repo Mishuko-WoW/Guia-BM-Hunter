@@ -843,6 +843,21 @@
       "hombros"
     ]
   },
+  "16022": {
+    "nombre": "Dragonizo de arcanita",
+    "calidad": 3,
+    "icono": "inv_misc_head_dragon_01",
+    "slot": "Alhaja",
+    "tipo": "",
+    "nivel": 50,
+    "ilvl": 60,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "abalorio1",
+      "abalorio2"
+    ]
+  },
   "16675": {
     "nombre": "Botas de acechabestias",
     "calidad": 3,
@@ -1128,6 +1143,20 @@
     ],
     "origen": "La Masacre · Tendris Madeguerra"
   },
+  "18404": {
+    "nombre": "Colgante de diente de Onyxia",
+    "calidad": 4,
+    "icono": "inv_jewelry_necklace_09",
+    "slot": "Cuello",
+    "tipo": "",
+    "nivel": null,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cuello"
+    ]
+  },
   "18421": {
     "nombre": "Yelmo provinciano",
     "calidad": 3,
@@ -1399,6 +1428,20 @@
     "ranuras": [
       "abalorio1",
       "abalorio2"
+    ]
+  },
+  "19319": {
+    "nombre": "Carcaj de pellejo de arpía",
+    "calidad": 3,
+    "icono": "inv_misc_quiver_06",
+    "slot": "Carcaj de 16 casillas",
+    "tipo": "",
+    "nivel": 55,
+    "ilvl": 60,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "carcaj"
     ]
   },
   "19325": {
@@ -1766,6 +1809,34 @@
     "clases": [],
     "ranuras": [
       "manos"
+    ]
+  },
+  "22673": {
+    "nombre": "Leotardos de anillas de escolta",
+    "calidad": 4,
+    "icono": "inv_pants_03",
+    "slot": "Piernas",
+    "tipo": "Malla",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "piernas"
+    ]
+  },
+  "22748": {
+    "nombre": "Leotardos de anillas de centinela",
+    "calidad": 4,
+    "icono": "inv_pants_03",
+    "slot": "Piernas",
+    "tipo": "Malla",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "piernas"
     ]
   },
   "219345": {
@@ -2323,6 +2394,20 @@
       "pies"
     ]
   },
+  "272594": {
+    "nombre": "Arco corvo de Gran Señor de la Guerra de gran calidad",
+    "calidad": 4,
+    "icono": "inv_weapon_bow_08",
+    "slot": "A distancia",
+    "tipo": "Arco",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "distancia"
+    ]
+  },
   "272640": {
     "nombre": "Hombreras de anillas de gran calidad",
     "calidad": 3,
@@ -2367,6 +2452,52 @@
     ],
     "ranuras": [
       "hombros"
+    ]
+  },
+  "272841": {
+    "nombre": "Diana de gran mariscal de gran calidad",
+    "calidad": 4,
+    "icono": "inv_weapon_bow_12",
+    "slot": "A distancia",
+    "tipo": "Arco",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "distancia"
+    ]
+  },
+  "273900": {
+    "nombre": "Musleras de acechador salvaje",
+    "calidad": 4,
+    "icono": "inv_pant_mail_raidhunterhyjalc60_d_01",
+    "slot": "Piernas",
+    "tipo": "Malla",
+    "nivel": 60,
+    "ilvl": 60,
+    "unico": true,
+    "clases": [
+      "Cazador"
+    ],
+    "ranuras": [
+      "piernas"
+    ]
+  },
+  "273901": {
+    "nombre": "Guanteletes de acechador salvaje",
+    "calidad": 4,
+    "icono": "inv_glove_mail_raidhunterhyjalc60_d_01",
+    "slot": "Manos",
+    "tipo": "Malla",
+    "nivel": 60,
+    "ilvl": 60,
+    "unico": true,
+    "clases": [
+      "Cazador"
+    ],
+    "ranuras": [
+      "manos"
     ]
   },
   "274387": {
@@ -2469,6 +2600,232 @@
     ],
     "origen": "Profundidades de Roca Negra · Grizzle"
   },
+  "278205": {
+    "nombre": "Manoplas de guardialarga",
+    "calidad": 4,
+    "icono": "inv_gauntlets_26",
+    "slot": "Manos",
+    "tipo": "Malla",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "manos"
+    ]
+  },
+  "278219": {
+    "nombre": "Arco largo de tormenta plumífera",
+    "calidad": 4,
+    "icono": "inv_bow_1h_raidhyjalc60_d_01",
+    "slot": "A distancia",
+    "tipo": "Arco",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "distancia"
+    ]
+  },
+  "278256": {
+    "nombre": "Cinturón de marchas infinitas",
+    "calidad": 4,
+    "icono": "inv_belt_mail_raidhunterhyjalc60_d_01",
+    "slot": "Cintura",
+    "tipo": "Malla",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cintura"
+    ]
+  },
+  "278259": {
+    "nombre": "Capa de comandante fantasma",
+    "calidad": 4,
+    "icono": "inv_cape_leather_raidroguehyjalc60_d_01",
+    "slot": "Espalda",
+    "tipo": "",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "espalda"
+    ]
+  },
+  "278271": {
+    "nombre": "Semilla de la sinrazón",
+    "calidad": 4,
+    "icono": "inv_jewelry_necklace_01",
+    "slot": "Cuello",
+    "tipo": "",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cuello"
+    ]
+  },
+  "278308": {
+    "nombre": "Moonsplitter Cord",
+    "calidad": 4,
+    "icono": "inv_belt_leather_raidroguehyjalc60_d_01",
+    "slot": "Cintura",
+    "tipo": "Cuero",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cintura"
+    ]
+  },
+  "278426": {
+    "nombre": "Anillo de correpenumbras",
+    "calidad": 4,
+    "icono": "inv_jewelry_ring_08",
+    "slot": "Dedo",
+    "tipo": "",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "anillo1",
+      "anillo2"
+    ]
+  },
+  "278435": {
+    "nombre": "Braciles del abismo",
+    "calidad": 4,
+    "icono": "inv_bracer_leather_raidroguehyjalc60_d_01",
+    "slot": "Muñeca",
+    "tipo": "Cuero",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "munecas"
+    ]
+  },
+  "278436": {
+    "nombre": "Leotardos de carne prestada",
+    "calidad": 4,
+    "icono": "inv_pants_03",
+    "slot": "Piernas",
+    "tipo": "Malla",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "piernas"
+    ]
+  },
+  "278473": {
+    "nombre": "Brazales de cielos podados",
+    "calidad": 4,
+    "icono": "inv_bracer_mail_raidhunterhyjalc60_d_01",
+    "slot": "Muñeca",
+    "tipo": "Malla",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "munecas"
+    ]
+  },
+  "278480": {
+    "nombre": "Botines de acechabosques",
+    "calidad": 4,
+    "icono": "inv_boots_cloth_02",
+    "slot": "Pies",
+    "tipo": "Cuero",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "pies"
+    ]
+  },
+  "278614": {
+    "nombre": "Estratopica",
+    "calidad": 4,
+    "icono": "inv_polearm_2h_raidbarrowc60_d_01",
+    "slot": "Dos manos",
+    "tipo": "Arma de asta",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "principal"
+    ]
+  },
+  "278669": {
+    "nombre": "Cortador Faucenegra",
+    "calidad": 4,
+    "icono": "inv_axe_2h_raidbarrowc60_d_01",
+    "slot": "Dos manos",
+    "tipo": "Hacha",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "principal"
+    ]
+  },
+  "278919": {
+    "nombre": "Botas pulsoandantes",
+    "calidad": 4,
+    "icono": "inv_boots_chain_05",
+    "slot": "Pies",
+    "tipo": "Malla",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "pies"
+    ]
+  },
+  "278939": {
+    "nombre": "El hilo colgante",
+    "calidad": 4,
+    "icono": "spell_nature_web",
+    "slot": "Alhaja",
+    "tipo": "",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "abalorio1",
+      "abalorio2"
+    ]
+  },
+  "278962": {
+    "nombre": "Pelambre de pelaugurio",
+    "calidad": 4,
+    "icono": "inv_cape_mail_raidhunterhyjalc60_d_01",
+    "slot": "Espalda",
+    "tipo": "",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "espalda"
+    ]
+  },
   "279253": {
     "nombre": "Collera de forajido",
     "calidad": 4,
@@ -2527,7 +2884,7 @@
     ]
   },
   "279910": {
-    "nombre": "Beastslayer's Trident",
+    "nombre": "Tridente de destripador de bestias",
     "calidad": 3,
     "icono": "inv_spear_04",
     "slot": "Dos manos",
@@ -2586,7 +2943,7 @@
     ]
   },
   "280032": {
-    "nombre": "Bolt's Charged Eyeball",
+    "nombre": "Globo ocular cargado de Rayo",
     "calidad": 3,
     "icono": "inv_misc_eye_01",
     "slot": "Alhaja",
@@ -2615,7 +2972,7 @@
     ]
   },
   "280065": {
-    "nombre": "Behemoth Bones",
+    "nombre": "Huesos de behemoth",
     "calidad": 3,
     "icono": "inv_misc_bone_01",
     "slot": "Alhaja",
@@ -2656,6 +3013,102 @@
     "clases": [],
     "ranuras": [
       "pies"
+    ]
+  },
+  "280893": {
+    "nombre": "Guanteletes de acechador salvaje",
+    "calidad": 4,
+    "icono": "inv_glove_mail_raidhunterhyjalc60_d_01",
+    "slot": "Manos",
+    "tipo": "Malla",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [
+      "Cazador"
+    ],
+    "ranuras": [
+      "manos"
+    ]
+  },
+  "280894": {
+    "nombre": "Grebas de acechador salvaje",
+    "calidad": 4,
+    "icono": "inv_boot_mail_raidhunterhyjalc60_d_01",
+    "slot": "Pies",
+    "tipo": "Malla",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [
+      "Cazador"
+    ],
+    "ranuras": [
+      "pies"
+    ]
+  },
+  "280895": {
+    "nombre": "Musleras de acechador salvaje",
+    "calidad": 4,
+    "icono": "inv_pant_mail_raidhunterhyjalc60_d_01",
+    "slot": "Piernas",
+    "tipo": "Malla",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [
+      "Cazador"
+    ],
+    "ranuras": [
+      "piernas"
+    ]
+  },
+  "280896": {
+    "nombre": "Coraza de acechador salvaje",
+    "calidad": 4,
+    "icono": "inv_chest_mail_raidhunterhyjalc60_d_01",
+    "slot": "Pecho",
+    "tipo": "Malla",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [
+      "Cazador"
+    ],
+    "ranuras": [
+      "pecho"
+    ]
+  },
+  "280897": {
+    "nombre": "Bufas de acechador salvaje",
+    "calidad": 4,
+    "icono": "inv_shoulder_l_mail_raidhunterhyjalc60_d_01",
+    "slot": "Hombro",
+    "tipo": "Malla",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [
+      "Cazador"
+    ],
+    "ranuras": [
+      "hombros"
+    ]
+  },
+  "280898": {
+    "nombre": "Yelmo de acechador salvaje",
+    "calidad": 4,
+    "icono": "inv_helm_mail_raidhunterhyjalc60_d_01",
+    "slot": "Cabeza",
+    "tipo": "Malla",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [
+      "Cazador"
+    ],
+    "ranuras": [
+      "cabeza"
     ]
   },
   "282049": {

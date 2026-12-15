@@ -1,0 +1,659 @@
+{
+  "fuente": "https://www.wowhead.com/forever/es/guide/classes/hunter/beast-mastery/bis-gear",
+  "fecha": "2026-12-13",
+  "ranuras": {
+    "cabeza": {
+      "porque": "El yelmo de Onyxia cuenta para las cinco piezas de acechador salvaje. Si aún usas el de escamas de dragón negro, comprueba qué bonificación pierdes.",
+      "opciones": [
+        {
+          "id": 252605
+        },
+        {
+          "id": 18421
+        }
+      ]
+    },
+    "cuello": {
+      "porque": "Quédate el colgante al entregar la cabeza. El 1 % de golpe te da margen para quitarte los guanteletes de demosaurio y sigues llevando un 1 % de crítico.",
+      "opciones": [
+        {
+          "id": 278271,
+          "nota": "Da crítico y 36 de poder de ataque. Pruébala si ya llegas al 8 % sin el collar."
+        },
+        {
+          "id": 22340,
+          "nota": "Si ya lo tienes de la cadena de mazmorras, úsalo hasta que te toque la cabeza."
+        }
+      ]
+    },
+    "hombros": {
+      "porque": "Es la primera ficha que buscaría si no tienes la reputación subida. Ganas 24 de agilidad, 8 de intelecto y un 1 % de crítico. Guarda también el yelmo de Onyxia para probar las dos piezas juntas.",
+      "opciones": [
+        {
+          "id": 272105,
+          "nota": "Horda. Si ya eres exaltado, puedes dejar pasar la ficha hasta tener otra pieza del conjunto."
+        },
+        {
+          "id": 271955,
+          "nota": "Alianza. Tienen las mismas estadísticas que las de Lanza Negra."
+        },
+        {
+          "id": 16708,
+          "nota": "Una opción de mazmorra si aún estás subiendo la reputación."
+        }
+      ]
+    },
+    "espalda": {
+      "porque": "Con 22 de agilidad y 10 de poder de ataque, esta capa gana por poco. Si llevas el manteo del Barón, prioriza antes el arma o los guantes.",
+      "opciones": [
+        {
+          "id": 13340,
+          "nota": "La mejor forma de cubrir este hueco antes de matar a Vaelorian."
+        },
+        {
+          "id": 278962,
+          "nota": "Te da medio punto de golpe. Viene bien si te has quedado corto al cambiar el arma."
+        }
+      ]
+    },
+    "pecho": {
+      "porque": "No cambies la Armadura del Alba solo porque te caiga la ficha. Sus 37 de agilidad y el 1 % de golpe y de crítico son difíciles de sustituir a la vez.",
+      "opciones": [
+        {
+          "id": 280896,
+          "nota": "Pierdes el golpe. Guárdala si te permite completar otra bonificación de conjunto."
+        },
+        {
+          "id": 226886,
+          "nota": "Aprovecha la mejora de mazmorras si ya tienes la cadena hecha."
+        }
+      ]
+    },
+    "munecas": {
+      "porque": "Los brazales de Nythus aportan agilidad e intelecto para mantener los disparos en peleas largas.",
+      "opciones": [
+        {
+          "id": 278435
+        },
+        {
+          "id": 226885
+        }
+      ]
+    },
+    "manos": {
+      "porque": "Los guanteletes de nivel 65 aportan 16 de agilidad y un 1 % de crítico. La versión de Peletería tiene el mismo nombre y menos agilidad.",
+      "opciones": [
+        {
+          "id": 278205
+        },
+        {
+          "id": 273901,
+          "nota": "Versión de Peletería de nivel 60. También cuenta para el conjunto."
+        },
+        {
+          "id": 226883
+        }
+      ]
+    },
+    "cintura": {
+      "porque": "Wowhead elige este cinturón de cuero por sus 24 de agilidad y su 1 % de crítico. Si necesitas golpe, prueba la faja de Urok.",
+      "opciones": [
+        {
+          "id": 22232
+        },
+        {
+          "id": 272397
+        },
+        {
+          "id": 22207
+        },
+        {
+          "id": 278256
+        }
+      ]
+    },
+    "piernas": {
+      "porque": "Las musleras de nivel 65 mantienen el conjunto y aportan 21 de agilidad y un 0,9 % de crítico.",
+      "opciones": [
+        {
+          "id": 22673
+        },
+        {
+          "id": 22748
+        },
+        {
+          "id": 278436
+        },
+        {
+          "id": 273900,
+          "nota": "Versión de Peletería de nivel 60. También cuenta para el conjunto."
+        },
+        {
+          "id": 12963
+        }
+      ]
+    },
+    "pies": {
+      "porque": "Las grebas suman un 1 % de golpe y completan las cinco piezas sin quitarte la Armadura del Alba.",
+      "opciones": [
+        {
+          "id": 226881
+        },
+        {
+          "id": 278919
+        },
+        {
+          "id": 278480
+        },
+        {
+          "id": 13967
+        }
+      ]
+    },
+    "anillo1": {
+      "porque": "Este anillo da un 1,5 % de golpe junto a 13 de agilidad. Es de las piezas que más facilitan quitarse el conjunto de demosaurio.",
+      "opciones": [
+        {
+          "id": 272408,
+          "nota": "Hace buena pareja con Don Julio hasta que caiga el de banda."
+        },
+        {
+          "id": 13098,
+          "nota": "Aprovecha el crítico si ya cubres el golpe con el resto del equipo."
+        }
+      ]
+    },
+    "anillo2": {
+      "porque": "La sortija de Don Julio sigue mereciendo la pena por el golpe y el crítico. Si ya has subido el Valle de Alterac, mantenla y cambia el otro anillo cuando caiga el del Viejo Acechapenumbras.",
+      "opciones": [
+        {
+          "id": 272408,
+          "nota": "Te ahorras la reputación y mantienes el 1 % de golpe."
+        },
+        {
+          "id": 17713,
+          "nota": "Una alternativa de Maraudon para empezar a reunir golpe."
+        }
+      ]
+    },
+    "abalorio1": {
+      "porque": "La runa aporta un 0,7 % de golpe y 14 de poder de ataque. Es una recompensa de misión de la Horda.",
+      "opciones": [
+        {
+          "id": 16022
+        },
+        {
+          "id": 280065
+        },
+        {
+          "id": 22321
+        }
+      ]
+    },
+    "abalorio2": {
+      "porque": "Conserva la recompensa de Drakkisath. Actívala cuando puedas pasar los siguientes 20 segundos disparando al jefe sin tener que moverte.",
+      "opciones": [
+        {
+          "id": 22321,
+          "nota": "Muy cerca si prefieres un efecto que salte solo y no lo llevas ya en el otro hueco."
+        },
+        {
+          "id": 280032,
+          "nota": "Si te cae por el mundo, úsalo mientras completas la misión."
+        },
+        {
+          "id": 278939,
+          "nota": "Da 30 de poder de ataque. Si ya tienes la Amplitud, no gastaría aquí la primera reserva."
+        }
+      ]
+    },
+    "principal": {
+      "porque": "Lo que te interesa del hacha son sus 31 de agilidad, 14 de intelecto y un 1,4 % de golpe. Ocupa las dos manos. Si llevas el tridente, comprueba el golpe antes de pasarle el encantamiento de agilidad.",
+      "opciones": [
+        {
+          "id": 278614,
+          "nota": "Tiene crítico, pero pierdes todo el golpe del hacha. Úsala si ya lo cubres con el resto."
+        },
+        {
+          "id": 279910,
+          "nota": "Es de misión y lleva un 1,6 % de golpe. Al pasar al hacha pierdes dos décimas."
+        }
+      ]
+    },
+    "distancia": {
+      "porque": "Wowhead usa el arco de rango 14 de la Horda. En las alternativas tienes la versión de la Alianza y opciones sin rango 14.",
+      "opciones": [
+        {
+          "id": 272841,
+          "nota": "La versión de la Alianza tiene el mismo daño, velocidad y poder de ataque."
+        },
+        {
+          "id": 13023,
+          "nota": "Es rápido y da 10 de agilidad. Mira el precio en la subasta antes de gastar el oro."
+        },
+        {
+          "id": 278219,
+          "nota": "El mejor arco de banda de esta comparativa. Los disparos pueden infligir de 85 a 125 de daño de Naturaleza extra."
+        }
+      ]
+    }
+  },
+  "objetos": {
+    "12963": {
+      "origen": "Cumbre de Roca Negra · La Bestia",
+      "stats": [
+        "+24 Attack Power",
+        "critical strike by 1%",
+        "chance to hit by 1.0%"
+      ]
+    },
+    "13023": {
+      "origen": "Botín del mundo o subasta",
+      "stats": [
+        "10 Agility"
+      ]
+    },
+    "13098": {
+      "origen": "Cumbre de Roca Negra · General Drakkisath",
+      "stats": [
+        "+12 Attack Power",
+        "critical strike by 1%"
+      ]
+    },
+    "13340": {
+      "origen": "Stratholme · Barón Osahendido",
+      "stats": [
+        "15 Agility",
+        "+20 Attack Power"
+      ]
+    },
+    "13965": {
+      "origen": "Cumbre de Roca Negra · Misión del general Drakkisath",
+      "stats": [
+        "critical strike by 1%"
+      ]
+    },
+    "13967": {
+      "origen": "Scholomance · Kirtonos el Heraldo",
+      "stats": [
+        "20 Agility",
+        "4 Intellect",
+        "chance to hit by 1.0%"
+      ]
+    },
+    "16022": {
+      "origen": "Ingeniería (300)",
+      "stats": []
+    },
+    "16708": {
+      "origen": "Stratholme · Cañonero Jefe Willey",
+      "stats": [
+        "22 Agility",
+        "chance to hit by 0.2%"
+      ]
+    },
+    "17713": {
+      "origen": "Maraudon · Princesa Theradras",
+      "stats": [
+        "+20 Attack Power",
+        "chance to hit by 1.0%"
+      ]
+    },
+    "18404": {
+      "origen": "Guarida de Onyxia · Misión de la cabeza de Onyxia",
+      "stats": [
+        "7 Agility",
+        "critical strike by 1%",
+        "chance to hit by 1.0%"
+      ]
+    },
+    "18421": {
+      "origen": "Misión «El tesoro de los Shen'dralar»",
+      "stats": [
+        "19 Agility",
+        "10 Intellect",
+        "critical strike by 1%"
+      ]
+    },
+    "19319": {
+      "origen": "Valle de Alterac · Venerado",
+      "stats": []
+    },
+    "19325": {
+      "origen": "Valle de Alterac · Exaltado con la Guardia Pico Tormenta o el Clan Lobo Gélido",
+      "stats": [
+        "+14 Attack Power",
+        "critical strike by 1%",
+        "chance to hit by 1.0%"
+      ]
+    },
+    "22207": {
+      "origen": "Profundidades de Roca Negra · Emperador Dagran Thaurissan",
+      "stats": [
+        "15 Agility",
+        "6 Intellect"
+      ]
+    },
+    "22232": {
+      "origen": "Cumbre de Roca Negra inferior · Urok Aullapocalipsis",
+      "stats": [
+        "21 Agility",
+        "chance to hit by 1.0%"
+      ]
+    },
+    "22321": {
+      "origen": "Cumbre de Roca Negra · Señor supremo Vermiothalak",
+      "stats": []
+    },
+    "22340": {
+      "origen": "Cumbre de Roca Negra · Lord Valthalak",
+      "stats": [
+        "10 Agility",
+        "chance to hit by 1.0%"
+      ]
+    },
+    "22673": {
+      "origen": "Garganta Grito de Guerra · Escoltas Grito de Guerra",
+      "stats": [
+        "35 Agility",
+        "critical strike by 1%",
+        "chance to hit by 1.0%"
+      ],
+      "faccion": "horda",
+      "alianza": 22748
+    },
+    "22748": {
+      "origen": "Garganta Grito de Guerra · Centinelas Ala de Plata",
+      "stats": [
+        "35 Agility",
+        "critical strike by 1%",
+        "chance to hit by 1.0%"
+      ],
+      "faccion": "alianza"
+    },
+    "226881": {
+      "origen": "Cadena de mejora del conjunto de mazmorras · Deliana o Mokvar",
+      "stats": [
+        "24 Agility",
+        "7 Intellect"
+      ]
+    },
+    "226883": {
+      "origen": "Vendedor · Mokvar (Orgrimmar) o Deliana (Forjaz)",
+      "stats": [
+        "14 Agility",
+        "10 Intellect"
+      ]
+    },
+    "226885": {
+      "origen": "Vendedor · Mokvar (Orgrimmar) o Deliana (Forjaz)",
+      "stats": [
+        "16 Agility",
+        "7 Intellect"
+      ]
+    },
+    "226886": {
+      "origen": "Vendedor · Mokvar (Orgrimmar) o Deliana (Forjaz)",
+      "stats": [
+        "25 Agility",
+        "13 Intellect",
+        "critical strike by 1%"
+      ]
+    },
+    "252483": {
+      "origen": "Peletería",
+      "stats": [
+        "37 Agility",
+        "critical strike by 1%",
+        "chance to hit by 1.0%"
+      ]
+    },
+    "252605": {
+      "origen": "Peletería",
+      "stats": [
+        "21 Agility",
+        "38 Intellect",
+        "critical strike by 1%"
+      ]
+    },
+    "271955": {
+      "origen": "Exaltado con la Expedición de Theramore",
+      "stats": [
+        "27 Agility",
+        "critical strike by 1%"
+      ],
+      "faccion": "alianza"
+    },
+    "272105": {
+      "origen": "Exaltado con los trols Lanza Negra",
+      "stats": [
+        "27 Agility",
+        "critical strike by 1%"
+      ],
+      "faccion": "horda",
+      "alianza": 271955
+    },
+    "272397": {
+      "origen": "Vendedor · Pix Xizzix (Vega de Tuercespina)",
+      "stats": [
+        "24 Agility",
+        "14 Intellect"
+      ]
+    },
+    "272408": {
+      "origen": "Vendedor · Pix Xizzix (Vega de Tuercespina)",
+      "stats": [
+        "14 Agility",
+        "chance to hit by 1.0%"
+      ]
+    },
+    "272594": {
+      "origen": "JcJ · Rango 14 de la Horda",
+      "stats": [
+        "+32 Attack Power"
+      ],
+      "faccion": "horda",
+      "alianza": 272841
+    },
+    "272841": {
+      "origen": "JcJ · Rango 14 de la Alianza",
+      "stats": [
+        "+32 Attack Power"
+      ],
+      "faccion": "alianza"
+    },
+    "273900": {
+      "origen": "Peletería · Esencia maleable de la Naturaleza",
+      "stats": [
+        "20 Agility",
+        "18 Intellect",
+        "critical strike by 1%"
+      ]
+    },
+    "273901": {
+      "origen": "Peletería · Esencia maleable de la Naturaleza",
+      "stats": [
+        "13 Agility",
+        "12 Intellect",
+        "critical strike by 1%"
+      ]
+    },
+    "278205": {
+      "origen": "Cima Hyjal · Bandalar, Guardián de la Cima",
+      "stats": [
+        "27 Agility",
+        "13 Intellect",
+        "critical strike by 1%"
+      ]
+    },
+    "278219": {
+      "origen": "Cima Hyjal · Sylvestris Cantocaso",
+      "stats": []
+    },
+    "278256": {
+      "origen": "Cima Hyjal · Vaelorian",
+      "stats": [
+        "26 Agility",
+        "8 Intellect"
+      ]
+    },
+    "278259": {
+      "origen": "Cima Hyjal · Vaelorian",
+      "stats": [
+        "22 Agility",
+        "+10 Attack Power"
+      ]
+    },
+    "278271": {
+      "origen": "Cima Hyjal · Anciano de la Descomposición",
+      "stats": [
+        "+36 Attack Power",
+        "critical strike by 1%"
+      ]
+    },
+    "278308": {
+      "origen": "Botín de banda · Fase 1",
+      "stats": [
+        "24 Agility",
+        "critical strike by 1.0%"
+      ]
+    },
+    "278426": {
+      "origen": "Cima Hyjal · Viejo Acechapenumbras",
+      "stats": [
+        "13 Agility",
+        "chance to hit by 1.5%"
+      ]
+    },
+    "278435": {
+      "origen": "Cima Hyjal · Gharalis el Abisal",
+      "stats": [
+        "16 Agility",
+        "+16 Attack Power"
+      ]
+    },
+    "278436": {
+      "origen": "Cima Hyjal · Gharalis el Abisal",
+      "stats": [
+        "31 Agility",
+        "21 Intellect",
+        "critical strike by 1%"
+      ]
+    },
+    "278473": {
+      "origen": "Cima Hyjal · Nythus el Vinculasueño",
+      "stats": [
+        "14 Agility",
+        "12 Intellect"
+      ]
+    },
+    "278480": {
+      "origen": "Cima Hyjal · Anciano Minderel",
+      "stats": [
+        "18 Agility",
+        "critical strike by 1%"
+      ]
+    },
+    "278614": {
+      "origen": "Cavernas del Túmulo · Amethrax",
+      "stats": [
+        "24 Agility",
+        "23 Intellect",
+        "critical strike by 1%"
+      ]
+    },
+    "278669": {
+      "origen": "Cavernas del Túmulo · Anciano Garranudo",
+      "stats": [
+        "31 Agility",
+        "14 Intellect",
+        "chance to hit by 1.4%"
+      ]
+    },
+    "278919": {
+      "origen": "Cavernas del Túmulo · Amethrax",
+      "stats": [
+        "24 Agility",
+        "critical strike by 1%"
+      ]
+    },
+    "278939": {
+      "origen": "Cavernas del Túmulo · Khalith la Tejepavor",
+      "stats": [
+        "+30 Attack Power"
+      ]
+    },
+    "278962": {
+      "origen": "Cavernas del Túmulo · Anciano Garranudo",
+      "stats": [
+        "18 Agility",
+        "chance to hit by 1.3%"
+      ]
+    },
+    "279910": {
+      "origen": "Misión «Cartografiar el camino»",
+      "stats": [
+        "26 Agility",
+        "chance to hit by 1.6%"
+      ]
+    },
+    "280032": {
+      "origen": "Botín del mundo",
+      "stats": []
+    },
+    "280065": {
+      "origen": "Bastión Faucenegra · Behemoth Faucenegra",
+      "stats": [
+        "+34 Attack Power"
+      ]
+    },
+    "280893": {
+      "origen": "Armadura de acechador salvaje · Nivel de objeto 65",
+      "stats": [
+        "16 Agility",
+        "13 Intellect",
+        "critical strike by 1.0%"
+      ]
+    },
+    "280894": {
+      "origen": "Cima Hyjal · Rastreador Ventoleve · Ficha de pies",
+      "stats": [
+        "16 Agility",
+        "11 Intellect",
+        "chance to hit by 1.0%"
+      ]
+    },
+    "280895": {
+      "origen": "Armadura de acechador salvaje · Nivel de objeto 65",
+      "stats": [
+        "21 Agility",
+        "20 Intellect",
+        "critical strike by 0.9%"
+      ]
+    },
+    "280896": {
+      "origen": "Cima Hyjal · El Rey Salvaje · Ficha de pecho",
+      "stats": [
+        "27 Agility",
+        "15 Intellect",
+        "critical strike by 1%"
+      ]
+    },
+    "280897": {
+      "origen": "Cima Hyjal · Kathris · Ficha de hombros",
+      "stats": [
+        "24 Agility",
+        "8 Intellect",
+        "critical strike by 1%"
+      ]
+    },
+    "280898": {
+      "origen": "Guarida de Onyxia · Ficha de cabeza",
+      "stats": [
+        "21 Agility",
+        "19 Intellect",
+        "critical strike by 1%"
+      ]
+    }
+  }
+}

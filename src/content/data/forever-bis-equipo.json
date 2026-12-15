@@ -82,25 +82,79 @@
     "raid": {
       "boton": "BiS de raid",
       "ranuras": {
-        "cabeza": null,
-        "cuello": null,
-        "hombros": null,
-        "espalda": null,
-        "pecho": null,
-        "munecas": null,
-        "manos": null,
-        "cintura": null,
-        "piernas": null,
-        "pies": null,
-        "anillo1": null,
-        "anillo2": null,
-        "abalorio1": null,
-        "abalorio2": null,
-        "principal": null,
+        "cabeza": {
+          "id": 280898,
+          "origen": "Guarida de Onyxia · Ficha de cabeza"
+        },
+        "cuello": {
+          "id": 18404,
+          "origen": "Guarida de Onyxia · Misión de la cabeza de Onyxia"
+        },
+        "hombros": {
+          "id": 280897,
+          "origen": "Cima Hyjal · Kathris · Ficha de hombros"
+        },
+        "espalda": {
+          "id": 278259,
+          "origen": "Cima Hyjal · Vaelorian"
+        },
+        "pecho": {
+          "id": 252483,
+          "origen": "Peletería"
+        },
+        "munecas": {
+          "id": 278473,
+          "origen": "Cima Hyjal · Nythus el Vinculasueño"
+        },
+        "manos": {
+          "id": 280893,
+          "origen": "Armadura de acechador salvaje · Nivel de objeto 65"
+        },
+        "cintura": {
+          "id": 278308,
+          "origen": "Botín de banda · Fase 1"
+        },
+        "piernas": {
+          "id": 280895,
+          "origen": "Armadura de acechador salvaje · Nivel de objeto 65"
+        },
+        "pies": {
+          "id": 280894,
+          "origen": "Cima Hyjal · Rastreador Ventoleve · Ficha de pies"
+        },
+        "anillo1": {
+          "id": 278426,
+          "origen": "Cima Hyjal · Viejo Acechapenumbras"
+        },
+        "anillo2": {
+          "id": 19325,
+          "origen": "Valle de Alterac · Exaltado con la Guardia Pico Tormenta o el Clan Lobo Gélido"
+        },
+        "abalorio1": {
+          "id": 19120,
+          "origen": "Misión «Oferta de empleo: capitán de la guardia de Poblado Sañadiente»"
+        },
+        "abalorio2": {
+          "id": 13965,
+          "origen": "Cumbre de Roca Negra · Misión del general Drakkisath"
+        },
+        "principal": {
+          "id": 278669,
+          "origen": "Cavernas del Túmulo · Anciano Garranudo"
+        },
         "secundaria": null,
-        "distancia": null,
-        "municion": null,
-        "carcaj": null
+        "distancia": {
+          "id": 272594,
+          "origen": "JcJ · Rango 14 de la Horda"
+        },
+        "municion": {
+          "id": 274387,
+          "origen": "Ingeniería"
+        },
+        "carcaj": {
+          "id": 19319,
+          "origen": "Valle de Alterac · Venerado"
+        }
       }
     }
   }

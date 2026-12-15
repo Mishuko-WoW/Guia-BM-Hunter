@@ -1,5 +1,26 @@
 [
   {
+    "fecha": "2026-12-15",
+    "version": "forever",
+    "pestana": "bis",
+    "texto": "Equipo de raid de Wowhead y corrección de las fichas de objetos en",
+    "enlace": "BiS"
+  },
+  {
+    "fecha": "2026-12-15",
+    "version": "forever",
+    "pestana": "mecanicas",
+    "texto": "Mejora del botín de banda y correcciones de trampas en",
+    "enlace": "General"
+  },
+  {
+    "fecha": "2026-12-15",
+    "version": "forever",
+    "pestana": "bandas",
+    "texto": "Nuevos materiales de la poción de maná sublime en",
+    "enlace": "Bandas"
+  },
+  {
     "fecha": "2026-12-10",
     "version": "forever",
     "pestana": "bandas",

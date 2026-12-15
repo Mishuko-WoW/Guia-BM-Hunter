@@ -94,9 +94,9 @@ export const SEO: Record<GuideRealm, Record<string, Meta>> = {
       h1sub: 'Rotación del Cazador de Bestias en WoW Forever',
     },
     bis: {
-      title: 'BiS pre-raid Hunter BM WoW Forever: Cazador de Bestias',
-      description: 'BiS pre-raid simulado del Cazador de Bestias (Hunter BM) en WoW Forever: versión barata y máxima, opciones por ranura, consumibles y encantamientos.',
-      h1sub: 'BiS pre-raid del Cazador de Bestias en WoW Forever',
+      title: 'BiS de raid y pre-raid Hunter BM | WoW Forever',
+      description: 'BiS de raid y pre-raid del Cazador de Bestias (Hunter BM) en WoW Forever: fase 1, opciones por ranura, consumibles y encantamientos.',
+      h1sub: 'BiS de raid y pre-raid del Cazador de Bestias en WoW Forever',
     },
     mascotas: {
       title: "Top 5 mascotas Hunter WoW Forever: Ta'shkal y dónde domarlas",

@@ -1,14 +1,20 @@
 {
   "_ayuda": "Pestaña General de Forever (lo pinta GeneralForever.astro). Textos con mini-formato [[Hechizo]]; todo hechizo citado debe estar en spells.json.",
   "parche": {
-    "titulo": "Mascotas con más vida y menos daño: lo que cambia para el Cazador de Bestias",
-    "fecha": "8 de diciembre de 2026",
-    "enlace": "https://worldofwarcraft.blizzard.com/en-us/news/24315281/wow-forever-hotfixes-december-8-2026",
-    "nota": "Blizzard ajusta **todas las mascotas** al aumento de aguante de los jugadores, corrige un error que les daba **más daño y más golpe de la cuenta** y devuelve parte del daño que quitó de más a [[Invocar halcón]] el 4 de diciembre. Al Hunter BM le afecta todo: tu mascota pega menos, pero aguanta más.",
+    "titulo": "Mejor botín de banda y correcciones de trampas",
+    "fecha": "14 de diciembre de 2026",
+    "enlace": "https://worldofwarcraft.blizzard.com/en-us/news/24315281",
+    "nota": "El **14 de diciembre** Blizzard mejoró la mayoría de las piezas que sueltan los jefes de **Cima Hyjal, las Cavernas del Túmulo y la Guarida de Onyxia**. Antes de descartar una pieza, compara sus atributos actuales con los de tu equipo. La lista de Wowhead del día 13 es anterior a la mejora.",
     "cambios": [
       {
+        "hechizo": "Trampa explosiva",
+        "nombre": "Trampas · 10 de diciembre",
+        "ahora": "Varios cazadores en el mismo objetivo",
+        "texto": "Blizzard corrigió los fallos de impacto de Trampa explosiva. Ahora las trampas explosivas de varios cazadores pueden afectar a la vez al mismo objetivo. Lo mismo ocurre con Trampa de Escarcha."
+      },
+      {
         "hechizo": "Llamar a mascota",
-        "nombre": "Ataque automático de la mascota",
+        "nombre": "Ataque automático de la mascota · 8 de diciembre",
         "ahora": "−20 % de daño",
         "texto": "Era un error que le daba daño extra sin querer. **Es el cambio que más se nota**: tu mascota sigue siendo una parte enorme de tu daño, pero menos que antes."
       },
@@ -39,9 +45,9 @@
       "**Rotación:** no cambia. Halcón, halcón, Arcano en un objetivo y [[Lluvia]] a reutilización en área.",
       "**Talentos:** la build **31/20/0 no cambia**.",
       "**Mascotas:** el felino sigue siendo la mejor mascota de daño; el cambio es igual para todas las familias.",
-      "**BiS pre-raid:** las piezas no cambian por ahora, pero **el golpe vale algo más que antes** porque ahora también lo usa tu mascota. Lo volveremos a simular en cuanto haya simulaciones con este hotfix."
+      "**Equipo de raid.** Si rompes el conjunto de demosaurio, comprueba que sigues llegando al 8 % de golpe. Tu mascota también depende de tu golpe a distancia."
     ],
-    "pie": "Siguen en vigor los cambios del 4 de diciembre (Tiro Arcano, Marca del cazador, Aura de disparo certero y Lluvia)."
+    "pie": "El 11 de diciembre también bajó la cantidad de materiales que necesitas para fabricar pociones de maná."
   },
   "resumen": "El **Cazador de Bestias** (en el árbol de talentos, *Dominio de bestias*) es el especialista en mascotas: tu mascota es a la vez **tu mayor fuente de daño y tu tanque**, y tú disparas a distancia con [[Tiro automático]] y tus disparos. Forever mantiene casi todo el Classic original y añade dos cosas clave: [[Invocar halcón]] y que **las mascotas escalan con tus estadísticas**, así que el BM crece con tu equipo hasta el final.",
   "datos": [

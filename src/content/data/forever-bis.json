@@ -1,7 +1,6 @@
 {
-  "resumen": "El equipo que más rinde para el **Cazador de Bestias** en Forever, **simulado pieza a pieza**: elige tu **presupuesto** (máximo o barato) y **qué reputación tienes exaltada**, y verás la ventana de personaje con la mejor pieza para cada ranura, por qué es la mejor y qué pierdes con cada alternativa. Debajo, los **conjuntos**, los **consumibles** y los **encantamientos**.",
-  "aviso": "**Actualizado tras los nerfeos del 4 de diciembre.** Las raids abren el **9 de diciembre**: hasta entonces, este es el equipo con el que conviene entrar. Pasa el ratón por cualquier objeto para ver sus estadísticas.",
-  "construccion": "Las raids de WoW Forever (**Cavernas del Túmulo**, **Cima Hyjal** y **Guarida de Onyxia**) abren el **9 de diciembre**. En cuanto haya botín y simulaciones con él, iré rellenando el BiS de raid pieza a pieza. Mientras tanto, usa la lista **pre-raid**.",
+  "resumen": "Elige **BiS pre-raid** si estás preparando tu primera banda o **BiS de raid** si ya vas a Cima Hyjal, las Cavernas del Túmulo y la Guarida de Onyxia. En raid tienes el equipo de Wowhead y en pre-raid puedes comparar el DPS de las alternativas.",
+  "aviso": "**Fase 1.** Si llevas los guantes y los leotardos de demosaurio, al quitarte uno pierdes el **2 % de golpe** del conjunto. Prueba los cambios en la ventana de personaje antes de gastar oro en encantamientos.",
   "consumibles": [
     {
       "titulo": "Elixires",
@@ -146,10 +145,10 @@
     }
   ],
   "consumiblesIntro": "Lo que llevan las simulaciones y lo que tienes que llevar en las bolsas a nivel 60. La etiqueta indica cuál usar primero. Para la raid, qué se acumula y cuándo tomar cada cosa: <a href=\"/forever/bandas/\">Bandas</a>.",
-  "equipoIntro": "La mejor pieza de nivel 60 para cada hueco de la ventana de personaje del Hunter BM, con el daño simulado de cada combinación. Pulsa un objeto para abrirlo en Wowhead, o el botón de su esquina para ver **por qué es la mejor** y las demás opciones de esa ranura con la **diferencia de DPS**.",
+  "equipoIntro": "Pulsa el objeto para verlo en Wowhead o abre el botón de la esquina para comparar alternativas. Con **Ponérmela** verás cómo cambian el golpe y los conjuntos. En pre-raid también verás el daño estimado.",
   "filtrosNota": "**Máximo** incluye piezas caras (Peletería y Herrería de alto nivel, vendedor de cazadores). **Barato** se queda con botín de mazmorra, misiones y vendedores baratos. La reputación solo cambia hombros y un anillo: elige la que ya tengas en **Exaltado**.",
-  "ranurasIntro": "Para cada ranura, la pieza elegida, **por qué** y las mejores alternativas ordenadas por daño. La columna DPS es lo que ganas (**+**) o pierdes (**−**) con esa pieza en lugar de la elegida, con el resto del equipo igual. Diferencias de 1-2 DPS son prácticamente un empate: quédate la que tengas. En **Barato**, las filas con **+** son piezas del presupuesto máximo.",
-  "conjuntoDemosaurio": "**2 piezas (guanteletes y leotardos): +2 % de golpe.** Es la pieza clave para acercarte al tope de golpe sin perder agilidad: por eso está en todas las variantes. Ambas son de **Peletería**.",
+  "ranurasIntro": "Para cada ranura, la pieza elegida, **por qué** y sus alternativas. En **pre-raid**, la columna DPS es lo que ganas (**+**) o pierdes (**−**) con esa pieza en lugar de la elegida, con el resto del equipo igual. Diferencias de 1-2 DPS son prácticamente un empate: quédate la que tengas. En **Barato**, las filas con **+** son piezas del presupuesto máximo.",
+  "conjuntoDemosaurio": "**2 piezas de Peletería.** Los guanteletes y los leotardos juntos dan un **2 % de golpe**. Si cambias una de las dos piezas, pierdes la bonificación entera.",
   "encantIntro": "Los mismos en las tres variantes. Los de **cabeza y piernas** no los hace un encantador: consigues un **Tratado sobre Voracidad** (un libro que cae en mazmorras de nivel 60) y se lo llevas al **Tradicionalista Lydros**, en la biblioteca de La Masacre, con unos materiales. A cambio te da el **Arcano de Voracidad inferior**. El resto son de Encantamiento, y la mira, de Ingeniería.",
   "porque": {
     "13340": {
