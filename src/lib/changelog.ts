@@ -8,6 +8,7 @@ import type { GuideRealm } from './tabs';
 export type ChangelogEntry = {
   fecha: string;
   pestana: string;
+  ancla?: string;
   texto: string;
   enlace: string;
   version?: GuideRealm;

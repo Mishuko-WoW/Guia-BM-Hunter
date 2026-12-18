@@ -1,24 +1,30 @@
 {
   "fuente": "https://www.wowhead.com/forever/es/guide/classes/hunter/beast-mastery/bis-gear",
-  "fecha": "2026-12-13",
+  "fecha": "2026-12-18",
   "ranuras": {
     "cabeza": {
-      "porque": "El yelmo de Onyxia cuenta para las cinco piezas de acechador salvaje. Si aún usas el de escamas de dragón negro, comprueba qué bonificación pierdes.",
+      "porque": "Este yelmo de Peletería rinde aproximadamente un 1 % más de DPS que el casco de Tier 1 en combates generales.",
       "opciones": [
         {
-          "id": 252605
+          "id": 280898,
+          "nota": "Conserva el yelmo de Tier 1 para completar el bono de dos piezas mientras esperas las hombreras o las botas."
         },
         {
-          "id": 18421
+          "id": 18421,
+          "nota": "Antes de fabricar el yelmo, aprovecha los 19 de agilidad y el 1 % de crítico de esta misión."
         }
       ]
     },
     "cuello": {
-      "porque": "Quédate el colgante al entregar la cabeza. El 1 % de golpe te da margen para quitarte los guanteletes de demosaurio y sigues llevando un 1 % de crítico.",
+      "porque": "El colgante de Onyxia aporta un 1 % de golpe.",
       "opciones": [
         {
           "id": 278271,
-          "nota": "Da crítico y 36 de poder de ataque. Pruébala si ya llegas al 8 % sin el collar."
+          "nota": "Si te sobra un 1 % de golpe, cámbialo por 36 de poder de ataque y un 1 % de crítico."
+        },
+        {
+          "id": 278298,
+          "nota": "El colgante de Cima Hyjal ofrece un rendimiento muy parecido."
         },
         {
           "id": 22340,
@@ -27,7 +33,7 @@
       ]
     },
     "hombros": {
-      "porque": "Es la primera ficha que buscaría si no tienes la reputación subida. Ganas 24 de agilidad, 8 de intelecto y un 1 % de crítico. Guarda también el yelmo de Onyxia para probar las dos piezas juntas.",
+      "porque": "Primera pieza obligatoria de Tier 1. Con las botas ganas un 1 % de velocidad de ataque y de lanzamiento.",
       "opciones": [
         {
           "id": 272105,
@@ -44,20 +50,24 @@
       ]
     },
     "espalda": {
-      "porque": "Con 22 de agilidad y 10 de poder de ataque, esta capa gana por poco. Si llevas el manteo del Barón, prioriza antes el arma o los guantes.",
+      "porque": "Aporta 23 de agilidad y 10 de poder de ataque.",
       "opciones": [
         {
+          "id": 278215,
+          "nota": "Primera alternativa si aún no tienes la capa de comandante fantasma."
+        },
+        {
           "id": 13340,
-          "nota": "La mejor forma de cubrir este hueco antes de matar a Vaelorian."
+          "nota": "Úsalo mientras consigues una de las capas de banda."
         },
         {
           "id": 278962,
-          "nota": "Te da medio punto de golpe. Viene bien si te has quedado corto al cambiar el arma."
+          "nota": "Recupera un 1,3 % de golpe si te falta al cambiar de arma."
         }
       ]
     },
     "pecho": {
-      "porque": "No cambies la Armadura del Alba solo porque te caiga la ficha. Sus 37 de agilidad y el 1 % de golpe y de crítico son difíciles de sustituir a la vez.",
+      "porque": "Elige esta pieza de Peletería por su 1 % de golpe.",
       "opciones": [
         {
           "id": 280896,
@@ -70,88 +80,137 @@
       ]
     },
     "munecas": {
-      "porque": "Los brazales de Nythus aportan agilidad e intelecto para mantener los disparos en peleas largas.",
+      "porque": "Usa estos brazales en combates generales.",
       "opciones": [
         {
-          "id": 278435
+          "id": 278473,
+          "nota": "Contra dragonantes como Onyxia, cámbialos por estos brazales para ganar 39 de poder de ataque contra ellos."
         },
         {
-          "id": 226885
+          "id": 278502,
+          "nota": "Alternativa para combates generales mientras consigues los brazales de parentesco."
+        },
+        {
+          "id": 278435,
+          "nota": "Si te caen antes, aprovecha sus 16 de agilidad y 16 de poder de ataque."
+        },
+        {
+          "id": 226885,
+          "nota": "Usa las ataduras de la cadena de mazmorras mientras consigues los brazales de banda."
         }
       ]
     },
     "manos": {
-      "porque": "Los guanteletes de nivel 65 aportan 16 de agilidad y un 1 % de crítico. La versión de Peletería tiene el mismo nombre y menos agilidad.",
+      "porque": "Las manoplas de guardialarga son la primera opción para peleas cortas.",
       "opciones": [
         {
-          "id": 278205
+          "id": 280893,
+          "nota": "Solo pierdes un 0,37 % de DPS. Guarda estos guantes de Tier 1 en la mochila junto con las musleras para activar el bono de cuatro piezas contra bestias (+36 de poder de ataque)."
         },
         {
           "id": 273901,
           "nota": "Versión de Peletería de nivel 60. También cuenta para el conjunto."
         },
         {
-          "id": 226883
+          "id": 226883,
+          "nota": "Aprovecha la mejora de mazmorras si ya puedes prescindir del bono de demosaurio."
+        },
+        {
+          "id": 15063,
+          "nota": "Llévalos con los leotardos de demosaurio para mantener el 2 % de golpe del conjunto."
         }
       ]
     },
     "cintura": {
-      "porque": "Wowhead elige este cinturón de cuero por sus 24 de agilidad y su 1 % de crítico. Si necesitas golpe, prueba la faja de Urok.",
+      "porque": "Aporta un 1 % de golpe, un 1 % de crítico y 24 de agilidad.",
       "opciones": [
         {
-          "id": 22232
+          "id": 22232,
+          "nota": "Mantiene el 1 % de golpe del cinturón BiS. Buena transición desde mazmorras."
         },
         {
-          "id": 272397
+          "id": 272397,
+          "nota": "Si ya cubres el golpe, conserva los 24 de agilidad sin depender del botín de banda."
         },
         {
-          "id": 22207
+          "id": 22207,
+          "nota": "Opción inicial si estás haciendo Profundidades de Roca Negra y aún no tienes la faja de tirador."
         },
         {
-          "id": 278256
+          "id": 278256,
+          "nota": "Aprovecha sus 26 de agilidad si puedes perder el 1 % de golpe del cinturón BiS."
         }
       ]
     },
     "piernas": {
-      "porque": "Las musleras de nivel 65 mantienen el conjunto y aportan 21 de agilidad y un 0,9 % de crítico.",
+      "porque": "Usa los leotardos de carne prestada como opción general.",
       "opciones": [
         {
-          "id": 22673
+          "id": 280895,
+          "nota": "Contra bestias, equipa también los guantes de Tier 1. Con cuatro piezas ganas 36 de poder de ataque contra ellas."
         },
         {
-          "id": 22748
+          "id": 22673,
+          "nota": "Horda. Si ya tienes la reputación, su 1 % de golpe te da margen para cambiar otras piezas."
         },
         {
-          "id": 278436
+          "id": 22748,
+          "nota": "Alianza. Si ya tienes la reputación, su 1 % de golpe te da margen para cambiar otras piezas."
         },
         {
           "id": 273900,
           "nota": "Versión de Peletería de nivel 60. También cuenta para el conjunto."
         },
         {
-          "id": 12963
+          "id": 12963,
+          "nota": "Alternativa de mazmorra con un 1 % de golpe y un 1 % de crítico."
+        },
+        {
+          "id": 15062,
+          "nota": "Llévalos con los guantes de demosaurio para mantener el 2 % de golpe del conjunto."
         }
       ]
     },
     "pies": {
-      "porque": "Las grebas suman un 1 % de golpe y completan las cinco piezas sin quitarte la Armadura del Alba.",
+      "porque": "Segunda pieza obligatoria de Tier 1. Completa el bono con las hombreras y aporta un 1,1 % de golpe.",
       "opciones": [
         {
-          "id": 226881
+          "id": 226881,
+          "nota": "Si ya completaste la cadena de mazmorras, aprovecha sus 24 de agilidad hasta conseguir las grebas."
         },
         {
-          "id": 278919
+          "id": 278919,
+          "nota": "Si cubres el golpe en otras ranuras, ofrecen 24 de agilidad y un 1 % de crítico."
         },
         {
-          "id": 278480
+          "id": 278480,
+          "nota": "Conserva el 1 % de crítico si te caen antes que las botas pulsoandantes. No cuentan para Tier 1."
         },
         {
-          "id": 13967
+          "id": 13967,
+          "nota": "Su 1 % de golpe casi iguala el de las grebas, aunque pierdes una pieza de Tier 1."
         }
       ]
     },
     "anillo1": {
-      "porque": "Este anillo da un 1,5 % de golpe junto a 13 de agilidad. Es de las piezas que más facilitan quitarse el conjunto de demosaurio.",
+      "porque": "Mantén fijo el anillo de Don Julio. Su 1 % de golpe te permite alcanzar el 8,1 %.",
+      "opciones": [
+        {
+          "id": 278433,
+          "nota": "Solo si recuperas el 1 % de golpe en otra ranura."
+        },
+        {
+          "id": 272408,
+          "nota": "Te ahorras la reputación y mantienes el 1 % de golpe."
+        },
+        {
+          "id": 17713,
+          "nota": "Una alternativa de Maraudon para empezar a reunir golpe."
+        }
+      ]
+    },
+    "anillo2": {
+      "porque": "Su 1,5 % de golpe te permite dejar el conjunto de demosaurio sin bajar del 8 %.",
       "opciones": [
         {
           "id": 272408,
@@ -163,52 +222,62 @@
         }
       ]
     },
-    "anillo2": {
-      "porque": "La sortija de Don Julio sigue mereciendo la pena por el golpe y el crítico. Si ya has subido el Valle de Alterac, mantenla y cambia el otro anillo cuando caiga el del Viejo Acechapenumbras.",
-      "opciones": [
-        {
-          "id": 272408,
-          "nota": "Te ahorras la reputación y mantienes el 1 % de golpe."
-        },
-        {
-          "id": 17713,
-          "nota": "Una alternativa de Maraudon para empezar a reunir golpe."
-        }
-      ]
-    },
     "abalorio1": {
-      "porque": "La runa aporta un 0,7 % de golpe y 14 de poder de ataque. Es una recompensa de misión de la Horda.",
+      "porque": "Prioriza el Corazón de Vermisthalak para concentrar el daño en las peleas cortas.",
       "opciones": [
         {
-          "id": 16022
+          "id": 18371,
+          "nota": "La Masacre. Regenera maná durante los combates largos."
         },
         {
-          "id": 280065
+          "id": 11832,
+          "nota": "Profundidades de Roca Negra. Actívala para reducir el coste de maná."
         },
         {
-          "id": 22321
+          "id": 278939,
+          "nota": "Tercera opción si te falta uno de los dos abalorios principales."
+        },
+        {
+          "id": 19120,
+          "nota": "En exteriores aporta un 0,7 % de golpe. Su poder de ataque se triplica en bosques y praderas."
+        },
+        {
+          "id": 16022,
+          "nota": "Con Ingeniería a 300 puedes fabricarlo mientras esperas el Corazón de Vermisthalak."
+        },
+        {
+          "id": 280065,
+          "nota": "Elige los 34 de poder de ataque si prefieres una mejora constante."
         }
       ]
     },
     "abalorio2": {
-      "porque": "Conserva la recompensa de Drakkisath. Actívala cuando puedas pasar los siguientes 20 segundos disparando al jefe sin tener que moverte.",
+      "porque": "Al usarlo ganas un 5 % de crítico durante 20 s. Contra orcos y ogros se duplica al 10 %.",
       "opciones": [
         {
-          "id": 22321,
-          "nota": "Muy cerca si prefieres un efecto que salte solo y no lo llevas ya en el otro hueco."
+          "id": 18371,
+          "nota": "La Masacre. Regenera maná durante los combates largos."
+        },
+        {
+          "id": 11832,
+          "nota": "Profundidades de Roca Negra. Actívala para reducir el coste de maná."
+        },
+        {
+          "id": 278939,
+          "nota": "Tercera opción si te falta uno de los dos abalorios principales."
+        },
+        {
+          "id": 19120,
+          "nota": "En exteriores aporta un 0,7 % de golpe. Su poder de ataque se triplica en bosques y praderas."
         },
         {
           "id": 280032,
           "nota": "Si te cae por el mundo, úsalo mientras completas la misión."
-        },
-        {
-          "id": 278939,
-          "nota": "Da 30 de poder de ataque. Si ya tienes la Amplitud, no gastaría aquí la primera reserva."
         }
       ]
     },
     "principal": {
-      "porque": "Lo que te interesa del hacha son sus 31 de agilidad, 14 de intelecto y un 1,4 % de golpe. Ocupa las dos manos. Si llevas el tridente, comprueba el golpe antes de pasarle el encantamiento de agilidad.",
+      "porque": "Esta hacha de dos manos aporta un 1,5 % de golpe y ocupa también la mano secundaria.",
       "opciones": [
         {
           "id": 278614,
@@ -216,13 +285,25 @@
         },
         {
           "id": 279910,
-          "nota": "Es de misión y lleva un 1,6 % de golpe. Al pasar al hacha pierdes dos décimas."
+          "nota": "Esta recompensa de misión aporta un 1,6 % de golpe. Al pasar al hacha pierdes solo una décima."
         }
       ]
     },
     "distancia": {
-      "porque": "Wowhead usa el arco de rango 14 de la Horda. En las alternativas tienes la versión de la Alianza y opciones sin rango 14.",
+      "porque": "Tras el nerfeo, esta ballesta supera al arco azul de velocidad 1,80. Tiene velocidad 3,10, 99–150 de daño y 8 de agilidad. Su efecto de escarcha alcanza a dos enemigos adicionales y puede golpear varias veces al objetivo principal.",
       "opciones": [
+        {
+          "id": 278219,
+          "nota": "El mejor sustituto hasta conseguir el Kyanon de Buriza-Do. Velocidad 2,90 y 81–152 de daño. Todo el daño extra depende de que se active el efecto de Naturaleza."
+        },
+        {
+          "id": 278666,
+          "nota": "Velocidad 2,70, un 1,1 % de golpe y 14 de poder de ataque. Úsalo solo si necesitas ese golpe para llegar al 8 %."
+        },
+        {
+          "id": 272594,
+          "nota": "Horda. Si ya alcanzaste el rango 14, aprovecha sus 32 de poder de ataque mientras esperas la ballesta."
+        },
         {
           "id": 272841,
           "nota": "La versión de la Alianza tiene el mismo daño, velocidad y poder de ataque."
@@ -230,15 +311,15 @@
         {
           "id": 13023,
           "nota": "Es rápido y da 10 de agilidad. Mira el precio en la subasta antes de gastar el oro."
-        },
-        {
-          "id": 278219,
-          "nota": "El mejor arco de banda de esta comparativa. Los disparos pueden infligir de 85 a 125 de daño de Naturaleza extra."
         }
       ]
     }
   },
   "objetos": {
+    "11832": {
+      "origen": "Profundidades de Roca Negra",
+      "stats": []
+    },
     "12963": {
       "origen": "Cumbre de Roca Negra · La Bestia",
       "stats": [
@@ -269,9 +350,7 @@
     },
     "13965": {
       "origen": "Cumbre de Roca Negra · Misión del general Drakkisath",
-      "stats": [
-        "critical strike by 1%"
-      ]
+      "stats": []
     },
     "13967": {
       "origen": "Scholomance · Kirtonos el Heraldo",
@@ -299,6 +378,10 @@
         "chance to hit by 1.0%"
       ]
     },
+    "18371": {
+      "origen": "La Masacre",
+      "stats": []
+    },
     "18404": {
       "origen": "Guarida de Onyxia · Misión de la cabeza de Onyxia",
       "stats": [
@@ -313,6 +396,12 @@
         "19 Agility",
         "10 Intellect",
         "critical strike by 1%"
+      ]
+    },
+    "19120": {
+      "origen": "Misión «Oferta de empleo: capitán de la guardia de Poblado Sañadiente»",
+      "stats": [
+        "chance to hit by 0.7%"
       ]
     },
     "19319": {
@@ -486,6 +575,10 @@
         "critical strike by 1%"
       ]
     },
+    "278215": {
+      "origen": "Cima Hyjal",
+      "stats": []
+    },
     "278219": {
       "origen": "Cima Hyjal · Sylvestris Cantocaso",
       "stats": []
@@ -500,7 +593,7 @@
     "278259": {
       "origen": "Cima Hyjal · Vaelorian",
       "stats": [
-        "22 Agility",
+        "23 Agility",
         "+10 Attack Power"
       ]
     },
@@ -511,11 +604,16 @@
         "critical strike by 1%"
       ]
     },
+    "278298": {
+      "origen": "Cima Hyjal",
+      "stats": []
+    },
     "278308": {
       "origen": "Botín de banda · Fase 1",
       "stats": [
         "24 Agility",
-        "critical strike by 1.0%"
+        "critical strike by 1.0%",
+        "chance to hit by 1%"
       ]
     },
     "278426": {
@@ -524,6 +622,10 @@
         "13 Agility",
         "chance to hit by 1.5%"
       ]
+    },
+    "278433": {
+      "origen": "Cima Hyjal",
+      "stats": []
     },
     "278435": {
       "origen": "Cima Hyjal · Gharalis el Abisal",
@@ -554,6 +656,14 @@
         "critical strike by 1%"
       ]
     },
+    "278499": {
+      "origen": "Cima Hyjal",
+      "stats": []
+    },
+    "278502": {
+      "origen": "Cima Hyjal",
+      "stats": []
+    },
     "278614": {
       "origen": "Cavernas del Túmulo · Amethrax",
       "stats": [
@@ -562,12 +672,19 @@
         "critical strike by 1%"
       ]
     },
+    "278666": {
+      "origen": "Cavernas del Túmulo",
+      "stats": [
+        "+14 Attack Power",
+        "chance to hit by 1.1%"
+      ]
+    },
     "278669": {
       "origen": "Cavernas del Túmulo · Anciano Garranudo",
       "stats": [
         "31 Agility",
         "14 Intellect",
-        "chance to hit by 1.4%"
+        "chance to hit by 1.5%"
       ]
     },
     "278919": {
@@ -581,6 +698,12 @@
       "origen": "Cavernas del Túmulo · Khalith la Tejepavor",
       "stats": [
         "+30 Attack Power"
+      ]
+    },
+    "278957": {
+      "origen": "Botín de banda · Fase 1",
+      "stats": [
+        "8 Agility"
       ]
     },
     "278962": {
@@ -620,7 +743,7 @@
       "stats": [
         "16 Agility",
         "11 Intellect",
-        "chance to hit by 1.0%"
+        "chance to hit by 1.1%"
       ]
     },
     "280895": {

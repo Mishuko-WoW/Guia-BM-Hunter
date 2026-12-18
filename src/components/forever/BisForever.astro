@@ -58,9 +58,10 @@ const raid = equipo.fases.raid;
 const fichas: Record<string, { porque: string; opciones: Omit<SimOp, "dps">[] }> = fase1.ranuras;
 const objetosRaid = fase1.objetos as Record<string, SimObj>;
 const SO = (id: number, banda = false) => (banda ? objetosRaid[id] : undefined) ?? S.objetos[id];
-const referencia = 'Cinco piezas de acechador salvaje y Armadura del Alba en el pecho. La mano secundaria queda ocupada por el Cortador Faucenegra.';
+const referencia = 'Hombreras y botas de Tier 1 para ganar un 1 % de velocidad de ataque y de lanzamiento. El equipo base suma un 8,1 % de golpe.';
+const etiquetaRaid = (id: number) => [18371, 11832].includes(id) ? 'Peleas largas / Maná' : id === 278473 ? 'Dragonantes' : [280893, 280895].includes(id) ? 'Bestias' : 'Alternativa';
 const varianteRaid: SimVar = {
-  presupuesto: 'max', rep: null, dps: 0, golpe: '7.6', sim: fase1.fuente,
+  presupuesto: 'max', rep: null, dps: 0, golpe: '8.1', sim: fase1.fuente,
   ranuras: Object.fromEntries(Object.entries(raid.ranuras).flatMap(([k, o]) => o && fichas[k] ? [[k, o.id]] : [])),
   opciones: Object.fromEntries(Object.entries(fichas).map(([k, f]) => [k, f.opciones.map(a => ({ ...a, dps: 0 }))])),
   conjuntos: [], largo: null,
@@ -189,18 +190,19 @@ const INDICE = [
     {variantes.map((v) => (
       <div class="bf-fase-panel" data-bf-panel={v.id} hidden={v.id !== defecto} data-dps={v.dps} data-etiqueta={v.etiqueta}>
         {v.banda && <section>
-          <h3>BiS de raid · Fase 1 · Wowhead</h3>
-          <p class="lv-demo gn-aviso">La <a href={v.sim} target="_blank" rel="noopener">lista de Wowhead del 13 de diciembre</a> es anterior a la <a href="/forever/#bp">mejora del botín del día 14</a>. Consulta los atributos actuales al pasar el ratón por cada pieza.</p>
+          <h3>BiS de raid · Fase 1 · Combates cortos</h3>
+          <p class="lv-demo gn-aviso"><b>Demosaurio.</b> No rompas el conjunto de dos piezas de demosaurio (guantes y leotardos, 2 % de golpe) hasta que lleves las grebas de acechador salvaje (1,1 %) junto con el Cortador Faucenegra (1,5 %) o el anillo de correpenumbras (1,5 %). Comprueba que sigues en el 8 % de golpe al cambiar las piezas.</p>
+          <p class="lv-demo gn-aviso"><span class="gn-tag is-new">Peleas largas / Maná</span> Tras el nerfeo de la banda y la <a href="/forever/#bp">mejora del botín</a>, los combates son más cortos y dominan los abalorios de daño explosivo. Si en una pelea larga te quedas sin maná (OOM), cambia ambos por el Talismán de lectura mental y Ráfaga de conocimiento para regenerar maná y reducir el gasto.</p>
         </section>}
         <div class="bf-resumen">
-          <div class="bf-resumen__dato">{v.banda ? <><b data-bf-set>5/6</b><span>Acechador salvaje</span></> : <><b data-bf-dps>{String(v.dps).replace('.', ',')}</b><span data-bf-dps-txt>DPS simulado</span></>}</div>
+          <div class="bf-resumen__dato">{v.banda ? <><b data-bf-set>2/6</b><span>Acechador salvaje</span></> : <><b data-bf-dps>{String(v.dps).replace('.', ',')}</b><span data-bf-dps-txt>DPS simulado</span></>}</div>
           <div class="bf-resumen__dato"><b data-bf-golpe>{v.golpe ? `${v.golpe.replace('.', ',')} %` : '—'}</b><span>de golpe (tope 8 %)</span></div>
           <div class="bf-resumen__txt">
             <b data-bf-titulo>{v.etiqueta}</b>
             <span data-bf-sub data-orig={v.banda ? referencia : `Simulado el ${fechaSim} contra un jefe de nivel 63, ya con los nerfeos del 4 de diciembre.`}>{v.banda ? referencia : `Simulado el ${fechaSim} contra un jefe de nivel 63, ya con los nerfeos del 4 de diciembre.`}</span>
-            <button type="button" class="bf-volver" data-bf-volver hidden>{v.banda ? 'Volver al BiS de Wowhead' : 'Volver al BiS simulado'}</button>
+            <button type="button" class="bf-volver" data-bf-volver hidden>{v.banda ? 'Volver al BiS de raid' : 'Volver al BiS simulado'}</button>
           </div>
-          <a class="bf-sim" href={v.sim} target="_blank" rel="noopener">{v.banda ? 'Ver en Wowhead · Phase 1 BiS' : 'Ver la simulación en wowsims'}</a>
+          <a class="bf-sim" href={v.sim} target="_blank" rel="noopener">{v.banda ? 'Lista anterior de Wowhead' : 'Ver la simulación en wowsims'}</a>
           {!v.banda && <details class="bf-golpe">
             <summary>¿Por qué {v.golpe ? `${v.golpe.replace('.', ',')} %` : 'menos del 8 %'} de golpe y no 8 %?</summary>
             <p set:html={md(data.golpeNota)} />
@@ -259,7 +261,7 @@ const INDICE = [
                             <img src={iconUrl(r.icono)} alt="" width="36" height="36" loading="lazy" />
                             <div>
                               <h4 id={`${fid}-t`}>{r.label}</h4>
-                              <p>{v.banda ? 'La primera pieza es la de Wowhead.' : 'Diferencia de DPS frente a la pieza simulada.'} Pulsa «Ponérmela» para probarla en tu BiS.</p>
+                              <p>{v.banda ? 'La primera pieza es la recomendada para peleas cortas.' : 'Diferencia de DPS frente a la pieza simulada.'} Pulsa «Ponérmela» para probarla en tu BiS.</p>
                             </div>
                             <button type="button" class="bf-ficha__cerrar" data-bf-cerrar aria-label="Cerrar">
                               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
@@ -282,8 +284,8 @@ const INDICE = [
                                 </a>
                                 <div class="bf-ficha__pie">
                                   {a.mejor
-                                    ? <span class="bf-ficha__tag is-mejor">{v.banda ? 'Wowhead' : 'La de la simulación'}</span>
-                                    : <span class:list={['bf-ficha__tag', 'bf-delta', a.dps > 0 ? 'is-mas' : 'is-menos']}>{v.banda ? 'Alternativa' : dpsTxt(a.dps) + ' DPS'}</span>}
+                                    ? <span class="bf-ficha__tag is-mejor">{v.banda ? 'BiS de raid' : 'La de la simulación'}</span>
+                                    : <span class:list={['bf-ficha__tag', 'bf-delta', a.dps > 0 ? 'is-mas' : 'is-menos']}>{v.banda ? etiquetaRaid(a.id) : dpsTxt(a.dps) + ' DPS'}</span>}
                                   <button type="button" class="bf-usar" data-bf-usar aria-label={`Ponerme ${a.o.nombre}`}><span class="bf-usar__si">Ponérmela</span><span class="bf-usar__no">Puesta</span></button>
                                 </div>
                               </li>
@@ -307,7 +309,7 @@ const INDICE = [
             <figcaption>
               <b>Cazador</b>
               <span>Dominio de bestias</span>
-              <span class="bf-centro__cuenta">{v.banda ? 'Wowhead · Fase 1' : <><strong>{String(v.dps).replace('.', ',')}</strong> DPS simulado</>}</span>
+              <span class="bf-centro__cuenta">{v.banda ? 'BiS de raid · Fase 1' : <><strong>{String(v.dps).replace('.', ',')}</strong> DPS simulado</>}</span>
             </figcaption>
             <img class="bf-centro__logo" src="/brand/realms/forever-360.webp" alt="WoW Forever" width="180" height="146" loading="lazy" />
           </figure>
@@ -315,7 +317,7 @@ const INDICE = [
         <details class="bf-conj" open>
           <summary>Bonificaciones de conjunto</summary>
           <div class="bf-conj__in">
-            {v.banda ? [ [2, 'Un 1 % más de velocidad de ataque y de lanzamiento. Prueba las bufas de Kathris junto al yelmo de Onyxia.'],
+            {v.banda ? [ [2, 'Un 1 % más de velocidad de ataque y de lanzamiento. Combina las bufas de Kathris con las grebas.'],
               [3, 'Tus trampas tardan 3 segundos menos en volver a estar disponibles.'],
               [4, 'Ganas 24 de poder de ataque y otros 36 contra bestias.'],
               [5, 'Disparo de puntería, Multidisparo y la patada del zancudo se recargan un segundo antes.'],
@@ -390,7 +392,7 @@ const INDICE = [
                         <tr>
                           <td><a class={`bf-obj q${a.o.calidad}`} href={url(a.id)} target="_blank" rel="noopener" data-wh-icon-added="true"><img src={iconUrl(a.o.icono)} alt="" width="28" height="28" loading="lazy" />{a.o.nombre}</a>{a.so?.faccion && <small class="bf-faccion">Solo {a.so.faccion === 'horda' ? 'Horda' : 'Alianza'}</small>}</td>
                           <td><span set:html={md(a.so?.origen || '—')} />{a.nota && <small class="bf-nota">{a.nota}</small>}</td>
-                          <td><b class:list={['bf-delta', a.dps > 0 ? 'is-mas' : 'is-menos']}>{v.banda ? 'Alternativa' : dpsTxt(a.dps)}</b></td>
+                          <td><b class:list={['bf-delta', a.dps > 0 ? 'is-mas' : 'is-menos']}>{v.banda ? etiquetaRaid(a.id) : dpsTxt(a.dps)}</b></td>
                         </tr>
                       ))}
                     </tbody>
@@ -518,7 +520,7 @@ const INDICE = [
         g.classList.toggle('is-pasado', golpe > 8);
         p.querySelector('[data-bf-titulo]').textContent = cambios.length ? 'Tu BiS personalizado' : p.dataset.etiqueta;
         const sub = p.querySelector('[data-bf-sub]');
-        sub.textContent = banda && cambios.length ? "Cambios sobre la lista de Wowhead · " + cambios.length : cambios.length
+        sub.textContent = banda && cambios.length ? "Cambios sobre el BiS de raid · " + cambios.length : cambios.length
           ? `${p.dataset.etiqueta} con ${cambios.length} ${cambios.length === 1 ? 'cambio' : 'cambios'}. DPS aproximado: cada pieza se simuló por separado.${golpe > 8 ? ' Te pasas del 8 % de golpe: lo que sobra no sirve contra jefes.' : ''}`
           : sub.dataset.orig;
         p.querySelector('[data-bf-volver]').hidden = !cambios.length;
@@ -536,7 +538,7 @@ const INDICE = [
         });
         p.classList.toggle('is-personal', cambios.length > 0);
       };
-      const claveEquipo = p => p.dataset.bfPanel === 'raid' ? 'raid-wowhead-f1' : p.dataset.bfPanel;
+      const claveEquipo = p => p.dataset.bfPanel === 'raid' ? 'raid-burst-f1' : p.dataset.bfPanel;
       const guardarMio = () => { try { localStorage.setItem(CLAVE_MIO, JSON.stringify(mio)); } catch (e) { /* sin localStorage */ } };
       raiz.querySelectorAll('[data-bf-usar]').forEach((b) => b.addEventListener('click', () => {
         const fila = b.closest('[data-bf-op]');

@@ -81,7 +81,7 @@ const PARCHE = CABECERA.parche;
         {recentChanges.map((c) => (
           <li>
             <time datetime={c.fecha}>{formatShort(c.fecha)}</time>
-            <span>{c.texto} <a href={tabPath(realm, c.pestana)}>{c.enlace}</a></span>
+            <span>{c.texto} <a href={tabPath(realm, c.pestana) + (c.ancla ? '#' + c.ancla : '')}>{c.enlace}</a></span>
           </li>
         ))}
       </ul>

@@ -83,8 +83,8 @@
       "boton": "BiS de raid",
       "ranuras": {
         "cabeza": {
-          "id": 280898,
-          "origen": "Guarida de Onyxia · Ficha de cabeza"
+          "id": 252605,
+          "origen": "Peletería"
         },
         "cuello": {
           "id": 18404,
@@ -103,36 +103,36 @@
           "origen": "Peletería"
         },
         "munecas": {
-          "id": 278473,
-          "origen": "Cima Hyjal · Nythus el Vinculasueño"
+          "id": 278499,
+          "origen": "Cima Hyjal"
         },
         "manos": {
-          "id": 280893,
-          "origen": "Armadura de acechador salvaje · Nivel de objeto 65"
+          "id": 278205,
+          "origen": "Cima Hyjal · Bandalar, Guardián de la Cima"
         },
         "cintura": {
           "id": 278308,
           "origen": "Botín de banda · Fase 1"
         },
         "piernas": {
-          "id": 280895,
-          "origen": "Armadura de acechador salvaje · Nivel de objeto 65"
+          "id": 278436,
+          "origen": "Cima Hyjal · Gharalis el Abisal"
         },
         "pies": {
           "id": 280894,
           "origen": "Cima Hyjal · Rastreador Ventoleve · Ficha de pies"
         },
         "anillo1": {
-          "id": 278426,
-          "origen": "Cima Hyjal · Viejo Acechapenumbras"
-        },
-        "anillo2": {
           "id": 19325,
           "origen": "Valle de Alterac · Exaltado con la Guardia Pico Tormenta o el Clan Lobo Gélido"
         },
+        "anillo2": {
+          "id": 278426,
+          "origen": "Cima Hyjal · Viejo Acechapenumbras"
+        },
         "abalorio1": {
-          "id": 19120,
-          "origen": "Misión «Oferta de empleo: capitán de la guardia de Poblado Sañadiente»"
+          "id": 22321,
+          "origen": "Cumbre de Roca Negra · Señor supremo Vermiothalak"
         },
         "abalorio2": {
           "id": 13965,
@@ -144,8 +144,8 @@
         },
         "secundaria": null,
         "distancia": {
-          "id": 272594,
-          "origen": "JcJ · Rango 14 de la Horda"
+          "id": 278957,
+          "origen": "Botín de banda · Fase 1"
         },
         "municion": {
           "id": 274387,

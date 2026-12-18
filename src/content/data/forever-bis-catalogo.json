@@ -155,6 +155,21 @@
       "pecho"
     ]
   },
+  "11832": {
+    "nombre": "Ráfaga de conocimiento",
+    "calidad": 3,
+    "icono": "inv_jewelry_amulet_07",
+    "slot": "Alhaja",
+    "tipo": "",
+    "nivel": 53,
+    "ilvl": 58,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "abalorio1",
+      "abalorio2"
+    ]
+  },
   "11980": {
     "nombre": "Anillo ópalo",
     "calidad": 2,
@@ -1084,6 +1099,21 @@
     "clases": [],
     "ranuras": [
       "manos"
+    ]
+  },
+  "18371": {
+    "nombre": "Talismán de lectura mental",
+    "calidad": 3,
+    "icono": "inv_battery_02",
+    "slot": "Alhaja",
+    "tipo": "",
+    "nivel": 56,
+    "ilvl": 61,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "abalorio1",
+      "abalorio2"
     ]
   },
   "18375": {
@@ -2614,6 +2644,20 @@
       "manos"
     ]
   },
+  "278215": {
+    "nombre": "Manteo de la espina negra",
+    "calidad": 4,
+    "icono": "inv_misc_cape_01",
+    "slot": "Espalda",
+    "tipo": "",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "espalda"
+    ]
+  },
   "278219": {
     "nombre": "Arco largo de tormenta plumífera",
     "calidad": 4,
@@ -2670,6 +2714,20 @@
       "cuello"
     ]
   },
+  "278298": {
+    "nombre": "Colgante del guardián del cielo",
+    "calidad": 4,
+    "icono": "inv_jewelry_necklace_22",
+    "slot": "Cuello",
+    "tipo": "",
+    "nivel": 60,
+    "ilvl": 70,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cuello"
+    ]
+  },
   "278308": {
     "nombre": "Moonsplitter Cord",
     "calidad": 4,
@@ -2692,6 +2750,21 @@
     "tipo": "",
     "nivel": 60,
     "ilvl": 65,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "anillo1",
+      "anillo2"
+    ]
+  },
+  "278433": {
+    "nombre": "Aro de ecos persistentes",
+    "calidad": 4,
+    "icono": "inv_jewelry_ring_39",
+    "slot": "Dedo",
+    "tipo": "",
+    "nivel": 60,
+    "ilvl": 68,
     "unico": true,
     "clases": [],
     "ranuras": [
@@ -2755,6 +2828,34 @@
       "pies"
     ]
   },
+  "278499": {
+    "nombre": "Brazales de parentesco",
+    "calidad": 4,
+    "icono": "inv_bracer_mail_raidshamanhyjalc60_d_01",
+    "slot": "Muñeca",
+    "tipo": "Malla",
+    "nivel": 60,
+    "ilvl": 75,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "munecas"
+    ]
+  },
+  "278502": {
+    "nombre": "Ataduras de Vientoquieto",
+    "calidad": 4,
+    "icono": "inv_bracer_13",
+    "slot": "Muñeca",
+    "tipo": "Cuero",
+    "nivel": 60,
+    "ilvl": 75,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "munecas"
+    ]
+  },
   "278614": {
     "nombre": "Estratopica",
     "calidad": 4,
@@ -2767,6 +2868,20 @@
     "clases": [],
     "ranuras": [
       "principal"
+    ]
+  },
+  "278666": {
+    "nombre": "Arco de cuerno con cuerda de cristal",
+    "calidad": 4,
+    "icono": "inv_bow_1h_raidbarrowc60_d_01",
+    "slot": "A distancia",
+    "tipo": "Arco",
+    "nivel": 60,
+    "ilvl": 70,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "distancia"
     ]
   },
   "278669": {
@@ -2810,6 +2925,20 @@
     "ranuras": [
       "abalorio1",
       "abalorio2"
+    ]
+  },
+  "278957": {
+    "nombre": "Kyanon de Buriza-Do",
+    "calidad": 4,
+    "icono": "inv_bow_2h_skybornec60_b_01",
+    "slot": "A distancia",
+    "tipo": "Ballesta",
+    "nivel": 60,
+    "ilvl": 70,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "distancia"
     ]
   },
   "278962": {
