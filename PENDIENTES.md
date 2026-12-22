@@ -36,7 +36,7 @@ Los miércoles salen parches y hotfixes: se revisa **toda la web, las dos versio
   - Simulación de Midnight lleva el único `<main>` de la web y solo envuelve su panel: mejor un `<main>` en `MainLayout` para todas las páginas y quitar ese.
 - [ ] ⏸ *De momento no (Mishuko, 18-11)* · **Ampliar Mascotas** (2-4 h): mejor mascota para PvE, bestias raras por zona, tiempos de reaparición (lo preguntan en los comentarios de TikTok).
 
-- [ ] **BiS de Forever: falta la de raid** (raids el 9-12-2026: Cavernas del Túmulo, Cima Hyjal, Guarida de Onyxia) cuando abran las raids (M, con el editor local, botón «Objetos BiS»). Ya en Google (sin `noindex`, 18-11). Pedir indexación de `/forever/bis/` en Search Console tras publicar.
+- [x] 2026-12-22 · **BiS de Forever: la de raid** (hecha el 13-12, revisada el 22-12) (raids el 9-12-2026: Cavernas del Túmulo, Cima Hyjal, Guarida de Onyxia) cuando abran las raids (M, con el editor local, botón «Objetos BiS»). Ya en Google (sin `noindex`, 18-11). Pedir indexación de `/forever/bis/` en Search Console tras publicar.
 - [ ] **Bandas (Forever)**:  probar en el juego si el Pergamino de Agilidad se suma al elixir de agilidad (no sale en las reglas de Forever; si suma, añadirlo a la pestaña). Revisar precios de `forever-bandas.json` en la revisión semanal y añadir el Frasco de agresividad natural cuando haya receta. BiS ya está alineada con Bandas (9-12): el Pergamino de Agilidad IV se quitó de BiS hasta comprobar si se suma.
 - [ ] **BiS de Forever: imagen central** (M pasa la imagen de los Hunters; C la pone en `imagen` de `forever-bis-equipo.json`). Hoy: emblema provisional.
 

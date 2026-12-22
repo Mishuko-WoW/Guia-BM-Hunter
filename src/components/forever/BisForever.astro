@@ -58,10 +58,10 @@ const raid = equipo.fases.raid;
 const fichas: Record<string, { porque: string; opciones: Omit<SimOp, "dps">[] }> = fase1.ranuras;
 const objetosRaid = fase1.objetos as Record<string, SimObj>;
 const SO = (id: number, banda = false) => (banda ? objetosRaid[id] : undefined) ?? S.objetos[id];
-const referencia = 'Hombreras y botas de Tier 1 para ganar un 1 % de velocidad de ataque y de lanzamiento. El equipo base suma un 8,1 % de golpe.';
+const referencia = 'Hombreras y botas de Tier 1 para ganar un 1 % de velocidad de ataque y de lanzamiento. El equipo base suma un 8,4 % de golpe.';
 const etiquetaRaid = (id: number) => [18371, 11832].includes(id) ? 'Peleas largas / Maná' : id === 278473 ? 'Dragonantes' : [280893, 280895].includes(id) ? 'Bestias' : 'Alternativa';
 const varianteRaid: SimVar = {
-  presupuesto: 'max', rep: null, dps: 0, golpe: '8.1', sim: fase1.fuente,
+  presupuesto: 'max', rep: null, dps: 0, golpe: '8.4', sim: fase1.fuente,
   ranuras: Object.fromEntries(Object.entries(raid.ranuras).flatMap(([k, o]) => o && fichas[k] ? [[k, o.id]] : [])),
   opciones: Object.fromEntries(Object.entries(fichas).map(([k, f]) => [k, f.opciones.map(a => ({ ...a, dps: 0 }))])),
   conjuntos: [], largo: null,
@@ -191,7 +191,7 @@ const INDICE = [
       <div class="bf-fase-panel" data-bf-panel={v.id} hidden={v.id !== defecto} data-dps={v.dps} data-etiqueta={v.etiqueta}>
         {v.banda && <section>
           <h3>BiS de raid · Fase 1 · Combates cortos</h3>
-          <p class="lv-demo gn-aviso"><b>Demosaurio.</b> No rompas el conjunto de dos piezas de demosaurio (guantes y leotardos, 2 % de golpe) hasta que lleves las grebas de acechador salvaje (1,1 %) junto con el Cortador Faucenegra (1,5 %) o el anillo de correpenumbras (1,5 %). Comprueba que sigues en el 8 % de golpe al cambiar las piezas.</p>
+          <p class="lv-demo gn-aviso"><b>Demosaurio.</b> No rompas el conjunto de dos piezas de demosaurio (guantes y leotardos, 2 % de golpe) hasta que lleves las grebas de acechador salvaje (1,1 %) junto con el Cortador Faucenegra (1,5 %) o el anillo de correpenumbras (1,5 %). Comprueba que sigues en el 8 % de golpe al cambiar las piezas: con la lista completa llegas al 8,4 %.</p>
           <p class="lv-demo gn-aviso"><span class="gn-tag is-new">Peleas largas / Maná</span> Tras el nerfeo de la banda y la <a href="/forever/#bp">mejora del botín</a>, los combates son más cortos y dominan los abalorios de daño explosivo. Si en una pelea larga te quedas sin maná (OOM), cambia ambos por el Talismán de lectura mental y Ráfaga de conocimiento para regenerar maná y reducir el gasto.</p>
         </section>}
         <div class="bf-resumen">

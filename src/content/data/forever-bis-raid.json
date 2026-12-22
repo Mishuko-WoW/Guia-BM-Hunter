@@ -1,6 +1,6 @@
 {
   "fuente": "https://www.wowhead.com/forever/es/guide/classes/hunter/beast-mastery/bis-gear",
-  "fecha": "2026-12-18",
+  "fecha": "2026-12-22",
   "ranuras": {
     "cabeza": {
       "porque": "Este yelmo de Peletería rinde aproximadamente un 1 % más de DPS que el casco de Tier 1 en combates generales.",
@@ -16,11 +16,11 @@
       ]
     },
     "cuello": {
-      "porque": "El colgante de Onyxia aporta un 1 % de golpe.",
+      "porque": "Aporta 36 de poder de ataque y un 1 % de crítico. Pierdes el 1 % de golpe del colgante de Onyxia, pero sales ganando daño.",
       "opciones": [
         {
-          "id": 278271,
-          "nota": "Si te sobra un 1 % de golpe, cámbialo por 36 de poder de ataque y un 1 % de crítico."
+          "id": 18404,
+          "nota": "Si te falta golpe, su 1 % te viene bien. También da un 1 % de crítico y 7 de agilidad."
         },
         {
           "id": 278298,
@@ -50,19 +50,19 @@
       ]
     },
     "espalda": {
-      "porque": "Aporta 23 de agilidad y 10 de poder de ataque.",
+      "porque": "Su 1,3 % de golpe te mantiene por encima del 8 % con el cuello y el anillo de esta lista. Suma 18 de agilidad.",
       "opciones": [
         {
+          "id": 278259,
+          "nota": "Rinde casi igual, con 23 de agilidad y 10 de poder de ataque, pero te quedas en un 7,1 % de golpe."
+        },
+        {
           "id": 278215,
-          "nota": "Primera alternativa si aún no tienes la capa de comandante fantasma."
+          "nota": "Otra capa de banda si te cae antes que las dos primeras."
         },
         {
           "id": 13340,
           "nota": "Úsalo mientras consigues una de las capas de banda."
-        },
-        {
-          "id": 278962,
-          "nota": "Recupera un 1,3 % de golpe si te falta al cambiar de arma."
         }
       ]
     },
@@ -80,7 +80,7 @@
       ]
     },
     "munecas": {
-      "porque": "Usa estos brazales en combates generales.",
+      "porque": "Aportan un 1 % de golpe y 19 de agilidad. Úsalos en combates generales.",
       "opciones": [
         {
           "id": 278473,
@@ -193,11 +193,11 @@
       ]
     },
     "anillo1": {
-      "porque": "Mantén fijo el anillo de Don Julio. Su 1 % de golpe te permite alcanzar el 8,1 %.",
+      "porque": "Aporta 38 de poder de ataque y un 1 % de crítico. En zonas embrujadas suma otros 12 de poder de ataque.",
       "opciones": [
         {
-          "id": 278433,
-          "nota": "Solo si recuperas el 1 % de golpe en otra ranura."
+          "id": 19325,
+          "nota": "Si te falta golpe, su 1 % te viene bien. También da un 1 % de crítico y 14 de poder de ataque."
         },
         {
           "id": 272408,
@@ -214,7 +214,7 @@
       "opciones": [
         {
           "id": 272408,
-          "nota": "Hace buena pareja con Don Julio hasta que caiga el de banda."
+          "nota": "Aporta un 1 % de golpe hasta que caiga el de banda."
         },
         {
           "id": 13098,
@@ -420,7 +420,8 @@
       "origen": "Profundidades de Roca Negra · Emperador Dagran Thaurissan",
       "stats": [
         "15 Agility",
-        "6 Intellect"
+        "6 Intellect",
+        "chance to hit by 1.0%"
       ]
     },
     "22232": {
@@ -606,7 +607,11 @@
     },
     "278298": {
       "origen": "Cima Hyjal",
-      "stats": []
+      "stats": [
+        "13 Agility",
+        "critical strike by 0.5%",
+        "chance to hit by 1.0%"
+      ]
     },
     "278308": {
       "origen": "Botín de banda · Fase 1",
@@ -624,8 +629,11 @@
       ]
     },
     "278433": {
-      "origen": "Cima Hyjal",
-      "stats": []
+      "origen": "Cima Hyjal · Gharalis el Abisal",
+      "stats": [
+        "+38 Attack Power",
+        "critical strike by 1%"
+      ]
     },
     "278435": {
       "origen": "Cima Hyjal · Gharalis el Abisal",
@@ -658,11 +666,18 @@
     },
     "278499": {
       "origen": "Cima Hyjal",
-      "stats": []
+      "stats": [
+        "19 Agility",
+        "11 Intellect",
+        "chance to hit by 1.0%"
+      ]
     },
     "278502": {
       "origen": "Cima Hyjal",
-      "stats": []
+      "stats": [
+        "15 Agility",
+        "chance to hit by 1.0%"
+      ]
     },
     "278614": {
       "origen": "Cavernas del Túmulo · Amethrax",

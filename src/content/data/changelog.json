@@ -1,10 +1,25 @@
 [
   {
+    "fecha": "2026-12-22",
+    "ancla": "bf-raid",
+    "version": "forever",
+    "pestana": "bis",
+    "texto": "Nuevo cuello, anillo y capa en el",
+    "enlace": "BiS de raid · Fase 1"
+  },
+  {
+    "fecha": "2026-12-22",
+    "version": "forever",
+    "pestana": "mecanicas",
+    "texto": "Avisos de raids y hotfixes puestos al día en",
+    "enlace": "General"
+  },
+  {
     "fecha": "2026-12-18",
     "ancla": "bf-raid",
     "version": "forever",
     "pestana": "bis",
-    "texto": "8,1 % de golpe y nuevas alternativas en el",
+    "texto": "Nuevas alternativas en el",
     "enlace": "BiS de raid · Fase 1"
   },
   {
