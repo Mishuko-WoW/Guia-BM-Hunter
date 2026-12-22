@@ -14,6 +14,7 @@ Los miércoles salen parches y hotfixes: se revisa **toda la web, las dos versio
 - BiS: cambiar solo si la mayoría de guías apunta claramente a otro objeto.
 - Lo hace la tarea programada «Revisión semanal de la guía» (miércoles 10:00): aplica los cambios en local, hace el build y deja el resumen y las entradas de `changelog.json` propuestas. **Sin commit**: Mishuko revisa en local y da el visto bueno.
 - [x] 2026-11-26 · Primera revisión: cinturón pre-raid de Forever y hotfix de halcones (25-11). Midnight sin cambios.
+- Talentos de Forever: mirar a mano (navegador) la build de Wowhead; el vigilante diario no puede leerla (403) y sí vigila MythicSim torreta, TimeSaver, Forever Guide Hub, ConquestCapped, Icy Veins y Method.
 - En cada revisión: `node scripts/gen-forever-bis-sims.mjs` (BiS pre-raid simulado) y `node scripts/gen-forever-mascotas.mjs` (Petopia); si cambia un hotfix del Cazador, el blue post (`parche` de `forever-general.json`).
 - [x] 2026-12-06 · Nerfeo del 4-12 (blue post), BiS simulado con selectores, Stats, Lluvia y mascotas.
 - [x] 2026-12-09 · Hotfix del 8-12 (mascotas −20 % de daño, golpe del cazador, +25 % de vida; arreglo de halcones): blue post.

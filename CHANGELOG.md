@@ -13,6 +13,7 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 - Referencia: MythicSim, Hunter BM torreta (`mythicsim.com/wow-forever/bis/hunter-turret`, sim del 22-12). Cuello 18404 → 278271, anillo 1 19325 → 278433, espalda 278259 → 278962; las anteriores quedan de alternativa. Golpe del equipo: 8,4 % (antes 9,1 %; el 8,1 % publicado no contaba el 1 % de los brazales de parentesco, sin estadísticas en `forever-bis-raid.json`). Completadas las estadísticas de 278499, 278298, 278502 y 22207.
 - Arma a distancia sin cambios (Kyanon de Buriza-Do) por decisión de Mishuko, aunque MythicSim pone otro arco. La guía es siempre de Hunter BM torreta.
+- Entradas públicas del BiS simplificadas a «Cambios en el BiS de raid» (norma nueva en `CLAUDE.md`). El vigilante diario de Discord (fuera del repo) revisa ahora también talentos y BiS de raid; ver `PENDIENTES.md`.
 - Textos desfasados: franja de cabecera al hotfix del 14-12, FAQ «¿Hay ya BiS de raid?», avisos de General y Talentos (las raids ya están abiertas) y fuera la cita de Wowhead en el blue post. Quitado el «8,1 % de golpe» de la entrada pública del 18-12.
 - Archivos: `forever-bis-equipo.json`, `forever-bis-raid.json`, `forever-bis.json`, `forever-general.json`, `faq-forever.json`, `forever-talentos-guia.json`, `BisForever.astro`, `Header.astro`, `changelog.json`, `PENDIENTES.md`.
 
