@@ -34,7 +34,7 @@
   "estadisticas": [
     {
       "pregunta": "¿Cuánto golpe necesita un Cazador en WoW Forever?",
-      "respuesta": "Un **8 %** contra jefes de raid. Con el BiS **pre-raid** de esta guía llegas al **7 %** (6,6 % en la versión barata): las simulaciones prefieren quedarse a un 1 % antes que cambiar agilidad o crítico por golpe. Lo más importante son las dos piezas de **demosaurio** de Peletería, que juntas dan un +2 %."
+      "respuesta": "Un **8 %** contra jefes de raid. Con el BiS **pre-raid** de esta guía llegas al **7 %** (6,6 % en la versión barata): las simulaciones prefieren quedarse a un 1 % antes que cambiar agilidad o crítico por golpe. Lo más importante son las dos piezas de **demosaurio** de Peletería, que juntas dan un +2 %. Con el **BiS de raid** ya sumas un **8,4 %**."
     },
     {
       "pregunta": "¿Cuál es la prioridad de estadísticas del Hunter BM en WoW Forever?",
@@ -140,7 +140,7 @@
     },
     {
       "pregunta": "¿Las pociones comparten tiempo de reutilización en WoW Forever?",
-      "respuesta": "Sí: **todas las pociones comparten 2 minutos**. Las runas, piedras de salud y gemas de maná tienen otros 2 min aparte, y los explosivos 1 min. Por eso el Cazador usa la poción de frenesí en el pull y saca el maná de la runa."
+      "respuesta": "Sí: **todas las pociones comparten 2 minutos**. Las runas, piedras de salud y gemas de maná tienen otros 2 min aparte, y los explosivos 1 min. Por eso el Cazador usa la poción de frenesí en el pull y, en jefes largos, alterna después **poción de maná y runa**, cada una con su propia espera."
     }
   ]
 }

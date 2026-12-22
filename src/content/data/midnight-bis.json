@@ -370,7 +370,7 @@
     "icono": "inv_12_profession_jewelcrafting_epic_gem_cut_green"
   },
   "abalorios": {
-    "nota": "Rankings orientativos basados en simulaciones de alto nivel. [Simúlate siempre en Raidbots](https://www.raidbots.com/simbot) antes de decidir. Si nunca has simulado, mira la [sección de Coaching](/midnight/coaching/).",
+    "nota": "Rankings orientativos basados en simulaciones de alto nivel. [Simúlate siempre en Raidbots](https://www.raidbots.com/simbot) antes de decidir. Si nunca has simulado, mira la [sección de Simulación](/midnight/simulacion/).",
     "tiers": [
       {
         "tier": "S",

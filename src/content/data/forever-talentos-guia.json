@@ -71,8 +71,8 @@
         },
         {
           "hechizo": "Picaduras mejoradas",
-          "titulo": "Picaduras mejoradas y Disparo Arcano mejorado",
-          "texto": "Pequeñas mejoras para tus aguijones y tu [[Tiro Arcano]]."
+          "titulo": "Picaduras mejoradas y Matanza rápida",
+          "texto": "Mejoran tus aguijones y bajan [[Fuego rápido]] de 5 a **3 minutos**."
         }
       ]
     }
@@ -83,11 +83,11 @@
       "cuando": "Si tu mascota muere a menudo y tienes que revivirla en combate."
     },
     {
-      "cambio": "[[Matanza rápida]] + 5/5 [[Disparos mortales]] en vez de [[Aura de disparo certero]] y [[Disparo Arcano mejorado]]",
+      "cambio": "5/5 [[Disparos mortales]] en vez de [[Aura de disparo certero]]",
       "cuando": "Si en tu banda ya hay un Cazador de Puntería que pone el aura."
     },
     {
-      "cambio": "5/5 [[Eficacia]]",
+      "cambio": "5/5 [[Eficacia]] en vez de [[Picaduras mejoradas]] y [[Matanza rápida]]",
       "cuando": "Si te quedas sin maná en combates largos (más de 2-3 minutos) sin poder beber."
     },
     {
@@ -99,5 +99,5 @@
       "cuando": "No hace falta en raid; útil para moverte más rápido con [[Aspecto del guepardo]] en el mundo."
     }
   ],
-  "aviso": "**Revisada tras el nerfeo del 4 de diciembre:** la build 31/20/0 no cambia y sigue siendo la que más daño hace en las simulaciones. Si algo cambia con las raids, lo verás aquí."
+  "aviso": "**Revisada el 22 de diciembre:** la build sigue siendo 31/20/0, pero 2 puntos cambian de sitio: salen de [[Disparo Arcano mejorado]] y van a [[Matanza rápida]]. El primero no acorta la espera que [[Tiro Arcano]] comparte con [[Invocar halcón]]; el segundo te da [[Fuego rápido]] cada 3 minutos. Si algo cambia con las raids, lo verás aquí."
 }

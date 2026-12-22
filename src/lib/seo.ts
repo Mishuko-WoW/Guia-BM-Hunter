@@ -85,7 +85,7 @@ export const SEO: Record<GuideRealm, Record<string, Meta>> = {
     },
     estadisticas: {
       title: 'Stats Hunter BM WoW Forever: golpe al 8 % y prioridad',
-      description: 'Prioridad de estadísticas del Cazador de Bestias (Hunter BM) en WoW Forever: daño de arma, golpe al 8 % con el pre-raid, agilidad y crítico.',
+      description: 'Prioridad de estadísticas del Cazador de Bestias (Hunter BM) en WoW Forever: daño de arma, golpe al 8 %, agilidad y crítico.',
       h1sub: 'Estadísticas del Cazador de Bestias en WoW Forever',
     },
     rotacion: {

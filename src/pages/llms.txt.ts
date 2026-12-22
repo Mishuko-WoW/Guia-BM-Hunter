@@ -32,7 +32,7 @@ export function GET() {
   const texto = [
     '# Guía Hunter BM',
     '',
-    '> Guía en español del Hunter BM (Cazador de Bestias o Maestro de bestias) de World of Warcraft, escrita por Mishuko, jugador de la clase. Cubre WoW Forever (talentos 31/20/0, rotación, mascotas, BiS pre-raid, macros y leveling 1-60) y WoW Midnight Temporada 2 (Pack Leader y Dark Ranger: talentos, rotación, opener, estadísticas y BiS).',
+    '> Guía en español del Hunter BM (Cazador de Bestias o Maestro de bestias) de World of Warcraft, escrita por Mishuko, jugador de la clase. Cubre WoW Forever (talentos 31/20/0, rotación, mascotas, BiS de raid y pre-raid, macros y leveling 1-60) y WoW Midnight Temporada 2 (Pack Leader y Dark Ranger: talentos, rotación, opener, estadísticas y BiS).',
     '',
     'Cada pestaña de la guía es una página propia. La fecha de la última revisión de cada página aparece al final de la misma.',
     '',

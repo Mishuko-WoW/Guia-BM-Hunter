@@ -6,8 +6,8 @@
       "texto": "hasta el 8 %: lo primero"
     },
     {
-      "valor": "7 %",
-      "texto": "con el BiS pre-raid"
+      "valor": "8,4 %",
+      "texto": "con el BiS de raid (7 % pre-raid)"
     },
     {
       "valor": "Agilidad",
@@ -98,7 +98,7 @@
         "golpe": 1
       }
     ],
-    "nota": "Las dos piezas de **demosaurio** no dan golpe por separado: el **+2 %** es la bonificación de llevar las dos. El golpe del arma cuerpo a cuerpo también cuenta para tus disparos. Con el 8 % completo (por ejemplo, con el [Anillo élfico deslustrado](https://www.wowhead.com/forever/es/item=18500) en lugar de otra pieza) ganarías muy poco."
+    "nota": "**¿Ya vas de raid?** El [BiS de raid](/forever/bis/#bf-raid) completo suma un **8,4 %**, así que pasas del tope. Mientras cambias piezas, comprueba que no bajas del 8 %. Las dos piezas de **demosaurio** no dan golpe por separado: el **+2 %** es la bonificación de llevar las dos. El golpe del arma cuerpo a cuerpo también cuenta para tus disparos. Con el 8 % completo (por ejemplo, con el [Anillo élfico deslustrado](https://www.wowhead.com/forever/es/item=18500) en lugar de otra pieza) ganarías muy poco."
   },
   "fases": {
     "leveling": [

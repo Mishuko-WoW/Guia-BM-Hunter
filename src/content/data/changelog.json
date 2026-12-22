@@ -1,6 +1,26 @@
 [
   {
     "fecha": "2026-12-22",
+    "version": "forever",
+    "pestana": "talentos",
+    "texto": "Cambios en la",
+    "enlace": "build de raid"
+  },
+  {
+    "fecha": "2026-12-22",
+    "version": "forever",
+    "pestana": "estadisticas",
+    "texto": "Actualización de",
+    "enlace": "Stats"
+  },
+  {
+    "fecha": "2026-12-22",
+    "pestana": "rotacion",
+    "texto": "Cambios en la rotación de AoE y M+ en",
+    "enlace": "Rotación y Opener"
+  },
+  {
+    "fecha": "2026-12-22",
     "ancla": "bf-raid",
     "version": "forever",
     "pestana": "bis",

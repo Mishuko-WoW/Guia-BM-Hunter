@@ -22,7 +22,7 @@ bloques:
           - texto: "[[Disparo con púas]] al objetivo prioritario si vas a alcanzar las 2 cargas."
           - texto: "[[Cólera de las bestias]] a cooldown."
           - texto: "[[Paliza salvaje]] a cooldown."
-          - texto: "[[Matar]] — con [[Aliado de la naturaleza]] activo."
+          - texto: "[[Matar]] a cooldown, sin esperar a [[Aliado de la naturaleza]]."
           - texto: "[[Disparo de cobra]] — si tienes 4 stacks de [[Colmillo de cobra]] y Tajo de bestia activo."
           - texto: "[[Disparo con púas]] a cooldown."
           - texto: "[[Disparo de cobra]] — como relleno de Enfoque si ninguna habilidad prioritaria está disponible."

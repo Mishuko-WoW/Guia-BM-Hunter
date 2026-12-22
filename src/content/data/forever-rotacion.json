@@ -145,7 +145,7 @@
     {
       "hechizo": "Fuego rápido",
       "datos": [["Duración", "15 s"], ["Reutilización", "5 min"], ["Efecto", "+40% velocidad de ataque"]],
-      "texto": "Normalmente **una vez por combate** (3 min con el talento [[Matanza rápida]]). Úsala junto a [[Ira de bestias]], tu racial y tus abalorios de uso para concentrar todo el daño en la misma ventana."
+      "texto": "Se recarga en **3 min** con [[Matanza rápida]], que ya va en la build: en jefes largos te da para más de una. Úsala junto a [[Ira de bestias]], tu racial y tus abalorios de uso para concentrar todo el daño en la misma ventana."
     }
   ],
   "juntar": [

@@ -9,14 +9,14 @@ const { version = 'midnight' } = Astro.props;
 const TEXTOS = {
   midnight: {
     contexto: null,
-    consiste: 'Te ofrezco ayuda directa y personalizada para mejorar tu Hunter Beast Mastery en Midnight. Cada sesion esta adaptada a tu nivel actual y objetivos.',
+    consiste: 'Te ofrezco ayuda directa y personalizada para mejorar tu Hunter Beast Mastery en Midnight. Cada sesión está adaptada a tu nivel actual y objetivos.',
     incluye: [
-      'Analisis detallado de tus logs (Warcraft Logs)',
-      'Revision de tus simulaciones en Raidbots',
-      'Correccion de opener, rotacion y prioridades',
-      'Optimizacion de talentos por raid / boss / Mythic+',
-      'Consejos especificos sobre equipo, mascotas y consumibles',
-      'Resolucion de errores comunes y malos habitos',
+      'Análisis detallado de tus logs (Warcraft Logs)',
+      'Revisión de tus simulaciones en Raidbots',
+      'Corrección de opener, rotación y prioridades',
+      'Optimización de talentos por raid / boss / Mythic+',
+      'Consejos específicos sobre equipo, mascotas y consumibles',
+      'Resolución de errores comunes y malos hábitos',
       'Plan de mejora personalizado',
     ],
     individual: [
@@ -34,12 +34,12 @@ const TEXTOS = {
       'Revisión de vídeos Archon grabados (si los aportas)',
       'Plan progresivo adaptado a ti',
     ],
-    cierre: '¿Listo para topear aunque nuestra clase de pena?',
+    cierre: '¿Listo para topear aunque nuestra clase dé pena?',
     // Sin precios públicos: se consulta por Discord
     precios: null,
   },
   forever: {
-    contexto: 'Ahora aplico esa misma forma de trabajar a WoW Forever: la guía del Cazador de Bestias para Forever sigue el mismo método, basado en datos y probado en juego.',
+    contexto: 'Ahora aplico esa misma forma de trabajar a WoW Forever: la guía del Cazador de Bestias para Forever sigue el mismo método, basado en datos y probado en juego. Ya he completado la raid de las Cavernas del Túmulo (Barrow Deeps) con mi Hunter BM, así que lo que te enseño lo he jugado yo antes.',
     consiste: 'Te ofrezco ayuda directa y personalizada para mejorar tu Cazador de Bestias (Hunter BM) en WoW Forever, tanto si estás subiendo de nivel como si ya juegas mazmorras y banda a nivel 60. Cada sesión está adaptada a tu nivel actual y a tus objetivos.',
     incluye: [
       'Revisión de tu rotación: Tiro automático, Invocar halcón y gestión del maná',
@@ -81,15 +81,15 @@ const TEXTOS = {
 
     <header class="header">
       <h2 class="mk-h-intro" style="font-size:26px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-gold);margin-bottom:0.5rem">Coaching Personalizado para tu BM</h2>
-      <p style="font-size: 1.3rem; font-weight: 700; color: var(--text-primary);">Pasa de leer la guia a dominar tu Hunter de verdad.</p>
+      <p style="font-size: 1.3rem; font-weight: 700; color: var(--text-primary);">Pasa de leer la guía a dominar tu Hunter de verdad.</p>
     </header>
 
     <div class="coach-two-column">
       <section class="coach-card accent-gold">
         <div class="coach-tag gold">Importante</div>
-        <h2>La guia siempre sera 100% gratuita</h2>
+        <h2>La guía siempre será 100 % gratuita</h2>
         <p>
-          Toda la informacion (rotaciones, talentos, simulacion, analisis de logs, etc.) seguira siendo publica y gratuita para cualquiera que quiera aprender.
+          Toda la información (rotaciones, talentos, simulación, análisis de logs, etc.) seguirá siendo pública y gratuita para cualquiera que quiera aprender.
           El coaching es solo para quienes quieren <strong>ayuda personalizada</strong> para aplicar todo ese conocimiento en su propio personaje.
         </p>
       </section>
@@ -97,7 +97,7 @@ const TEXTOS = {
       <section class="coach-card">
         <h2>¿Quién soy yo para enseñarte a jugar y por qué creé esta guía?</h2>
         <p style="font-size: 1.08rem; line-height: 1.75;">
-          Soy un jugador de Hunter Beast Mastery obsesionado con los datos y métricas, de esos que despues de raid pasan horas mirando y analizando logs para mejorar mi rendimiento la semana que viene. Tras raidear mítico en <strong>The War Within</strong> manteniendo parses altos de forma consistente, empecé creando guías internas para mis compañeros de guild.
+          Soy un jugador de Hunter Beast Mastery obsesionado con los datos y métricas, de esos que después de raid pasan horas mirando y analizando logs para mejorar mi rendimiento la semana que viene. Tras raidear mítico en <strong>The War Within</strong> manteniendo parses altos de forma consistente, empecé creando guías internas para mis compañeros de guild.
         </p>
         <br>
         <p>
@@ -112,12 +112,12 @@ const TEXTOS = {
     </div>
 
     <section class="coach-card">
-      <h2>En que consiste el coaching?</h2>
+      <h2>¿En qué consiste el coaching?</h2>
       <p>{TEXTOS.consiste}</p>
 
       <div class="coach-grid even">
         <div>
-          <h3>Que incluye una sesion tipica:</h3>
+          <h3>Qué incluye una sesión típica:</h3>
           <ul class="coach-bullets">
             {TEXTOS.incluye.map((t) => <li>{t}</li>)}
           </ul>
@@ -125,7 +125,7 @@ const TEXTOS = {
         <div>
           <div class="coach-showcase">
             <img class="coach-showcase-image" src="https://i.imgur.com/urm8f5M.png" alt="Ejemplo de análisis de logs de Warcraft Logs de un Hunter BM en el coaching" role="button" tabindex="0" aria-label="Abrir imagen en grande" />
-            <div class="coach-caption">Ejemplo de revision detallada de logs y simulaciones</div>
+            <div class="coach-caption">Ejemplo de revisión detallada de logs y simulaciones</div>
           </div>
         </div>
       </div>

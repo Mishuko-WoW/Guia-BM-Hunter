@@ -9,6 +9,13 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 ---
 
+## 2026-12-22 — Talentos de Forever, rotación AoE de Midnight y repaso de textos
+
+- Forever: 2 puntos de Disparo Arcano mejorado (`mm-2-1`) a Matanza rápida (`mm-2-0`): misma build que MythicSim, Wowhead, TimeSaver y Forever Guide Hub. Textos de Talentos (clave, flexibles y aviso) y Fuego rápido en Rotación.
+- Forever: Stats, FAQ, resumen, portada, `llms.txt` y enlaces mencionan también el BiS de raid (8,4 % de golpe); fuera lo de los precios de Bandas; FAQ de pociones con maná y runa.
+- Midnight: en AoE/M+, Matar a cooldown sin esperar a Aliado de la naturaleza (`rotacion/pl.md`). BiS: «si nunca has simulado» enlaza a Simulación.
+- Coaching: tildes y signos en las dos versiones; en Forever, mención a la raid de las Cavernas del Túmulo completada.
+
 ## 2026-12-22 — Forever · BiS de raid: cuello, anillo y capa
 
 - Referencia: MythicSim, Hunter BM torreta (`mythicsim.com/wow-forever/bis/hunter-turret`, sim del 22-12). Cuello 18404 → 278271, anillo 1 19325 → 278433, espalda 278259 → 278962; las anteriores quedan de alternativa. Golpe del equipo: 8,4 % (antes 9,1 %; el 8,1 % publicado no contaba el 1 % de los brazales de parentesco, sin estadísticas en `forever-bis-raid.json`). Completadas las estadísticas de 278499, 278298, 278502 y 22207.

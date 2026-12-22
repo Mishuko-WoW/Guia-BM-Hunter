@@ -45,7 +45,7 @@
   },
   "forever": {
     "bandas": [
-      { "tab": "bis", "texto": "El equipo pre-raid simulado para entrar con buen pie." },
+      { "tab": "bis", "texto": "El equipo de raid y el pre-raid, pieza a pieza." },
       { "tab": "rotacion", "texto": "Cómo encajar la poción de frenesí con Ira de bestias en el pull." },
       { "tab": "estadisticas", "texto": "Por qué la agilidad y el golpe mandan en tu equipo." }
     ],
