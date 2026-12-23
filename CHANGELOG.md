@@ -16,6 +16,7 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 - «Carrerilla» → «Diligencia» en la guía (nombre del cliente de España): `spells.json`, Mascotas, Leveling y su generador.
 - Miniatura del vídeo de cada jefe en 1280×720 (`maxresdefault` en vez de `hqdefault`, que se veía pixelada); si el vídeo no la tiene, usa la pequeña. `JefeForever.astro`.
 - Bandas: botones de raid con imagen de la raid (sin jefes, salvo Onyxia), color, efecto y número de jugadores (`jugadores`, `pronto`; fondos con `scripts/botones-raids.mjs`); botón de volver a la raid con su imagen y caras a la vista en anterior/siguiente (`focoNav`). Chillhowl pasa a **Aullido Gélido** (la ruta no cambia).
+- Portada de Bandas: las tarjetas tras la puerta sellada dejan de salir oscurecidas y, en el móvil, el efecto de señalar ya no se queda pegado al dejar el dedo encima (`@media (hover: hover)`).
 - Repaso antes de publicar: resumen de Bandas al día, «Lluvia» en vez de «Salva» en el Pozo e `informes/` en `.gitignore` (analítica privada y muestras de vídeo).
 
 ## 2026-12-22 — Bandas jefe a jefe y pestaña Consumibles (Forever)
