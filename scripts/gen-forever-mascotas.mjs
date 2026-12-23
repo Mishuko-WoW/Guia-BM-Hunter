@@ -42,8 +42,8 @@ const HABILIDADES = {
   // comunes (se aprenden domesticando)
   bite: { nombre: 'Mordedura', icono: 'ability_druid_ferociousbite', desc: 'Muerde al enemigo. Ataque principal de casi todas las familias.' },
   claw: { nombre: 'Zarpa', icono: 'ability_druid_rake', desc: 'Araña al enemigo. Ataque principal de las familias sin Mordedura y de otras.' },
-  // Wowhead es la llama "Diligencia"; en el juego sale "Carrerilla" (confirmado por Mishuko, 2026-11-13)
-  dash: { nombre: 'Carrerilla', icono: 'ability_druid_dash', desc: 'Un 40% más de velocidad de movimiento durante 15 s.' },
+  // Diligencia en el cliente de España; Carrerilla en el de Latinoamérica (la guía va en español de España)
+  dash: { nombre: 'Diligencia', icono: 'ability_druid_dash', desc: 'Un 40% más de velocidad de movimiento durante 15 s.' },
   dive: { nombre: 'Lanzada', icono: 'spell_shadow_burningspirit', desc: 'Un 40% más de velocidad de movimiento durante 15 s (la versión de las que vuelan).' },
   cower: { nombre: 'Pavor', icono: 'ability_druid_cower', desc: 'Reduce la amenaza que genera tu mascota.' },
 };

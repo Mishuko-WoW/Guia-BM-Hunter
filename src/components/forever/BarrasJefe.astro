@@ -1,0 +1,9 @@
+---
+// Valor de 1 a 5 en barras (fichas de jefes). Sin valor = barras vacías.
+interface Props { valor?: number; etiqueta: string }
+const { valor = 0, etiqueta } = Astro.props;
+---
+
+<span class="jf-barras" role="img" aria-label={`${etiqueta}: ${valor ? `${valor} de 5` : 'por valorar'}`}>
+  {[1, 2, 3, 4, 5].map((n) => <i class:list={{ on: n <= valor }} />)}
+</span>

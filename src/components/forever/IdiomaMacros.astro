@@ -1,0 +1,12 @@
+---
+// Selector del idioma del juego para las macros (pestaña Macros de las dos versiones y fichas de jefes). Lo mueve MacrosGuion.astro.
+interface Props { ingles?: boolean }
+const { ingles = true } = Astro.props;
+const IDIOMAS = [['es', 'España'], ['mx', 'Latinoamérica'], ...(ingles ? [['en', 'Inglés']] : [])];
+---
+
+<div class="toggle-wrap combat-switch" role="group" aria-label="Idioma de tu juego">
+  {IDIOMAS.map(([id, texto], i) => (
+    <button type="button" class:list={['toggle-btn', { active: i === 0 }]} data-mf-idioma={id} aria-pressed={i === 0 ? 'true' : 'false'}>{texto}</button>
+  ))}
+</div>

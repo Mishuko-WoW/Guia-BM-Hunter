@@ -38,7 +38,9 @@ Los miércoles salen parches y hotfixes: se revisa **toda la web, las dos versio
 - [ ] ⏸ *De momento no (Mishuko, 18-11)* · **Ampliar Mascotas** (2-4 h): mejor mascota para PvE, bestias raras por zona, tiempos de reaparición (lo preguntan en los comentarios de TikTok).
 
 - [x] 2026-12-22 · **BiS de Forever: la de raid** (hecha el 13-12, revisada el 22-12) (raids el 9-12-2026: Cavernas del Túmulo, Cima Hyjal, Guarida de Onyxia) cuando abran las raids (M, con el editor local, botón «Objetos BiS»). Ya en Google (sin `noindex`, 18-11). Pedir indexación de `/forever/bis/` en Search Console tras publicar.
-- [ ] **Bandas (Forever)**:  probar en el juego si el Pergamino de Agilidad se suma al elixir de agilidad (no sale en las reglas de Forever; si suma, añadirlo a la pestaña). Revisar precios de `forever-bandas.json` en la revisión semanal y añadir el Frasco de agresividad natural cuando haya receta. BiS ya está alineada con Bandas (9-12): el Pergamino de Agilidad IV se quitó de BiS hasta comprobar si se suma.
+- [ ] **Bandas jefe a jefe (Forever)**: Mishuko explica cada jefe y se rellena su ficha en `forever-jefes.json` (empezando por Aullido Gélido); al acabarla, `listo: true`. Terminados los 8 primeros (23-12); solo queda Umbrinoth, en construcción. Estado y pasos en `docs/jefes-de-banda.md`.
+- [ ] **Bandas**: confirmar en el juego los nombres en español (Ravus y Darlissa, Del’lynar, Sonya, Umbrinoth) (la ruta sale del id y no cambia); cambiar fotos por capturas propias; añadir los vídeos.
+- [ ] **Consumibles (Forever)**:  probar en el juego si el Pergamino de Agilidad se suma al elixir de agilidad (no sale en las reglas de Forever; si suma, añadirlo a la pestaña). Revisar `forever-consumibles.json` en la revisión semanal y añadir el Frasco de agresividad natural cuando haya receta. BiS ya está alineada con Consumibles (9-12): el Pergamino de Agilidad IV se quitó de BiS hasta comprobar si se suma.
 - [ ] **BiS de Forever: imagen central** (M pasa la imagen de los Hunters; C la pone en `imagen` de `forever-bis-equipo.json`). Hoy: emblema provisional.
 
 ## 2b. Vigilancia de cambios de Forever (desde 21-11-2026)

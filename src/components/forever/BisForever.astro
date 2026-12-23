@@ -135,7 +135,7 @@ const variantes = Object.entries({ ...S.variantes, raid: varianteRaid } as Recor
   });
   return { id, banda, ...v, etiqueta: banda ? "BiS de raid · Fase 1" : ETIQUETA_VAR[id] ?? id, ranuras, usadas: ranuras.filter((r) => r.id !== 'secundaria') };
 });
-const defecto = S.porDefecto;
+const defecto = 'raid'; // la página abre en el BiS de raid (S.porDefecto = variante pre-raid)
 
 const imagen = (equipo as { imagen?: string | null }).imagen;
 const fechaSim = new Date(S.fecha + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
@@ -165,11 +165,11 @@ const INDICE = [
     <p class="lv-lead" set:html={md(data.equipoIntro)} />
 
     <div class="toggle-wrap bf-fases" role="group" aria-label="Fase del equipo">
-      <button type="button" class="toggle-btn bf-fase active" data-bf-fase="preraid" aria-pressed="true">{equipo.fases.preraid.boton}</button>
-      <button type="button" class="toggle-btn bf-fase" data-bf-fase="raid" aria-pressed="false">{raid.boton}</button>
+      <button type="button" class="toggle-btn bf-fase active" data-bf-fase="raid" aria-pressed="true">{raid.boton}</button>
+      <button type="button" class="toggle-btn bf-fase" data-bf-fase="preraid" aria-pressed="false">{equipo.fases.preraid.boton}</button>
     </div>
 
-    <div class="bf-filtros" data-bf-filtros>
+    <div class="bf-filtros" data-bf-filtros hidden>
       <div class="bf-filtro">
         <span class="bf-filtro__t">Presupuesto</span>
         <div class="toggle-wrap" role="group" aria-label="Presupuesto">
@@ -413,8 +413,8 @@ const INDICE = [
     (() => {
       const raiz = document.getElementById('bf');
       if (!raiz) return;
-      const POR_DEFECTO = raiz.querySelector('[data-bf-panel]:not([hidden])')?.dataset.bfPanel || 'max-av';
-      const st = { fase: 'preraid', pres: 'max', rep: 'av' };
+      const POR_DEFECTO = raiz.querySelector('[data-bf-panel]:not([hidden])')?.dataset.bfPanel || 'raid';
+      const st = { fase: 'raid', pres: 'max', rep: 'av' };
       const leer = (id) => {
         if (id === 'raid') st.fase = 'raid';
         else if (id === 'barato') Object.assign(st, { fase: 'preraid', pres: 'barato' });

@@ -1,5 +1,32 @@
 [
   {
+    "fecha": "2026-12-23",
+    "version": "forever",
+    "pestana": "macros",
+    "texto": "Macros de mascota nuevas y botón para el cliente de Latinoamérica en",
+    "enlace": "Macros"
+  },
+  {
+    "fecha": "2026-12-23",
+    "pestana": "macros",
+    "texto": "Botón para el cliente de Latinoamérica en",
+    "enlace": "Macros"
+  },
+  {
+    "fecha": "2026-12-22",
+    "version": "forever",
+    "pestana": "bandas",
+    "texto": "Nueva sección: guía de las Cavernas del Túmulo jefe a jefe en",
+    "enlace": "Bandas"
+  },
+  {
+    "fecha": "2026-12-22",
+    "version": "forever",
+    "pestana": "consumibles",
+    "texto": "La antigua pestaña Bandas ahora se llama",
+    "enlace": "Consumibles"
+  },
+  {
     "fecha": "2026-12-22",
     "version": "forever",
     "pestana": "talentos",
@@ -52,16 +79,16 @@
   {
     "fecha": "2026-12-15",
     "version": "forever",
-    "pestana": "bandas",
+    "pestana": "consumibles",
     "texto": "Nuevos materiales de la poción de maná sublime en",
-    "enlace": "Bandas"
+    "enlace": "Consumibles"
   },
   {
     "fecha": "2026-12-10",
     "version": "forever",
-    "pestana": "bandas",
+    "pestana": "consumibles",
     "texto": "Maná y runas a CD para jefes largos, y guía de consumibles más clara en",
-    "enlace": "Bandas"
+    "enlace": "Consumibles"
   },
   {
     "fecha": "2026-12-09",
@@ -73,9 +100,9 @@
   {
     "fecha": "2026-12-08",
     "version": "forever",
-    "pestana": "bandas",
+    "pestana": "consumibles",
     "texto": "Nueva sección: qué consumibles se acumulan, cuándo usarlos y si sale a cuenta la versión barata, en",
-    "enlace": "Bandas"
+    "enlace": "Consumibles"
   },
   {
     "fecha": "2026-12-06",

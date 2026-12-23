@@ -708,7 +708,7 @@
     "type": "Habilidad de mascota (común)",
     "desc": "Araña al enemigo. Ataque principal de las familias sin Mordedura y de otras."
   },
-  "Carrerilla": {
+  "Diligencia": {
     "icon": "ability_druid_dash",
     "badge": "sp",
     "type": "Habilidad de mascota (común)",
@@ -803,5 +803,329 @@
     "badge": "sp",
     "type": "Orden de mascota",
     "desc": "Pone a la mascota en pasivo y la hace seguirte."
+  },
+  "Snowlder Toss": {
+    "icon": "inv_ammo_snowball",
+    "badge": "pr",
+    "type": "Habilidad de Aullido Gélido · 1,5 s de lanzamiento",
+    "desc": "Lanza una bola de nieve gigante al sitio donde está un jugador: 2.968 de daño de Escarcha a todos los que estén a 5 m, y los empuja."
+  },
+  "Stalagmite Upheaval": {
+    "icon": "spell_frost_iceshard",
+    "badge": "pr",
+    "type": "Habilidad de Aullido Gélido · Instantáneo",
+    "desc": "Una estalagmita sale bajo un jugador: 1.125 de daño de Escarcha a él y a todos los que estén a 5 m."
+  },
+  "Frigid Squall": {
+    "icon": "spell_shadow_soulleech_2",
+    "badge": "pr",
+    "type": "Habilidad de Aullido Gélido · Canalizado 10 s",
+    "desc": "Atrae hacia el jefe a toda la banda durante 10 s, mientras cae una ventisca que hace 531 de daño de Escarcha cada 2 s."
+  },
+  "Furious Smash": {
+    "icon": "ability_deathknight_pillaroffrost",
+    "badge": "pr",
+    "type": "Habilidad de Aullido Gélido · Al acabar la ventisca",
+    "desc": "Salta y golpea el suelo: 2.499 de daño de Escarcha a todos los que estén a menos de 20 m."
+  },
+  "Snowdrift": {
+    "icon": "spell_frost_chillingblast",
+    "badge": "pr",
+    "type": "Habilidad de Aullido Gélido · Zona en el suelo",
+    "desc": "El salto deja una zona grande de hielo que hace 1.250 de daño de Escarcha cada 2 s a quien esté encima."
+  },
+  "Chain Lightning": {
+    "icon": "spell_nature_chainlightning",
+    "badge": "pr",
+    "type": "Habilidad de Anciano Garranudo · 3 s de lanzamiento",
+    "desc": "Un rayo que hace unos 1.600 de daño de Naturaleza a un jugador y salta a los que estén a menos de 5 m, hasta 5 en total."
+  },
+  "Summon Totem": {
+    "icon": "spell_nature_strengthofearthtotem02",
+    "badge": "pr",
+    "type": "Habilidad de Anciano Garranudo · Cada 45 s, más o menos",
+    "desc": "Pone a su lado dos de sus cuatro tótems, al azar: fuego, viento, agua o tierra. Solo les hace daño lo que golpea a un único objetivo."
+  },
+  "Flame Nova": {
+    "icon": "spell_shaman_improvedfirenova",
+    "badge": "pr",
+    "type": "Habilidad de Anciano Garranudo · Tótem de fuego",
+    "desc": "Golpea a toda la banda cada 3 s con unos 500 de daño de Fuego, y cada golpe hace un 20 % más que el anterior."
+  },
+  "Furious Assault": {
+    "icon": "ability_skyreach_four_wind",
+    "badge": "pr",
+    "type": "Habilidad de Anciano Garranudo · Tótem de viento",
+    "desc": "Cada golpe del jefe le da un 10 % más de velocidad de ataque, y se acumula. Se le va cuando muere el tótem."
+  },
+  "Crushing Waters": {
+    "icon": "inv_elemental_primal_water",
+    "badge": "pr",
+    "type": "Habilidad de Anciano Garranudo · Tótem de agua",
+    "desc": "Encierra a un jugador en una burbuja: no puede hacer nada y recibe unos 500 de daño cada 1,5 s. Matar el tótem no lo libera, hay que romper la burbuja."
+  },
+  "Call of the Earth": {
+    "icon": "spell_nature_strengthofearthtotem02",
+    "badge": "pr",
+    "type": "Habilidad de Anciano Garranudo · Tótem de tierra",
+    "desc": "Salen 4 elementales y luego otro cada 5 s. Mueren todos en cuanto muere el tótem."
+  },
+  "Totemic Resurgence": {
+    "icon": "ability_shaman_totemrelocation",
+    "badge": "pr",
+    "type": "Habilidad de Anciano Garranudo · Una vez, al 30 % de vida",
+    "desc": "Saca los tótems que falten hasta tener los cuatro y cura al máximo los que sigan en pie."
+  },
+  "Fixate": {
+    "icon": "ability_fixated_state_red",
+    "badge": "pr",
+    "type": "Habilidad de Khalith · cada 21 s",
+    "desc": "Elige a un jugador al azar, incluido el tanque, y lo persigue durante 20 s. No se la puede tanquear, pero sí frenar."
+  },
+  "Coiled Gallows": {
+    "icon": "inv_misc_web_01",
+    "badge": "pr",
+    "type": "Habilidad de Khalith · si te alcanza",
+    "desc": "Encierra al jugador en un capullo que lo va subiendo hacia el techo. No puede hacer nada y recibe daño hasta que la banda lo rompe."
+  },
+  "Ruinous Blight": {
+    "icon": "inv_ability_poison_orb",
+    "badge": "pr",
+    "type": "Habilidad de Arrax · cada 25 s",
+    "desc": "Golpe de Naturaleza a toda la banda que deja un veneno durante 15 s. El veneno se puede curar."
+  },
+  "Aspecto salvaje": {
+    "icon": "spell_nature_protectionformnature",
+    "badge": "sp",
+    "type": "Aspecto · nivel 46",
+    "desc": "Da 60 de resistencia a la Naturaleza (rango 2, nivel 56) a todo el grupo y la banda en un radio de 30 m. Sustituye al Aspecto del halcón: solo puedes llevar uno."
+  },
+  "Geode Pulse": {
+    "icon": "inv_datacrystal07",
+    "badge": "pr",
+    "type": "Habilidad de Amethrax · dos por vuelta",
+    "desc": "Unos 840 de daño Arcano a toda la banda y 125 más por segundo durante 5 s. Hace estallar los cristales pequeños del suelo."
+  },
+  "Amethyst Attunement": {
+    "icon": "inv_jewelcrafting_nightseye_02",
+    "badge": "pr",
+    "type": "Habilidad de Amethrax · a los 30 s de cada vuelta",
+    "desc": "Absorbe los cristales pequeños del suelo y hace crecer uno gigante donde está. Tarda 3 s en lanzarla."
+  },
+  "Amethyst Expulsion": {
+    "icon": "inv_ore_eternium",
+    "badge": "pr",
+    "type": "Habilidad de Amethrax · al final de cada vuelta",
+    "desc": "Vuelve a llenar el suelo de cristales pequeños y deja otro gigante donde está. Tarda 3 s en lanzarla."
+  },
+  "Unstable Amethyst": {
+    "icon": "inv_ability_spellslingermage_splinterspurple",
+    "badge": "pr",
+    "type": "Habilidad de Amethrax · todo el combate",
+    "desc": "Unos 470 de daño Arcano por segundo a quien esté cerca del cristal gigante. No desaparece."
+  },
+  "Crystal Breaker": {
+    "icon": "inv_weapon_hand_08",
+    "badge": "pr",
+    "type": "Habilidad de Amethrax · dos o tres por vuelta",
+    "desc": "Golpe físico en cono, con 1 s de lanzamiento. Lanza por los aires, borra la amenaza del tanque y hace que el siguiente le pegue un 50 % más fuerte durante 15 s."
+  },
+  "Power Overwhelming": {
+    "icon": "inv_artifact_powerofthedarkside",
+    "badge": "pr",
+    "type": "Habilidad del Pozo · a los 11 s y luego cada 30 s",
+    "desc": "Cae en tres jugadores al azar. Tus habilidades no gastan recursos y ganas celeridad, pero cada 3 s sumas una carga que hace daño de Escarcha a ti y a quien tengas a menos de 8 m."
+  },
+  "Corrupted Tears": {
+    "icon": "inv_maldraxxusslime_green",
+    "badge": "pr",
+    "type": "Habilidad del Pozo · a los 30 s y luego cada 40 s",
+    "desc": "Salen tres Lágrimas corruptas de élite. Cada una deja un charco verde donde muere."
+  },
+  "Fel Drenched": {
+    "icon": "inv_maldraxxusslime_green",
+    "badge": "bf",
+    "type": "Charco de una Lágrima · un solo uso",
+    "desc": "Te quita todas las cargas de Poder sobrecogedor y evita que te vuelva a caer durante 30 s."
+  },
+  "Merciless Flood": {
+    "icon": "shaman_pvp_ripplingwaters",
+    "badge": "pr",
+    "type": "Habilidad del Pozo · cada 28 s",
+    "desc": "Entre 1.100 y 1.250 de daño de Escarcha a toda la banda. Tarda 2 s en lanzarla y no se esquiva."
+  },
+  "Violent Swell": {
+    "icon": "ability_shawaterelemental_split",
+    "badge": "pr",
+    "type": "Habilidad del Pozo · si no hay nadie a melé",
+    "desc": "937 de daño de Escarcha a toda la banda, varias veces por segundo, hasta que alguien vuelva a melé."
+  },
+  "Primal Attraction": {
+    "icon": "inv_valentinescardtornleft",
+    "badge": "pr",
+    "type": "Habilidad de Ravus y Darlissa · cada 40 s, desde el segundo 25",
+    "desc": "Encanta a un jugador, casi siempre al que tiene más lejos. Ataca a la banda y camina hacia el jefe con mucha más vida de lo normal. Se libra al bajar a la mitad."
+  },
+  "Heartbreak": {
+    "icon": "spell_brokenheart",
+    "badge": "pr",
+    "type": "Habilidad de Ravus y Darlissa · si el encantado llega",
+    "desc": "Mata al instante al jugador encantado que se acerca a menos de 15 m del jefe que lo encantó."
+  },
+  "Out With a Bang": {
+    "icon": "sha_spell_warlock_demonsoul_nightborne",
+    "badge": "pr",
+    "type": "Habilidad de Ravus y Darlissa · cada 30 s, desde el segundo 16",
+    "desc": "Marca a un jugador. A los 6 s estalla: unos 1.800 de daño de Sombras a todos los que estén a 15 m, y deja un charco."
+  },
+  "Wicked Discharge": {
+    "icon": "ability_hunter_harass",
+    "badge": "pr",
+    "type": "Habilidad de Ravus y Darlissa · todo el combate",
+    "desc": "El charco que deja la marca: unos 850 de daño de Sombras por segundo a quien esté dentro. No desaparece."
+  },
+  "Passion Nova": {
+    "icon": "inv_misc_greateressence",
+    "badge": "pr",
+    "type": "Habilidad de Ravus y Darlissa · cada 20 s",
+    "desc": "Daño de Sombras a todos los que estén a 30 m del jefe que la lanza. Tarda 2 s en lanzarla."
+  },
+  "Love Crazed": {
+    "icon": "spell_shadow_unholyfrenzy",
+    "badge": "pr",
+    "type": "Habilidad de Ravus y Darlissa · si están a menos de 15 m",
+    "desc": "Los dos atacan un 50 % más rápido y cada golpe hace 300 más de daño mientras sigan juntos."
+  },
+  "Arcane Orb": {
+    "icon": "spell_mage_arcaneorb",
+    "badge": "pr",
+    "type": "Habilidad de Del’lynar · dos por vuelta, desde el segundo 19",
+    "desc": "Un orbe con cuatro cargas vuela hacia su tanque. Cada jugador que toca recibe unos 900 de daño Arcano y le quita una carga (siempre queda una). Al llegar estalla sobre toda la banda: unos 1.500 por cada carga que quede."
+  },
+  "Arcane Vulnerability": {
+    "icon": "inv_enchant_essencearcanelarge",
+    "badge": "pr",
+    "type": "Habilidad de Del’lynar · 30 s",
+    "desc": "Recibes un 500 % más de daño del Orbe Arcano. Les queda a los que toca el orbe y al tanque al que llega."
+  },
+  "Arcane Cascade": {
+    "icon": "spell_shadow_teleport",
+    "badge": "pr",
+    "type": "Habilidad de Del’lynar · imágenes, casi todo el combate",
+    "desc": "Cada imagen suelta unos 1.250 de daño Arcano cada 2 s, durante 24 s, a quien esté a menos de 8 m. A las imágenes no se les puede hacer daño."
+  },
+  "Inexorable Advance": {
+    "icon": "ability_mage_massinvisibility",
+    "badge": "pr",
+    "type": "Habilidad de Del’lynar · una vez por minuto, desde el segundo 47",
+    "desc": "Se teletransporta a una pared con las imágenes en fila y cruza la sala a saltos. Cada explosión hace unos 2.800 de daño Arcano a quien esté a menos de 10 m de él o de una imagen."
+  },
+  "Overflowing Mana": {
+    "icon": "spell_arcane_blast",
+    "badge": "pr",
+    "type": "Habilidad de Del’lynar · tras cada salto del avance",
+    "desc": "El suelo por donde pasa la fila: unos 620 de daño Arcano cada medio segundo a quien lo pise."
+  },
+  "Runic Tempest": {
+    "icon": "spell_mage_nethertempest",
+    "badge": "pr",
+    "type": "Habilidad de Del’lynar · a un jugador al azar",
+    "desc": "Una runa de 12 s sobre un jugador: unos 375 de daño Arcano a él y a quien tenga a menos de 5 m."
+  },
+  "Time Stop": {
+    "icon": "spell_mage_altertime_active",
+    "badge": "pr",
+    "type": "Habilidad de Del’lynar · por debajo del 10 % de vida",
+    "desc": "Aturde a toda la banda 12 s y abre un portal para marcharse. Al acabar, el combate cuenta como ganado."
+  },
+  "Fan of Knives": {
+    "icon": "ability_rogue_fanofknives",
+    "badge": "pr",
+    "type": "Habilidad de Sonya · una vez entre oscuridades y cada 30 s con el Avatar",
+    "desc": "Salta junto a un jugador, casi siempre uno alejado del cuerpo a cuerpo, y daña a quien esté cerca: unos 2.100 físicos y un sangrado de unos 1.100 cada 3 s durante 15 s."
+  },
+  "Enveloping Shadows": {
+    "icon": "spell_shadow_auraofdarkness",
+    "badge": "pr",
+    "type": "Habilidad de Sonya · al 75, al 50 y al 25 % de vida",
+    "desc": "La sala queda a oscuras 22 s. Unos 130 de daño de Sombras por segundo a toda la banda."
+  },
+  "Shadow Barrage": {
+    "icon": "spell_holy_circleofrenewal_shadow",
+    "badge": "pr",
+    "type": "Habilidad de Sonya · tres por oscuridad",
+    "desc": "Aparece junto a un jugador o una mascota y lo lanza en 3 s: unos 3.000 de daño de Sombras a quien esté a menos de 10 m, con un buen empujón. Deja un charco."
+  },
+  "Shadow Pool": {
+    "icon": "ability_rogue_envelopingshadows",
+    "badge": "pr",
+    "type": "Habilidad de Sonya · lo deja cada Aluvión",
+    "desc": "Unos 470 de daño de Sombras por segundo a quien lo pise. Se queda hasta el final."
+  },
+  "Trap of Night": {
+    "icon": "ability_ensnare",
+    "badge": "pr",
+    "type": "Habilidad de Sonya · durante la oscuridad",
+    "desc": "Llena el suelo de runas moradas. Quien pisa una se queda clavado 6 s, y con él los que tenga al lado."
+  },
+  "Mark of the Raven": {
+    "icon": "inv_pet_wardenowl",
+    "badge": "pr",
+    "type": "Habilidad de Sonya · cada 26 s desde la primera oscuridad",
+    "desc": "El rayo de una estatua sigue a un jugador 15 s: unos 1.700 de daño Arcano por segundo a quien toque. Un pilar en medio lo corta."
+  },
+  "Avatar of Vengeance": {
+    "icon": "spell_shadow_unholyfrenzy",
+    "badge": "pr",
+    "type": "Habilidad de Sonya · tras la tercera oscuridad",
+    "desc": "Un doble con unos 228.000 de vida. Mientras viva, Sonya recibe un 99 % menos de daño. Se le puede aturdir."
+  },
+  "Shadow Sphere": {
+    "icon": "inv_nullstone_shadow",
+    "badge": "pr",
+    "type": "Habilidad de Sonya · mientras viva el Avatar",
+    "desc": "La disparan los espíritus al jugador más cercano: unos 750 de daño de Sombras cada una. Sale un espíritu nuevo cada 5 s."
+  },
+  "Infernal Slash": {
+    "icon": "spell_fire_felhellfire",
+    "badge": "pr",
+    "type": "Habilidad de Umbrinoth · cada 20 s",
+    "desc": "Más de 8.000 de Fuego en un cono, repartidos entre todos los que estén delante. Cada golpe hace que el siguiente tajo te haga un 50 % más durante 20 s."
+  },
+  "Mark of Doom": {
+    "icon": "spell_warlock_demonbolt",
+    "badge": "pr",
+    "type": "Habilidad de Umbrinoth · cada 40 s",
+    "desc": "Maldición de 10 s. Si nadie la quita, mata al que la lleva. Al quitarla, estalla en 3 metros a su alrededor."
+  },
+  "Mark of Chaos": {
+    "icon": "spell_fel_incinerate",
+    "badge": "pr",
+    "type": "Habilidad de Umbrinoth · cada 40 s",
+    "desc": "Dura 10 s o hasta que la disipan. Va dejando fuego bajo tus pies y, donde acaba, suele salir un infernal."
+  },
+  "Hellfire": {
+    "icon": "spell_fire_felflamering",
+    "badge": "pr",
+    "type": "Habilidad de Umbrinoth · infernales",
+    "desc": "Cada infernal quema a quien esté a menos de 10 metros: unos 1.700 de Fuego cada 3 s. Se queda todo el combate."
+  },
+  "Nether Tear": {
+    "icon": "spell_warlock_demonicportal_green",
+    "badge": "pr",
+    "type": "Habilidad de Umbrinoth · al 80, 60, 40 y 20 %",
+    "desc": "Abre un portal en 3 s. Los demonios salen unos 10 s después."
+  },
+  "Phase Explosion": {
+    "icon": "spell_fel_elementaldevastation",
+    "badge": "pr",
+    "type": "Habilidad de Umbrinoth · diablillos",
+    "desc": "El diablillo salta unos metros y, tras 1,5 s, explota: unos 2.600 de Fuego en 10 metros. Se puede interrumpir."
+  },
+  "Aspecto de la manada": {
+    "icon": "ability_mount_whitetiger",
+    "badge": "bf",
+    "type": "Aspecto · nivel 40",
+    "desc": "+30% de velocidad de movimiento para ti y los miembros de tu grupo que estén a menos de 30 m. Quien reciba daño queda conmocionado 4 s: corre más despacio. Sustituye al Aspecto del halcón: solo puedes llevar uno."
   }
 }

@@ -109,9 +109,14 @@ export const SEO: Record<GuideRealm, Record<string, Meta>> = {
       h1sub: 'Macros del Cazador en WoW Forever',
     },
     bandas: {
+      title: 'Bandas WoW Forever para Hunter BM: guía jefe a jefe',
+      description: 'Guía de bandas de WoW Forever para el Cazador de Bestias (Hunter BM): jefe a jefe, dónde colocarte, qué hacer con la mascota y qué consumibles llevar en las Cavernas del Túmulo.',
+      h1sub: 'Bandas jefe a jefe del Cazador de Bestias en WoW Forever',
+    },
+    consumibles: {
       title: 'Consumibles de raid Hunter BM WoW Forever: qué llevar',
       description: 'Consumibles de raid del Cazador de Bestias (Hunter BM) en WoW Forever: tu mochila para una noche de 2 h, qué se acumula, cuándo tomar cada cosa y el maná a CD en jefes largos.',
-      h1sub: 'Bandas: consumibles del Cazador de Bestias en WoW Forever',
+      h1sub: 'Consumibles de banda del Cazador de Bestias en WoW Forever',
     },
     leveling: {
       title: 'Leveling Hunter WoW Forever 1-60 rápido: ruta y talentos',
@@ -172,6 +177,31 @@ export function guideJsonLd(realm: GuideRealm, tab: string, label: string, dateM
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs },
     ...(FAQ[realm][tab]?.length ? [faqJsonLd(FAQ[realm][tab])] : []),
     ...(realm === 'forever' && tab === 'mascotas' ? [top5JsonLd(url)] : []),
+  ];
+}
+
+/** Título, descripción y H1 de la ficha de un jefe (/forever/bandas/<jefe>/) */
+export const jefeMeta = (nombre: string, raid: string): Meta => ({
+  title: `${nombre} con Hunter BM: guía | WoW Forever`,
+  description: `Cómo jugar ${nombre} (${raid}, WoW Forever) con el Cazador de Bestias (Hunter BM): mecánicas, dónde colocarte, mascota, consumibles y botín.`,
+  h1sub: `${nombre} · ${raid}`,
+});
+
+/** JSON-LD de la ficha de un jefe (solo cuando está lista) */
+export function jefeJsonLd(id: string, nombre: string, raid: string, imagen: string, dateModified?: string) {
+  const meta = jefeMeta(nombre, raid);
+  const url = `${SITE}/forever/bandas/${id}/`;
+  const crumb = (position: number, name: string, item: string) => ({ '@type': 'ListItem', position, name, item });
+  return [
+    {
+      '@context': 'https://schema.org', '@type': 'Article', headline: meta.title, description: meta.description, inLanguage: 'es',
+      url, mainEntityOfPage: url, image: [`${SITE}${imagen}`], author: AUTOR, publisher: AUTOR, isPartOf: SITIO,
+      ...(dateModified ? { dateModified } : {}),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [crumb(1, 'Guía Hunter BM', `${SITE}/`), crumb(2, 'WoW Forever', `${SITE}/forever/`), crumb(3, 'Bandas', `${SITE}/forever/bandas/`), crumb(4, nombre, url)],
+    },
   ];
 }
 

@@ -45,6 +45,12 @@
   },
   "forever": {
     "bandas": [
+      { "tab": "consumibles", "texto": "Qué llevar a la raid, qué se acumula y cuándo tomarlo." },
+      { "tab": "bis", "texto": "El equipo de raid y el pre-raid, pieza a pieza." },
+      { "tab": "rotacion", "texto": "El inicio del combate y qué pulsar en cada momento." }
+    ],
+    "consumibles": [
+      { "tab": "bandas", "texto": "Jefe a jefe: dónde colocarte y qué hacer con la mascota." },
       { "tab": "bis", "texto": "El equipo de raid y el pre-raid, pieza a pieza." },
       { "tab": "rotacion", "texto": "Cómo encajar la poción de frenesí con Ira de bestias en el pull." },
       { "tab": "estadisticas", "texto": "Por qué la agilidad y el golpe mandan en tu equipo." }
@@ -56,7 +62,7 @@
     ],
     "rotacion": [
       { "tab": "talentos", "texto": "La build 31/20/0 y el árbol para copiar." },
-      { "tab": "bandas", "texto": "La poción de frenesí en el pull y el resto de consumibles de raid." },
+      { "tab": "consumibles", "texto": "La poción de frenesí en el pull y el resto de consumibles de raid." },
       { "tab": "estadisticas", "texto": "Golpe, agilidad y crítico: qué buscar primero." }
     ],
     "mascotas": [

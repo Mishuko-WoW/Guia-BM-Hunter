@@ -132,9 +132,9 @@
       "texto": "Qué estadísticas buscar en cada pieza."
     },
     {
-      "tab": "bandas",
+      "tab": "consumibles",
       "icono": "inv_potion_32",
-      "titulo": "Bandas",
+      "titulo": "Consumibles",
       "texto": "Qué consumibles llevar a la raid y tu mochila para una noche de 2 h."
     },
     {
@@ -144,7 +144,7 @@
       "texto": "Qué pulsar y en qué orden."
     }
   ],
-  "consumiblesIntro": "Lo que llevan las simulaciones y lo que tienes que llevar en las bolsas a nivel 60. La etiqueta indica cuál usar primero. Para la raid, qué se acumula y cuándo tomar cada cosa: <a href=\"/forever/bandas/\">Bandas</a>.",
+  "consumiblesIntro": "Lo que llevan las simulaciones y lo que tienes que llevar en las bolsas a nivel 60. La etiqueta indica cuál usar primero. Para la raid, qué se acumula y cuándo tomar cada cosa: <a href=\"/forever/consumibles/\">Consumibles</a>.",
   "equipoIntro": "Pulsa el objeto para verlo en Wowhead o abre el botón de la esquina para comparar alternativas. Con **Ponérmela** verás cómo cambian el golpe y los conjuntos. En pre-raid también verás el daño estimado.",
   "filtrosNota": "**Máximo** incluye piezas caras (Peletería y Herrería de alto nivel, vendedor de cazadores). **Barato** se queda con botín de mazmorra, misiones y vendedores baratos. La reputación solo cambia hombros y un anillo: elige la que ya tengas en **Exaltado**.",
   "ranurasIntro": "Para cada ranura, la pieza elegida, **por qué** y sus alternativas. En **pre-raid**, la columna DPS es lo que ganas (**+**) o pierdes (**−**) con esa pieza en lugar de la elegida, con el resto del equipo igual. Diferencias de 1-2 DPS son prácticamente un empate: quédate la que tengas. En **Barato**, las filas con **+** son piezas del presupuesto máximo.",

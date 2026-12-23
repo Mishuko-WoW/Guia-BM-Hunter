@@ -19872,7 +19872,7 @@
       ]
     },
     "dash": {
-      "nombre": "Carrerilla",
+      "nombre": "Diligencia",
       "icono": "ability_druid_dash",
       "desc": "Un 40% más de velocidad de movimiento durante 15 s.",
       "id": "dash",

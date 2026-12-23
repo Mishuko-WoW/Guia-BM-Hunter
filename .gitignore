@@ -27,3 +27,6 @@ pnpm-debug.log*
 backups/
 logs/
 proyecto_completo.txt
+
+# informes y datos privados de analítica, muestras de vídeo (no se suben)
+informes/

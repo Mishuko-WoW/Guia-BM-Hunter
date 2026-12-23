@@ -1,6 +1,6 @@
 {
   "_ayuda": "Textos de la pestaña Mascotas de Forever (cabecera, pasos y aviso). Las familias y bestias salen de forever-mascotas.json (generado). Mini-formato [[Hechizo]].",
-  "resumen": "Cada mascota tiene **su habilidad propia** (la de su familia) y además aprende **habilidades comunes**: [[Mordedura]] o [[Zarpa]] para pegar, [[Carrerilla]] o [[Lanzada]] para correr más y [[Pavor]] para quitarse amenaza. Puede tener **4 habilidades activas** a la vez; las pasivas, todas las que quieras.",
+  "resumen": "Cada mascota tiene **su habilidad propia** (la de su familia) y además aprende **habilidades comunes**: [[Mordedura]] o [[Zarpa]] para pegar, [[Diligencia]] o [[Lanzada]] para correr más y [[Pavor]] para quitarse amenaza. Puede tener **4 habilidades activas** a la vez; las pasivas, todas las que quieras.",
   "datos": [
     {
       "valor": "18",

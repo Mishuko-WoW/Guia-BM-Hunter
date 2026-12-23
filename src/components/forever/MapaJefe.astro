@@ -1,0 +1,420 @@
+---
+// Mapa del combate de un jefe (Forever): fichas redondas sobre la sala. Con `mapa.momentos` se anima
+// (cada momento = una lista de pasos con posiciones, zonas y proyectiles); sin ellos es una imagen fija.
+// Medidas: x e y en % de la sala; `r` en % del ancho (los metros dependen del recorte de `fondo`).
+import type { Mapa, Punto } from '../../lib/jefes-forever';
+import { iconUrl } from '../../lib/spells';
+
+interface Props { mapa: Mapa; nombre: string; cara?: string; ejemplo?: boolean }
+const { mapa, nombre, cara, ejemplo } = Astro.props;
+const fichas = ([
+  ['mascota', 'mascota', mapa.mascota, '/pets/tashkal.webp', 'Tu mascota'], // la primera: queda por debajo de las demás
+  ['tanque', 'tanque', mapa.tanque, iconUrl('inv_shield_06'), 'Tanque'],
+  ...(mapa.rangos ?? []).map((p, i) => [`rango${i + 1}`, 'rango', p.en, iconUrl(p.icono), p.nombre]),
+  ['jefe', 'jefe', mapa.jefe, mapa.jefeCara ?? cara ?? iconUrl('inv_misc_bone_skull_02'), mapa.jefeNombre ?? nombre],
+  ['otro', 'otro', mapa.otro?.en, mapa.otro?.cara, mapa.otro?.nombre],
+  ['tu', 'tu', mapa.tu, iconUrl('classicon_hunter'), 'Tú'],
+] as [string, string, Punto | undefined, string, string][]).filter((f) => f[2]);
+const marco = mapa.fondoAncho ?? { src: '', izq: 15, ancho: 70 }; // escritorio: la sala entera detrás
+const [tx, ty] = mapa.tu;
+const SALA = 'M12 24 30 8 70 7 89 23 97 46 88 66 66 76 32 76 11 65 3 46Z';
+const momentos = (mapa.momentos ?? []).map((m) => ({ ...m, pasos: m.pasos.map((p) => ({ ...p, iconos: p.iconos?.map((t) => ({ ...t, icono: iconUrl(t.icono) })) })) }));
+const conVida = momentos.some((m) => m.pasos.some((p) => p.vida));
+const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
+---
+
+<figure class="jf-mapa" data-jf-mapa={momentos.length ? JSON.stringify({ base, momentos }) : undefined}>
+  {!!momentos.length && (
+    <div class="jf-momentos" role="group" aria-label="Momentos del combate">
+      {momentos.map((m, i) => <button type="button" data-momento={i} aria-pressed={i === 0 ? 'true' : 'false'}>{m.titulo}</button>)}
+    </div>
+  )}
+  <div class="jf-marco" style={`--izq:${marco.izq}%;--sala:${marco.ancho}%`}>
+  {marco.src && <img class="jf-marco__fondo" src={marco.src} alt="" width="1600" height="896" />}
+  <div class:list={['jf-sala', { 'has-fondo': mapa.fondo }]}>
+    {mapa.fondo && <img class="jf-sala__fondo" src={mapa.fondo} alt="" width="1100" height="880" />}
+    <svg viewBox="0 0 100 80" aria-hidden="true">
+      {!mapa.fondo && <><path class="jf-sala__canto" d={SALA} transform="translate(0 2.6)" /><path class="jf-sala__suelo" d={SALA} /></>}
+      <g data-zonas>
+        {mapa.peligro.map((p) => <circle class={`jf-zona jf-zona--${p.tipo ?? 'peligro'}`} cx={p.x} cy={p.y * 0.8} r={p.r} />)}
+      </g>
+      <g class="jf-arrastre" data-arrastre></g>
+      <g data-separa></g>
+      <defs><marker id="jf-flecha" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path class="jf-punta" d="M0 0 6 3 0 6Z" /></marker></defs>
+      <g data-avanza></g>
+      {mapa.mover && <path class="jf-sala__mover" d={`M${tx - 20} ${ty * 0.8 - 6}Q${tx} ${ty * 0.8 + 5} ${tx + 20} ${ty * 0.8 - 6}`} />}
+    </svg>
+    <div class="jf-nieve" aria-hidden="true"></div>
+    <div class="jf-notas" data-notas aria-hidden="true"></div>
+    {fichas.map(([id, tipo, p, img, alt]) => (
+      <img class={`jf-ficha jf-ficha--${tipo}`} data-ficha={id} src={img} alt={alt} width="96" height="96" style={`left:${p![0]}%;top:${p![1]}%`} />
+    ))}
+    {!!momentos.length && <span class="jf-cartel" data-cartel aria-hidden="true"></span>}
+    {!!momentos.length && <span class="jf-cartel jf-cartel--frena" data-frenada aria-hidden="true">Frenada</span>}
+    {conVida && (
+      <div class="jf-vidas" data-vidas hidden aria-hidden="true">
+        <span>{mapa.jefeNombre ?? nombre}<i data-vida="jefe"></i></span>
+        <span>{mapa.otro?.nombre}<i data-vida="otro"></i></span>
+      </div>
+    )}
+  </div>
+  </div>
+  {!!momentos.length && (
+    <div class="jf-relato">
+      <div class="jf-mandos" role="group" aria-label="Controles del mapa">
+        <button type="button" class="jf-salto" data-salto="-1" aria-label="Explicación anterior"></button>
+        <button type="button" class="jf-pausa" data-pausa aria-label="Reproducir la animación"></button>
+        <button type="button" class="jf-salto jf-salto--sig" data-salto="1" aria-label="Explicación siguiente"></button>
+        <span class="jf-cuenta" data-cuenta></span>
+      </div>
+      <p data-relato>{momentos[0].pasos[0].texto}</p>
+      <i data-reloj aria-hidden="true"></i>
+    </div>
+  )}
+  <figcaption>
+    {mapa.otro && <><span class="is-jefe">{mapa.jefeNombre}</span><span class="is-otro">{mapa.otro.nombre}</span></>}
+    {mapa.leyenda?.totem && <span class="is-totem">{mapa.leyenda.totem}</span>}
+    {mapa.leyenda?.peligro && <span class="is-peligro">{mapa.leyenda.peligro}</span>}
+    {mapa.leyenda?.hielo && <span class="is-hielo">{mapa.leyenda.hielo}</span>}
+    {mapa.leyenda?.agua && <span class="is-agua">{mapa.leyenda.agua}</span>}
+    {ejemplo && <em>Posiciones de ejemplo</em>}
+  </figcaption>
+</figure>
+
+{!!momentos.length && (
+  <script is:inline>
+    (() => {
+      const fig = document.querySelector('[data-jf-mapa]');
+      if (!fig || !fig.animate) return;
+      const { base, momentos } = JSON.parse(fig.dataset.jfMapa);
+      const sala = fig.querySelector('.jf-sala'), zonas = fig.querySelector('[data-zonas]'), relato = fig.querySelector('[data-relato]');
+      const reloj = fig.querySelector('[data-reloj]'), pausa = fig.querySelector('[data-pausa]'), botones = [...fig.querySelectorAll('[data-momento]')];
+      const fichas = Object.fromEntries([...fig.querySelectorAll('[data-ficha]')].map((f) => [f.dataset.ficha, f]));
+      const cartel = fig.querySelector('[data-cartel]'), frenada = fig.querySelector('[data-frenada]');
+      const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const notas = fig.querySelector('[data-notas]'), lineas = fig.querySelector('[data-separa]'), cuenta = fig.querySelector('[data-cuenta]');
+      // parado = congelado; manual = se queda en cada explicación hasta pulsar una flecha; fin = explicación terminada en manual
+      let pos, m = 0, n = 0, tic = null, parado = quieto, manual = false, fin = false, visible = false;
+
+      // Ritmo: los movimientos van algo más lentos que `seg` y cada explicación dura lo que se tarda en leerla.
+      // Explicación = pasos seguidos con el mismo texto; el tiempo que falte se reparte entre ellos.
+      const RITMO = 1.25, lectura = (t) => 2 + t.length / 14;
+      momentos.forEach((mo) => {
+        mo.grupos = [];
+        mo.pasos.forEach((p, i) => { if (!i || p.texto !== mo.pasos[i - 1].texto) mo.grupos.push([]); mo.grupos.at(-1).push(i); p.grupo = mo.grupos.length - 1; });
+        mo.grupos.forEach((g) => {
+          const suma = g.reduce((t, i) => t + mo.pasos[i].seg * RITMO, 0), falta = Math.max(1, lectura(mo.pasos[g[0]].texto) / suma);
+          g.forEach((i) => {
+            const p = mo.pasos[i], total = p.seg * RITMO * falta;
+            p.dura = total * 1000;
+            p.mueve = Math.min(total, p.seg * RITMO * 1.6) * 1000; // lo que tardan en andar; luego se quedan quietos
+          });
+        });
+      });
+
+      const css = (p) => ({ left: p[0] + '%', top: p[1] + '%' });
+      const vivas = () => [...sala.getAnimations({ subtree: true }), ...reloj.getAnimations()];
+      const marcha = () => {
+        const anda = visible && !parado, solo = !parado && !manual;
+        vivas().forEach((a) => { if (a.playState !== 'finished') anda ? a.play() : a.pause(); });
+        pausa.classList.toggle('is-anda', solo);
+        fig.classList.toggle('is-parada', parado);
+        pausa.setAttribute('aria-label', solo ? 'Pausar la animación' : 'Seguir en automático');
+        relato.setAttribute('aria-live', manual ? 'polite' : 'off');
+      };
+
+      function pinta(lista) {
+        const antes = new Set([...zonas.children].map((z) => z.dataset.k));
+        zonas.replaceChildren(...lista.map((z) => {
+          const c = document.createElementNS('http://www.w3.org/2000/svg', z.cono ? 'path' : 'circle');
+          c.setAttribute('class', 'jf-zona jf-zona--' + (z.tipo || 'peligro'));
+          if (z.cono) { // [hacia dónde, abertura] en grados; 90 = hacia abajo
+            const punta = (g) => [z.x + Math.cos((g * Math.PI) / 180) * z.r, z.y * 0.8 + Math.sin((g * Math.PI) / 180) * z.r].join(' '), [d, ab] = z.cono;
+            c.setAttribute('d', `M${z.x} ${z.y * 0.8}L${punta(d - ab / 2)}A${z.r} ${z.r} 0 0 1 ${punta(d + ab / 2)}Z`);
+          } else { c.setAttribute('cx', z.x); c.setAttribute('cy', z.y * 0.8); c.setAttribute('r', z.r); }
+          c.dataset.k = JSON.stringify(z);
+          if (!antes.has(c.dataset.k) && !quieto) c.classList.add('is-nueva');
+          return c;
+        }));
+      }
+
+      // Carteles sobre el mapa: `nota` de una zona (debajo, o encima si no cabe) o de un icono
+      function anota(s) {
+        const lista = [];
+        for (const z of s.zonas || []) if (z.nota) {
+          const alto = z.r / 0.8, cabe = z.y + alto < 92;
+          lista.push([z.nota, z.notaEn || [z.x, cabe ? z.y + alto + 1 : z.y - alto - 1], !z.notaEn && !cabe]);
+        }
+        for (const t of s.iconos || []) if (t.nota) lista.push([t.nota, [t.en[0], t.en[1] + 7], false]);
+        notas.replaceChildren(...lista.map(([texto, en, arriba]) => {
+          const e = Object.assign(document.createElement('span'), { className: 'jf-nota' + (arriba ? ' is-arriba' : ''), textContent: texto });
+          Object.assign(e.style, css(en));
+          return e;
+        }));
+        // Que ninguno se salga por los lados
+        const caja = fig.querySelector('.jf-marco').getBoundingClientRect();
+        for (const e of notas.children) {
+          const r = e.getBoundingClientRect(), dx = Math.max(0, caja.left + 4 - r.left) - Math.max(0, r.right - caja.right + 4);
+          if (dx) e.style.marginLeft = dx + 'px';
+        }
+      }
+
+      // Distancias entre dos fichas (`separa`): una línea con su texto que las sigue mientras andan
+      // `avanza`: camino con flecha hasta el jefe, que se acorta según la ficha lo recorre; `encanta`: corazones que salen de ella
+      let hilos = [], caminos = [], amores = [], cuadro = 0;
+      const flechas = fig.querySelector('[data-avanza]');
+      function separa(lista, avanza, encanta) {
+        cancelAnimationFrame(cuadro);
+        lineas.replaceChildren();
+        hilos = lista.map((s) => {
+          const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          l.setAttribute('class', 'jf-hilo jf-hilo--' + (s.tipo || 'lejos'));
+          lineas.append(l);
+          const e = Object.assign(document.createElement('span'), { className: 'jf-nota jf-nota--' + (s.tipo || 'lejos'), textContent: s.texto });
+          notas.append(e);
+          return { ...s, l, e };
+        });
+        flechas.replaceChildren();
+        caminos = avanza.map((s) => {
+          const l = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          l.setAttribute('class', 'jf-camino'); l.setAttribute('marker-end', 'url(#jf-flecha)');
+          flechas.append(l);
+          return { ...s, por: [...(s.por || [])], l };
+        });
+        sala.querySelectorAll('.jf-amor').forEach((e) => e.remove());
+        amores = encanta.map((id) => {
+          const e = document.createElement('span');
+          e.className = 'jf-amor';
+          e.innerHTML = '<i></i><i></i><i></i><i></i>';
+          sala.append(e);
+          return { id, e };
+        });
+        if (hilos.length || caminos.length || amores.length) estira();
+      }
+      function estira() {
+        const w = sala.clientWidth, h = sala.clientHeight;
+        const en = (id) => { const c = getComputedStyle(fichas[id]); return [(parseFloat(c.left) / w) * 100, (parseFloat(c.top) / h) * 100]; };
+        if (w) for (const { de, a, l, e } of hilos) {
+          const p = en(de), q = en(a);
+          l.setAttribute('x1', p[0]); l.setAttribute('y1', p[1] * 0.8); l.setAttribute('x2', q[0]); l.setAttribute('y2', q[1] * 0.8);
+          Object.assign(e.style, css([(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]));
+        }
+        if (w) for (const { de, a, por, l } of caminos) {
+          const p = en(de), q = en(a), lejos = (x, y) => Math.hypot(x[0] - y[0], (x[1] - y[1]) * 0.8);
+          por.splice(0, por.findLastIndex((c) => lejos(p, c) < 2) + 1); // puntos ya pasados
+          const previo = por.at(-1) || p, k = 1 - (a === 'otro' ? 8 : 10) / lejos(previo, q); // la punta se queda en el borde del jefe
+          const fin = [0, 1].map((i) => previo[i] + (q[i] - previo[i]) * k);
+          l.setAttribute('d', 'M' + [p, ...por, fin].map((c) => c[0] + ' ' + c[1] * 0.8).join('L'));
+        }
+        if (w) for (const { id, e } of amores) Object.assign(e.style, css(en(id)));
+        cuadro = requestAnimationFrame(estira);
+      }
+
+      // Tótems y demás cosas que salen un rato: se quedan mientras el paso las nombre
+      // Teletransporte (`tele`): se apaga donde estaba y sale en el sitio nuevo, sin recorrer la sala
+      const parpadeo = (de, va) => [{ ...de, opacity: 1 }, { ...de, opacity: 0, offset: 0.35 }, { ...va, opacity: 0, offset: 0.36 }, { ...va, opacity: 1 }];
+      function iconos(lista, ms, tele) {
+        const hay = Object.fromEntries([...sala.querySelectorAll('[data-icono]')].map((e) => [e.dataset.icono, e]));
+        for (const t of lista) {
+          if (hay[t.id]) { // sigue ahí; si ha cambiado de sitio, va andando
+            const e = hay[t.id], va = css(t.en), de = { left: e.style.left, top: e.style.top };
+            delete hay[t.id];
+            if (de.left !== va.left || de.top !== va.top) { if (!quieto) e.animate(tele ? parpadeo(de, va) : [de, va], { duration: tele ? 800 : ms * 0.9, easing: 'ease-in-out' }); Object.assign(e.style, va); }
+            continue;
+          }
+          const e = document.createElement('span'), img = new Image();
+          e.className = 'jf-totem jf-totem--' + t.id;
+          e.dataset.icono = t.id;
+          img.src = t.icono; img.alt = '';
+          e.append(img);
+          if (t.numero) e.append(Object.assign(document.createElement('b'), { textContent: t.numero }));
+          Object.assign(e.style, css(t.en));
+          sala.insertBefore(e, sala.querySelector('.jf-ficha'));
+        }
+        Object.values(hay).forEach((e) => e.remove());
+      }
+
+      // Poder absorbido (`poder`): ondas moradas que entran en la ficha y la siguen; en `tu`, además, un circulito con las cargas
+      const auras = {};
+      const ondas = Array.from({ length: 9 }, (_, g) => {
+        const a = (g * Math.PI * 2) / 9, c = Math.cos(a), s = Math.sin(a);
+        return 'M' + Array.from({ length: 17 }, (_, i) => { const r = 49 - i * 2, o = Math.sin(i * 0.85) * 3.6; return (c * r - s * o).toFixed(1) + ' ' + (s * r + c * o).toFixed(1); }).join('L');
+      }).join('');
+      let carga = null, latido = 0;
+      function poder(lista) {
+        cancelAnimationFrame(latido);
+        for (const id in auras) if (!lista[id]) { auras[id].forEach((e) => e.remove()); delete auras[id]; }
+        for (const id in lista) if (!auras[id]) {
+          const e = Object.assign(document.createElement('span'), { className: 'jf-poder', innerHTML: `<svg viewBox="-50 -50 100 100"><path d="${ondas}"/><path d="${ondas}"/></svg>` });
+          sala.insertBefore(e, sala.querySelector('.jf-ficha'));
+          auras[id] = [e];
+          if (id === 'tu') { const b = Object.assign(document.createElement('b'), { className: 'jf-cargas' }); sala.append(b); auras.tu.push(b); }
+          auras[id].forEach((x) => { x.setAttribute('aria-hidden', 'true'); Object.assign(x.style, css(pos[id])); });
+        }
+        carga = lista.tu;
+        cartel.classList.toggle('is-abajo', !!carga); // arriba va el número
+      }
+      function cuentaCargas() {
+        const k = Math.min(1, (tic.currentTime || 0) / momentos[m].pasos[n].dura), v = String(Math.min(carga[1], carga[0] + Math.floor(k * (carga[1] - carga[0] + 1))));
+        if (auras.tu[1].textContent !== v) auras.tu[1].textContent = v;
+        latido = requestAnimationFrame(cuentaCargas);
+      }
+
+      // Ventisca: nieve en toda la sala y rayas que corren hacia el jefe
+      const arrastre = fig.querySelector('[data-arrastre]');
+      function ventisca(si) {
+        if (si && !arrastre.childElementCount) {
+          const [x, y] = [pos.jefe[0], pos.jefe[1] * 0.8];
+          for (let g = 0; g < 16; g++) {
+            const a = (g * Math.PI) / 8, l = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            l.setAttribute('d', `M${x + Math.cos(a) * 75} ${y + Math.sin(a) * 75}L${x + Math.cos(a) * 20} ${y + Math.sin(a) * 20}`);
+            arrastre.append(l);
+          }
+        }
+        sala.classList.toggle('is-ventisca', !!si);
+      }
+
+      // Relámpago en zigzag que parpadea; con `espera` se encadenan los rebotes
+      function rayo(de, a, espera) {
+        const [x1, y1, x2, y2] = [de[0], de[1] * 0.8, a[0], a[1] * 0.8];
+        const largo = Math.hypot(x2 - x1, y2 - y1), nx = -(y2 - y1) / largo, ny = (x2 - x1) / largo, t = Math.max(3, Math.round(largo / 5));
+        let d = `M${x1} ${y1}`;
+        for (let i = 1; i < t; i++) {
+          const k = i / t, o = (i % 2 ? 1 : -1) * (1 + Math.random() * 1.4);
+          d += `L${x1 + (x2 - x1) * k + nx * o} ${y1 + (y2 - y1) * k + ny * o}`;
+        }
+        d += `L${x2} ${y2}`;
+        for (const clase of ['jf-rayo', 'jf-rayo jf-rayo--luz']) {
+          const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          p.setAttribute('class', clase); p.setAttribute('d', d); p.setAttribute('pathLength', 1);
+          arrastre.after(p);
+          const v = p.animate([
+            { opacity: 1, strokeDashoffset: 1 }, { opacity: 1, strokeDashoffset: 0, offset: 0.14 }, { opacity: 0.35, strokeDashoffset: 0, offset: 0.3 },
+            { opacity: 1, strokeDashoffset: 0, offset: 0.42 }, { opacity: 0.5, strokeDashoffset: 0, offset: 0.55 }, { opacity: 1, strokeDashoffset: 0, offset: 0.7 }, { opacity: 0, strokeDashoffset: 0 },
+          ], { duration: 1500, delay: espera * 1000 });
+          v.onfinish = v.oncancel = () => p.remove();
+        }
+      }
+
+      // Dónde está una ficha en el momento k (0-1) del paso, aunque vaya corriendo
+      let rutas = {};
+      function donde(id, k) {
+        const r = rutas[id];
+        if (!r) return pos[id];
+        let t = Math.min(1, r.length > 2 ? k : k / 0.9);
+        if (r.length === 2) t = t * t * (3 - 2 * t);
+        const n = Math.min(r.length - 2, Math.floor(t * (r.length - 1))), f = t * (r.length - 1) - n;
+        return [0, 1].map((e) => r[n][e] + (r[n + 1][e] - r[n][e]) * f);
+      }
+
+      function lanza(l, ms, dura) {
+        if (quieto) return;
+        if (l.tipo === 'rayo') return rayo(pos[l.de], typeof l.a === 'string' ? pos[l.a] : l.a, l.espera || 0);
+        const vuelo = { bola: ms, concusion: 900 }[l.tipo] || 420;
+        // Con varios disparos se sigue pegando mientras dure la explicación
+        const cada = ms / (l.veces || 1), veces = l.veces > 1 ? Math.max(1, Math.floor(dura / cada)) : 1;
+        for (let i = 0; i < veces; i++) {
+          const sale = cada * i, de = typeof l.de === 'string' ? donde(l.de, sale / ms) : l.de, a = typeof l.a === 'string' ? donde(l.a, (sale + vuelo) / ms) : l.a;
+          const giro = Math.atan2((a[1] - de[1]) * 0.8, a[0] - de[0]);
+          const p = document.createElement('span');
+          p.className = 'jf-tiro jf-tiro--' + l.tipo;
+          sala.append(p);
+          const t = `translate(-50%, -50%) rotate(${giro}rad)`;
+          const v = p.animate([{ ...css(de), transform: t, opacity: 1 }, { ...css(a), transform: t, opacity: 1 }], { duration: vuelo, delay: sale });
+          v.onfinish = v.oncancel = () => p.remove();
+        }
+      }
+
+      // Barras de vida de los dos jefes; la ficha del que muere se apaga
+      const vidas = fig.querySelector('[data-vidas]');
+      function vida(v) {
+        if (!vidas) return;
+        vidas.hidden = !v;
+        for (const id of ['jefe', 'otro']) {
+          if (v) vidas.querySelector(`[data-vida="${id}"]`).style.setProperty('--v', v[id] / 100);
+          fichas[id].classList.toggle('is-muerto', !!v && v[id] === 0);
+        }
+      }
+
+      function paso() {
+        const s = momentos[m].pasos[n], ms = s.mueve, grupo = momentos[m].grupos[s.grupo];
+        const suma = (l) => l.reduce((t, i) => t + momentos[m].pasos[i].dura, 0), total = suma(grupo), ido = suma(grupo.filter((i) => i < n));
+        fin = false;
+        if (relato.textContent !== s.texto) relato.textContent = s.texto;
+        cuenta.textContent = `${s.grupo + 1} / ${momentos[m].grupos.length}`;
+        fig.querySelector('[data-salto="-1"]').disabled = !m && !s.grupo;
+        pinta(s.zonas || []);
+        iconos(s.iconos || [], ms, s.tele);
+        anota(s);
+        ventisca(s.ventisca);
+        cartel.textContent = s.cartel || { corre: 'Corre', pega: 'Pega' }[s.accion] || '';
+        cartel.className = 'jf-cartel' + (s.accion ? ' is-' + s.accion : '');
+        poder(s.poder || {});
+        rutas = {};
+        for (const [id, p] of Object.entries(s.pos || {})) {
+          const ruta = Array.isArray(p[0]) ? p : [p], fin = ruta[ruta.length - 1]; // varios puntos = recorrido
+          const quien = id === 'tu' ? [fichas.tu, cartel] : id === 'otro' ? [fichas.otro, frenada] : [fichas[id]]; // cada cartel acompaña a su ficha
+          const tele = s.tele === true && id === 'jefe';
+          for (const e of [...quien, ...(auras[id] || [])]) {
+            if (!quieto && tele) e.animate(parpadeo(css(pos[id]), css(fin)), { duration: 800, easing: 'ease-in-out' });
+            else if (!quieto) e.animate([pos[id], ...ruta].map(css), { duration: ms * (ruta.length > 1 ? 1 : 0.9), easing: ruta.length > 1 ? 'linear' : 'ease-in-out' });
+            Object.assign(e.style, css(fin));
+          }
+          rutas[id] = tele ? [fin, fin] : [pos[id], ...ruta];
+          pos[id] = fin;
+        }
+        vida(s.vida);
+        for (const id in fichas) fichas[id].classList.toggle('is-frenada', !!s.frena?.includes(id));
+        for (const id in fichas) fichas[id].classList.toggle('is-rapida', !!s.rapido?.includes(id));
+        frenada.classList.toggle('is-visible', !!s.frena?.includes('otro'));
+        separa(s.separa || [], s.avanza || [], s.encanta || []);
+        (s.lanza || []).forEach((l) => lanza(l, ms, s.dura));
+        if (s.salta && !quieto) fichas.jefe.animate([1, 1.45, 1].map((e) => ({ transform: `translate(-50%, -50%) scale(${e})` })), { duration: 700, easing: 'ease-in' });
+        tic = reloj.animate([{ transform: `scaleX(${ido / total})` }, { transform: `scaleX(${(ido + s.dura) / total})` }], { duration: s.dura, fill: 'forwards' });
+        if (carga) cuentaCargas();
+        tic.onfinish = () => { if (manual && n === grupo.at(-1)) fin = true; else sigue(); };
+        marcha();
+      }
+      const sigue = () => { if (++n < momentos[m].pasos.length) paso(); else empieza((m + 1) % momentos.length); };
+
+      // Empieza el momento i, o directamente su explicación g con todo colocado como estaría al llegar a ella
+      function empieza(i, g = 0) {
+        if (tic) tic.onfinish = null;
+        poder({}); // se crean de nuevo: cancelar sus animaciones las dejaría quietas
+        vivas().forEach((a) => a.cancel());
+        const seguido = momentos[i].sigue && i === m + 1 && n >= momentos[m].pasos.length; // viene del anterior sin corte
+        m = i; n = momentos[m].grupos[g][0];
+        pos = { ...base, ...(momentos[m].inicio || {}) };
+        momentos[m].pasos.slice(0, n).forEach((p) => Object.entries(p.pos || {}).forEach(([id, r]) => { pos[id] = Array.isArray(r[0]) ? r.at(-1) : r; }));
+        for (const id in fichas) Object.assign(fichas[id].style, css(pos[id]));
+        Object.assign(cartel.style, css(pos.tu));
+        if (pos.otro) Object.assign(frenada.style, css(pos.otro));
+        zonas.replaceChildren();
+        botones.forEach((b, k) => b.setAttribute('aria-pressed', String(k === m)));
+        if (!quieto && !seguido && !g) sala.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 400 });
+        paso();
+      }
+
+      function salta(d) {
+        const g = momentos[m].pasos[Math.min(n, momentos[m].pasos.length - 1)].grupo + d;
+        parado = false; manual = true;
+        if (g < 0) empieza(m - 1, momentos[m - 1].grupos.length - 1);
+        else if (g >= momentos[m].grupos.length) empieza((m + 1) % momentos.length);
+        else empieza(m, g);
+      }
+      botones.forEach((b, i) => b.addEventListener('click', () => { parado = false; empieza(i); }));
+      fig.querySelectorAll('[data-salto]').forEach((b) => b.addEventListener('click', () => salta(Number(b.dataset.salto))));
+      pausa.addEventListener('click', () => {
+        if (!parado && !manual) { parado = true; return marcha(); }
+        parado = manual = false;
+        if (fin) sigue(); else marcha();
+      });
+      // Tocar el mapa hace lo mismo que el botón de pausa
+      fig.querySelector('.jf-marco').addEventListener('click', () => pausa.click());
+      fig.classList.add('is-lista');
+      empieza(0);
+      // Solo se mueve mientras se ve en pantalla
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; marcha(); }, { threshold: 0.3 }).observe(sala);
+    })();
+  </script>
+)}

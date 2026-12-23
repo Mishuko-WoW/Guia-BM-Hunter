@@ -13,7 +13,7 @@
     { "icono": "inv_scroll_03", "titulo": "Pega el código", "texto": "Pulsa **Copiar** en la macro que quieras y pégala en el cuadro de texto." },
     { "icono": "ability_hunter_killcommand", "titulo": "Llévala a la barra", "texto": "Arrastra el icono de la macro a tu barra de acción, en lugar de la habilidad." }
   ],
-  "aviso": "**Cliente en español:** los nombres de las habilidades deben escribirse exactamente como salen en el tooltip del juego, **con tildes y caracteres especiales**. Si una macro no funciona, comprueba que el nombre es idéntico.",
+  "aviso": "**Cliente en español:** los nombres de las habilidades deben escribirse exactamente como salen en el tooltip del juego, **con tildes**, y en España y Latinoamérica **no siempre se llaman igual**. Elige aquí tu cliente y todas las macros de la página cambian.",
   "grupos": [
     {
       "id": "mm-rotacion",

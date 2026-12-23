@@ -3,7 +3,7 @@
   "resumen": "Una macro junta **varias acciones en una sola tecla**: mandar a la mascota y disparar a la vez, curarla o revivirla con el mismo botón, o lanzar una habilidad sobre el enemigo que tienes bajo el ratón **sin cambiar de objetivo**. Todas están listas para copiar.",
   "datos": [
     {
-      "valor": "15",
+      "valor": "17",
       "texto": "Macros listas para copiar"
     },
     {
@@ -11,8 +11,8 @@
       "texto": "Grupos: esenciales, daño, mascota y utilidad"
     },
     {
-      "valor": "2",
-      "texto": "Idiomas del juego: inglés y español"
+      "valor": "3",
+      "texto": "Idiomas del juego: España, Latinoamérica e inglés"
     },
     {
       "valor": "1 clic",
@@ -41,7 +41,7 @@
       "texto": "Arrastra el icono de la macro a tu barra de acción y ponle tecla."
     }
   ],
-  "aviso": "Los nombres de las habilidades tienen que estar **en el idioma de tu juego**, con sus tildes. Elige aquí el tuyo y todas las macros de la página cambian.",
+  "aviso": "Los nombres de las habilidades tienen que estar **en el idioma de tu juego**, con sus tildes, y en España y Latinoamérica **no siempre se llaman igual**. Elige aquí el tuyo y todas las macros de la página cambian.",
   "grupos": [
     {
       "titulo": "Macros esenciales",
@@ -161,11 +161,29 @@
           "en": "#showtooltip\n/cast [mod:ctrl] Revive Pet; Mend Pet",
           "es": "#showtooltip\n/cast [mod:ctrl] Revivir mascota; Sanar mascota",
           "hechizo": "Sanar mascota"
+        },
+        {
+          "titulo": "Mascota en pasivo y contigo",
+          "cat": "Mascota",
+          "hechizo": "Mascota en pasivo",
+          "desc": "La mascota deja de pegar y vuelve corriendo a tu lado con [[Diligencia]]. Para sacarla de una zona peligrosa o tenerla quieta mientras os movéis.",
+          "tip": "**Ojo:** en pasivo no ataca sola. Para volver a mandarla, usa la macro de al lado.",
+          "en": "#showtooltip Dash\n/petpassive\n/petfollow\n/cast Dash",
+          "es": "#showtooltip Diligencia\n/petpassive\n/petfollow\n/cast Diligencia"
+        },
+        {
+          "titulo": "Mascota al ataque",
+          "cat": "Mascota",
+          "hechizo": "Diligencia",
+          "desc": "La quita de pasivo y la manda corriendo al enemigo que tengas bajo el ratón o, si no hay ninguno, a tu objetivo.",
+          "tip": "**En banda:** la que más vas a usar para cambiarla entre el jefe y los adds.",
+          "en": "#showtooltip\n/petassist\n/petattack [@mouseover,harm,nodead][]\n/cast Dash",
+          "es": "#showtooltip\n/petassist\n/petattack [@mouseover,harm,nodead][]\n/cast Diligencia"
         }
       ],
       "id": "mf-mascota",
       "indice": "Mascota",
-      "intro": "Para tener a la mascota siempre viva y curada sin ir buscando habilidades por la barra."
+      "intro": "Para tener a la mascota siempre viva y curada, y para traerla o mandarla corriendo, sin ir buscando habilidades por la barra."
     },
     {
       "titulo": "Macros de utilidad",

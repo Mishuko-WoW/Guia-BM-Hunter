@@ -2955,6 +2955,20 @@
       "espalda"
     ]
   },
+  "278980": {
+    "nombre": "Hunter's Trophy",
+    "calidad": 4,
+    "icono": "inv_jewelry_necklace_06",
+    "slot": "Cuello",
+    "tipo": "",
+    "nivel": 60,
+    "ilvl": 72,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cuello"
+    ]
+  },
   "279253": {
     "nombre": "Collera de forajido",
     "calidad": 4,

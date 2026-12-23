@@ -9,6 +9,43 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 ---
 
+## 2026-12-23 — Macros para el cliente de Latinoamérica y macros de mascota con Diligencia
+
+- Selector de idioma de las macros con España / Latinoamérica / Inglés (`IdiomaMacros.astro`) en Macros y fichas de jefes de Forever; en Midnight, España / Latinoamérica. La versión latina se genera de la española con `src/lib/macros-latam.ts` (nombres cotejados en Wowhead es/mx); una habilidad fuera de su lista rompe el build.
+- «Mascota en pasivo y contigo» y «Mascota al ataque» (de Mishuko, con Diligencia) en la pestaña Macros y en los jefes que piden mover a la mascota: las dos en Chillhowl, Del'lynar y Sonya; solo la de ataque en Garranudo, Khalith, Pozo, Ravus y Darlissa y Umbrinoth.
+- «Carrerilla» → «Diligencia» en la guía (nombre del cliente de España): `spells.json`, Mascotas, Leveling y su generador.
+- Miniatura del vídeo de cada jefe en 1280×720 (`maxresdefault` en vez de `hqdefault`, que se veía pixelada); si el vídeo no la tiene, usa la pequeña. `JefeForever.astro`.
+- Bandas: botones de raid con imagen de la raid (sin jefes, salvo Onyxia), color, efecto y número de jugadores (`jugadores`, `pronto`; fondos con `scripts/botones-raids.mjs`); botón de volver a la raid con su imagen y caras a la vista en anterior/siguiente (`focoNav`). Chillhowl pasa a **Aullido Gélido** (la ruta no cambia).
+- Repaso antes de publicar: resumen de Bandas al día, «Lluvia» en vez de «Salva» en el Pozo e `informes/` en `.gitignore` (analítica privada y muestras de vídeo).
+
+## 2026-12-22 — Bandas jefe a jefe y pestaña Consumibles (Forever)
+
+- La pestaña Bandas pasa a llamarse **Consumibles** (`/forever/consumibles/`): componente, datos, FAQ, relacionadas, resumen y enlaces movidos. `/forever/bandas/#bd-…` redirige.
+- **Bandas** nueva: portada con los 9 jefes de las Cavernas del Túmulo y una página por jefe (`/forever/bandas/<id>/`), con placeholders de `plantilla` en `forever-jefes.json`. Fichas con noindex y fuera del sitemap hasta `listo: true`.
+- Mapa del combate (`MapaJefe.astro`) con fichas redondas (cara del jefe, arquero, Ta'shkal, tanque); con `mapa.momentos` se anima por pasos (Web Animations; se para fuera de pantalla y no arranca solo con `prefers-reduced-motion`). Chillhowl: bola de nieve, ventisca y salto, hielo, sobre la sala real (`public/jefes/chillhowl-sala.webp`, recorte del mapa cenital de RaidPlan, 12 px por metro en el original).
+- Botín sacado de `forever-bis-raid.json` con marca «En el BiS de raid» y vídeo de YouTube que carga al pulsar.
+- Imágenes en `public/jefes/` de los 9 jefes: figura recortada de Umbral Market reescalada x4 con Real-ESRGAN, sobre escenas de la raid tintadas; retrato (`-cara`) para el mapa. Provisionales hasta tener capturas propias.
+- Chillhowl: `mochila` en «Qué llevar» (misma bolsa que Consumibles) y «Errores comunes» en vez de «Lo que te mata».
+- Fichas: sección «Cooldowns» (`cooldowns`, uso `cd` o `guardar`) y macros con la misma tarjeta que la pestaña Macros (`TarjetaMacro.astro` + `MacrosGuion.astro`, sacados de `MacrosForever.astro`). Macros en español por defecto en las dos.
+- Botín de cada jefe sobre su imagen, sacado solo del BiS de raid (primera = BiS, opción = mejora mayor) por el `origen` de cada pieza; `situacional` para casos concretos (Sonya, 278980). Kyanon: origen Sonya Darkhallow.
+- Enlaces entre jefes con `#jefe`: en escritorio la página abre en la franja del hotfix y en móvil en la tira de jefes; fundido entre fichas con view transitions (`@view-transition`, solo fichas y portada de Bandas) y precarga al apuntar; en las fichas la barra de pestañas no es fija. Portada de la raid con un pase de 4 capturas oficiales de Blizzard (`imagenes`).
+- Anciano Garranudo relleno (por revisar por Mishuko): textos, cooldowns, macro y mapa animado con la sala real. `MapaJefe`: `iconos` (tótems con orden), zona `agua` y `rayo` (relámpago en zigzag, encadenable con `espera`). Macros al foco (halcón y aguijón).
+- Khalith la Tejepavor terminada (`listo: true`); `menor` = opción del BiS que se marca como mejora menor. `MapaJefe`: segundo jefe (`otro`), recorridos en `pos` barras de vida (`vida`), fichas frenadas (`frena`) y momentos encadenados (`sigue`). Método de trabajo por jefe en `docs/jefes-de-banda.md`. Todas las fichas: mapa a todo el ancho (`fondoAncho`, sala entera) y «Tu trabajo» en tarjetas. Leyenda del mapa reducida a lo que no se entiende solo; los proyectiles salen de donde está la ficha en ese instante. `gen-forever-objetos.mjs` lee también las mochilas de los jefes.
+- Amethrax terminado (`listo: true`): textos, cooldowns, mochila (13461 en `forever-objetos.json`), 5 habilidades en `spells.json` y mapa animado de 4 momentos con la sala real.
+- Portada de Bandas: bloque «Cómo se abre la puerta» debajo de los jefes sellados (`jf-abrir`), con foto en `public/jefes/puerta-sellada.webp` (fotograma del vídeo oficial de Blizzard, recortado y aclarado).
+- Sonya: vídeo del kill en su ficha (`video`). Vídeos de los jefes para YouTube con `scripts/videos-jefes/` (panel, música, entrada y final; fuera de la web).
+- `scripts/miniaturas-youtube.mjs`: miniaturas de YouTube de los 9 jefes en `informes/miniaturas-jefes/` (fuera de la web).
+- `MapaJefe` (todos los jefes): cada explicación dura lo que se tarda en leerla, flechas para ir de una a otra y contador; carteles `nota` en zonas e iconos y líneas de distancia `separa`; ficha del Cazador más pequeña. Tocar el mapa pausa y reanuda. Amethrax con el recorrido entre cristales más largo.
+- Pozo de las Penas relleno (por revisar por Mishuko, `listo: false`): textos, cooldowns, macro, mochila (13456 en `forever-objetos.json`), 5 habilidades en `spells.json` y mapa animado de 4 momentos con la sala real. `MapaJefe`: zona `charco` (verde) y los `iconos` que cambian de sitio con el mismo id van andando.
+- Pozo de las Penas: nombre oficial (logro 62035) y nuevo `id` `pozo-de-las-penas` antes de publicar. Fuego rápido a 3 minutos (Matanza rápida) en Garranudo y Sonya. Miniaturas con «POV Hunter BM» y opción `--logos=1…5`.
+- Pozo de las Penas corregido con Mishuko (23-12): la banda a distancia sale ya separada, Lágrimas con daño en área, cargas según los sanadores o el líder de raid, la mascota no evita el oleaje, dos macros al foco (halcón y aguijón) y dinamita en la mochila. `MapaJefe`: campo `poder` (ondas moradas que absorbe la ficha y contador de cargas en `tu`).
+- Miniaturas de YouTube de los 13 jefes de Cima Hyjal (nombres del logro 62034) y de Onyxia; versión 3 de los logos fija. Hoja: `informes/miniaturas-jefes/todas-hyjal-y-onyxia.jpg`.
+- Mapas de jefes: la mascota pasa de 9 % a 5,5 %, cuadrada y por debajo de las demás fichas (`MapaJefe.astro`, `forever.css`). En Sonya, a oscuras, ya no va detrás de cada carrera del grupo: vuelve una vez contigo y sale al volver la luz.
+- Jefes de Cavernas terminados (`listo: true`) con el visto bueno de Mishuko, menos Umbrinoth (`enObras`). Las macros de Chillhowl dejan de salir como «De ejemplo».
+- BiS de Forever: abre en el de raid, con su botón a la izquierda (`defecto` en `BisForever.astro`); los enlaces `#bf-…` siguen igual.
+- Barra de pestañas de escritorio siempre en una línea (`marca.css`): menos separación, «Nuevo» encima del nombre y letra de 14 px por debajo de 1180 px.
+- Ravus y Darlissa relleno (por revisar por Mishuko, `listo: false`): textos, cooldowns, dos macros al foco, mochila (13459 en `forever-objetos.json`), 6 habilidades en `spells.json`, caras separadas (`ravus-cara`, `darlissa-cara`) y mapa animado de 4 momentos con la sala real (76 metros de ancho el 5:4; la zona de la puerta queda fuera del recorte). `MapaJefe`: `encanta` (corazones que salen de una ficha) y `avanza` (camino con flecha hasta un jefe, que se acorta al recorrerlo).
+
 ## 2026-12-22 — Talentos de Forever, rotación AoE de Midnight y repaso de textos
 
 - Forever: 2 puntos de Disparo Arcano mejorado (`mm-2-1`) a Matanza rápida (`mm-2-0`): misma build que MythicSim, Wowhead, TimeSaver y Forever Guide Hub. Textos de Talentos (clave, flexibles y aviso) y Fuego rápido en Rotación.

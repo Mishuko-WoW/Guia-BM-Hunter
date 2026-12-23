@@ -4,7 +4,7 @@
    Verde ácido del logo = color de marca. Ámbar = Pack Leader. Violeta = Dark Ranger.
    ═══════════════════════════════════════════════════════════════ */
 :root {
-  /* Mochila de la pestaña Bandas (Forever): colores de bolsa del juego */
+  /* Mochila de la pestaña Consumibles (Forever): colores de bolsa del juego */
   --bolsa-1: #2a2116; --bolsa-2: #17120c; --bolsa-borde: #5b4a2f; --bolsa-titulo: #f0d58a; --bolsa-casilla: #0d0a07; --bolsa-vacia: #2e261b; --bolsa-num: #ffffff;
   /* Superficies (negro de bosque) */
   --bg:      #0a0d09;
@@ -49,6 +49,8 @@
   --realm-midnight: #8f7bff;   /* violeta del logo de Midnight */
   --realm-forever:  #4fc4cf;   /* turquesa del logo de Forever */
   --realm-forever-bronze: #d6a868;
+  /* Botones de raid (Bandas de Forever) */
+  --raid-cavernas: #5cc8ff; --raid-hyjal: #ff9cc0; --raid-onyxia: #ff7a33;
 
   /* Hero Talents */
   --pl:      #e8a33d;       /* Pack Leader — ámbar */

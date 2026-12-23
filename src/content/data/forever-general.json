@@ -254,8 +254,8 @@
   },
   "siguiente": [
     {
-      "tab": "bandas",
-      "titulo": "Bandas",
+      "tab": "consumibles",
+      "titulo": "Consumibles",
       "icono": "inv_potion_32",
       "texto": "Consumibles de raid: qué llevar, cuándo tomarlo y cuánto dura."
     },

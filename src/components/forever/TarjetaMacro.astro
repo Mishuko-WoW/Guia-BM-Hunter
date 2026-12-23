@@ -1,0 +1,35 @@
+---
+// Tarjeta de una macro (icono, código y botón «Copiar»): pestaña Macros y fichas de jefes.
+// El idioma y el copiado los pone MacrosGuion.astro, una vez por página, dentro de un contenedor id="mf".
+import { getSpell } from '../../lib/spells';
+import { md } from '../../lib/markup';
+import { macroLatam } from '../../lib/macros-latam';
+
+interface Props { macro: { titulo: string; cat: string; tipo?: string; hechizo: string; desc: string; en?: string; es: string; tip?: string }; icono?: string; realm?: 'forever' | 'midnight' }
+const { macro: m, icono, realm = 'forever' } = Astro.props;
+const texto = (t = '') => md(t).replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+// Descripciones de las tarjetas sin tooltips: [[Hechizo]] / [[Hechizo>Texto]] → texto en negrita
+const plano = (t = '') => texto(t.replace(/\[\[([^\]|>]+)(?:\|[^\]>]*)?(?:>([^\]]+))?\]\]/g, (_, n, l) => `**${(l ?? n).trim()}**`));
+const tip = (nombre: string) => {
+  const s = getSpell(nombre);
+  return { 'data-name': nombre, 'data-type': s?.type ?? '', 'data-desc': s?.desc ?? '' };
+};
+---
+
+<article class="mf-card">
+  <header class="mf-card__head">
+    <img src={icono} alt="" width="48" height="48" loading="lazy" {...tip(m.hechizo)} />
+    <div class="mf-card__title">
+      <h4>{m.titulo}</h4>
+      <span class:list={['gn-tag', { 'is-new': m.tipo === '' }]}>{m.cat}</span>
+    </div>
+    <span class="tc-shot-wrap"><button type="button" class="tc-tool tc-shot mf-copy" data-mf-copy>
+      <svg class="tc-shot__ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>
+      <span data-mf-copy-txt>Copiar</span>
+    </button></span>
+  </header>
+  <p class="mf-card__desc" set:html={plano(m.desc)} />
+  <pre class="mf-code" data-en={m.en ?? m.es} data-es={m.es} data-mx={macroLatam(m.es, realm)}>{m.es}</pre>
+  {/* Pie = 4.ª fila de la rejilla: consejo y, al copiar, la línea de Ko-fi (sin fila propia se pisaban) */}
+  <div class="mf-card__pie">{m.tip && <p class="mf-card__tip" set:html={plano(m.tip)} />}</div>
+</article>

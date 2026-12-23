@@ -1201,6 +1201,7 @@
 .mf-idioma strong { color: var(--text); }
 .mf-idioma .toggle-wrap { margin: 0; }
 .mf-idioma .toggle-btn { min-width: 120px; }
+@media (max-width: 480px) { .mf-idioma .toggle-wrap { width: 100%; } .mf-idioma .toggle-btn { flex: 1 1 auto; min-width: 0; padding-inline: 8px; } }
 .mf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: var(--lv-gap); }
 /* subgrid: cabecera, texto, código y nota de las tarjetas de una misma fila quedan a la misma altura */
 .mf-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 12px; align-content: start; padding: 18px; background: var(--card); clip-path: var(--clip-card); box-shadow: inset 0 0 0 1px var(--border); transition: transform var(--t-fast) var(--ease); }
@@ -1970,7 +1971,7 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
   background: var(--diag) top right / var(--cut) var(--cut) no-repeat, var(--diag) bottom left / var(--cut) var(--cut) no-repeat;
 }
 
-/* ═══ BANDAS: preparación de raid (BandasForever.astro) ═══ */
+/* ═══ CONSUMIBLES de banda (ConsumiblesForever.astro; clases bd-*) ═══ */
 /* Etiquetas de veredicto: verde = sí la buena · azul = la barata vale · ámbar = solo progreso · rojo = no sale a cuenta */
 .bd-tag { --tc: var(--brand); display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 4px; font: 700 12.5px/1.2 var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; color: color-mix(in srgb, var(--tc) 80%, var(--text)); background: color-mix(in srgb, var(--tc) 16%, var(--card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 55%, transparent); }
 .bd-tag.is-barata { --tc: var(--q-raro); }
@@ -2062,4 +2063,412 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
   .bd-op__obj { grid-column: 1 / -1; }
   .bd-op__obj small, .bd-op__dato { font-size: 14.5px; }
   .bd-op__dato small, .bd-tag { font-size: 12.5px; }
+}
+
+/* ═══ JEFES DE BANDA (BandasForever.astro = portada, JefeForever.astro = ficha; clases jf-*) ═══ */
+.jf { --jf-amor: color-mix(in srgb, var(--tt-pink) 65%, white); --jf-sombra: color-mix(in srgb, var(--bg) 60%, black); display: grid; gap: 34px; margin-top: 22px; }
+.jf > *, .jf-dos > * { min-width: 0; }
+.jf ul, .jf ol { list-style: none; margin: 0; padding: 0; }
+.jf p { margin: 0; }
+.jf .is-ph, .jf .is-ph p { color: var(--text2); font-style: italic; }
+.jf .jf-h { margin: 0 0 18px; padding: 0 0 12px; border: 0; background: none; font-family: var(--font-display); font-size: 32px; font-weight: 800; line-height: 1; text-transform: uppercase; color: var(--text); position: relative; }
+.jf .jf-h::before { content: none; }
+.jf .jf-h::after { content: ''; position: absolute; left: 0; bottom: 0; width: 56px; height: 4px; background: var(--brand); transform: skewX(-30deg); }
+.jf h4 { margin: 0 0 4px; font-family: var(--font-display); font-size: 23px; font-weight: 700; line-height: 1.1; text-transform: uppercase; color: var(--brand-hi); }
+.jf-barras { display: inline-flex; gap: 4px; }
+.jf-barras i { width: 17px; height: 7px; transform: skewX(-20deg); background: color-mix(in srgb, var(--text) 18%, transparent); }
+.jf-barras i.on { background: var(--gold); }
+
+/* Portada */
+.jf-portada { position: relative; height: 330px; overflow: hidden; clip-path: var(--clip-card); }
+.jf-portada > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+/* Pase de imágenes: cada una entra sobre la anterior; la primera queda siempre debajo */
+.jf-portada > img + img { opacity: 0; animation: jf-pase 28s linear infinite; }
+.jf-portada > img:nth-of-type(2) { animation-delay: 7s; }
+.jf-portada > img:nth-of-type(3) { animation-delay: 14s; }
+.jf-portada > img:nth-of-type(4) { animation-delay: 21s; animation-name: jf-pase-fin; }
+@keyframes jf-pase { 0% { opacity: 0; } 5%, 31% { opacity: 1; } 31.1%, 100% { opacity: 0; } }
+@keyframes jf-pase-fin { 0% { opacity: 0; } 5%, 25% { opacity: 1; } 30%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .jf-portada > img + img { display: none; } }
+.jf-portada::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--jf-sombra), transparent 75%), linear-gradient(0deg, var(--jf-sombra), transparent 50%); }
+.jf-portada__txt { position: absolute; z-index: 1; left: 34px; right: 34px; bottom: 30px; max-width: 640px; }
+.jf .jf-portada h3 { margin: 0 0 10px; padding: 0; border: 0; background: none; font-family: var(--font-display); font-size: clamp(40px, 7vw, 72px); font-weight: 800; line-height: .95; text-transform: uppercase; color: var(--text); }
+.jf .jf-portada h3::before, .jf .jf-portada h3::after { content: none; }
+.jf-portada p { font-size: 19px; line-height: 1.45; }
+.jf .jf-raids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: -26px; }
+/* Cada raid con su imagen, su color (--c) y su efecto: destellos de cristal, rayos de sol y brasas */
+.jf-raids li { --c: var(--raid-cavernas); position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 10px; min-height: 124px; padding: 14px 18px; overflow: hidden; color: var(--text); background: var(--bg); clip-path: var(--clip-card); }
+.jf-raids .jf-raid--cima-hyjal { --c: var(--raid-hyjal); }
+.jf-raids .jf-raid--guarida-de-onyxia { --c: var(--raid-onyxia); }
+.jf-raids img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; filter: brightness(.88); }
+.jf-raids .is-on img, .jf-raids .jf-raid--guarida-de-onyxia img { filter: none; }
+.jf-raids li::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--jf-sombra) 12%, color-mix(in srgb, var(--jf-sombra) 40%, transparent) 42%, transparent 62%), linear-gradient(0deg, color-mix(in srgb, var(--c) 28%, transparent), transparent 60%); }
+.jf-raids li::after { content: ''; position: absolute; inset: 0; z-index: 3; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); border-bottom: 4px solid var(--c); }
+.jf-raids .is-on::after { border: 2px solid var(--c); border-bottom-width: 4px; box-shadow: inset 0 0 26px color-mix(in srgb, var(--c) 45%, transparent); }
+.jf-raids i { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.jf-raid--cavernas-del-tumulo i { background: linear-gradient(105deg, transparent 42%, color-mix(in srgb, var(--c) 45%, transparent) 50%, transparent 58%) no-repeat 0 0 / 300% 100%; animation: jf-destello 7s ease-in-out infinite; }
+.jf-raid--cima-hyjal i { background: linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--c) 30%, transparent) 38%, transparent 46% 56%, color-mix(in srgb, var(--c) 22%, transparent) 62%, transparent 70%); animation: jf-latido 5s ease-in-out infinite alternate; }
+.jf-raid--guarida-de-onyxia i { background: radial-gradient(80% 45% at 70% 110%, color-mix(in srgb, var(--c) 50%, transparent), transparent); animation: jf-latido 1.8s ease-in-out infinite alternate; }
+@keyframes jf-destello { 0%, 30% { background-position: 100% 0; } 75%, 100% { background-position: 0 0; } }
+@keyframes jf-latido { from { opacity: .3; } to { opacity: 1; } }
+.jf-raids div, .jf-raids span { position: relative; z-index: 4; }
+.jf-raids b { display: block; font-family: var(--font-display); font-size: 24px; text-transform: uppercase; line-height: 1.1; text-shadow: 0 2px 6px black; }
+.jf-raids small { font-size: 15px; font-weight: 600; color: var(--c); text-shadow: 0 1px 4px black; }
+.jf-raids span { display: flex; align-items: center; gap: 7px; padding: 4px 11px 4px 9px; font-size: 16px; font-weight: 600; color: var(--text); background: color-mix(in srgb, var(--jf-sombra) 80%, transparent); border-left: 3px solid var(--c); }
+.jf-raids strong { font: 800 25px/1 var(--font-display); color: var(--c); }
+.jf .jf-aviso { display: flex; align-items: center; gap: 12px; margin-top: -16px; font-size: 17px; color: var(--text2); text-decoration: none; }
+.jf-aviso b { color: var(--brand-hi); text-decoration: underline; text-underline-offset: 3px; }
+.jf > .jf-h { margin-bottom: -12px; }
+
+/* Paneles de jefes: inclinados; el que se señala se ensancha */
+.jf .jf-tira { --corte: 38px; display: flex; height: 480px; margin-right: 28px; }
+.jf .jf-tira--baja { height: 230px; }
+.jf-tira li { flex: 1 1 0; min-width: 0; margin: 0 -28px 0 0; transition: flex-grow var(--t-slow) var(--ease); }
+.jf-tira:not(.jf-tira--baja):not(:hover):not(:focus-within) li:first-child, .jf-tira li:hover, .jf-tira li:focus-within { flex-grow: 1.65; }
+.jf .jf-panel { position: relative; display: block; height: 100%; overflow: hidden; text-decoration: none; color: var(--text); background: var(--bg2); clip-path: polygon(var(--corte) 0, 100% 0, calc(100% - var(--corte)) 100%, 0 100%); }
+.jf-panel > img { width: 100%; height: 76%; object-fit: cover; filter: saturate(.85) brightness(.85); -webkit-mask: linear-gradient(black 62%, transparent); mask: linear-gradient(black 62%, transparent); transition: filter var(--t) var(--ease); }
+.jf-tira--baja .jf-panel > img { height: 100%; filter: grayscale(.5) brightness(.6); }
+.jf-panel:hover > img, .jf-panel:focus-visible > img { filter: none; }
+.jf-panel::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform var(--t) var(--ease); }
+.jf-panel:hover::after, .jf-panel:focus-visible::after { transform: none; }
+/* Jefe en construcción (`enObras`): en gris y sin enlace */
+.jf .jf-tira li.is-obras { flex-grow: 1; }
+.jf .is-obras .jf-panel { cursor: default; color: var(--text2); background: color-mix(in srgb, var(--text2) 22%, var(--bg)); filter: grayscale(1); }
+.jf .is-obras .jf-panel > img { filter: grayscale(1) brightness(.5) contrast(.8); }
+.is-obras .jf-panel::after { display: none; }
+.jf-panel__num { position: absolute; left: 50px; top: 14px; font: italic 700 46px/1 var(--font-display); text-shadow: 0 2px 12px var(--jf-sombra); }
+.jf-panel__txt { position: absolute; left: 24px; right: 46px; bottom: 22px; display: grid; gap: 7px; }
+.jf-panel__txt b { font-family: var(--font-display); font-size: 28px; font-weight: 800; line-height: 1; text-transform: uppercase; text-shadow: 0 2px 10px var(--jf-sombra); }
+.jf-panel__txt small { font-size: 15.5px; line-height: 1.3; color: var(--text2); }
+.jf .jf-puerta { display: flex; align-items: center; gap: 16px; margin: -4px 0 -14px; font: 700 21px var(--font-display); text-transform: uppercase; color: var(--gold); }
+.jf-puerta::before, .jf-puerta::after { content: ''; flex: 1; height: 1px; background: color-mix(in srgb, var(--gold) 45%, transparent); }
+
+/* Cómo se abre la puerta sellada (debajo de los jefes) */
+.jf-abrir { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: center; margin-top: -10px; padding: 24px 26px; background: var(--bg2); clip-path: var(--clip-card); }
+.jf-abrir > img { width: 100%; height: auto; clip-path: var(--clip-card); }
+.jf .jf-abrir ol { display: grid; gap: 10px; margin: 12px 0 14px; counter-reset: paso; }
+.jf-abrir li { position: relative; padding-left: 34px; font-size: 17px; line-height: 1.5; counter-increment: paso; }
+.jf-abrir li::before { content: counter(paso); position: absolute; left: 0; top: 0; font: italic 800 26px/1 var(--font-display); color: var(--gold); }
+.jf-abrir p { font-size: 17px; line-height: 1.5; }
+@media (max-width: 760px) { .jf-abrir { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 20px 18px; } .jf-abrir > img { order: -1; } }
+
+/* Ficha: tira de jefes y cabecera */
+.jf-rail { position: relative; display: flex; gap: 6px; scroll-margin-top: 10px; }
+/* Al cambiar de jefe (#jefe) la página abre en la franja del hotfix (escritorio; lo mide JefeForever.astro) o en la tira
+   (móvil): aquí la barra de pestañas no se queda pegada */
+:root:has(.jf-rail) { scroll-behavior: auto; }
+@media (min-width: 901px) { :root:has(.jf-rail) .mk-tabs { position: static; } }
+/* Cambio de jefe: fundido entre las dos páginas (view transitions, activadas con `fundido` en MainLayout).
+   La cabecera es la misma en las dos, así que no repite su animación de entrada */
+:root:has(.jf-rail) :is(.mk-brand img, .mk-claws path, .mk-changelog, .tab-panel.active > *) { animation-duration: 0s; animation-delay: 0s; }
+::view-transition-group(*) { animation-duration: .38s; animation-timing-function: var(--ease); }
+::view-transition-group(.jf-mini) { overflow: hidden; }
+::view-transition-old(.jf-mini), ::view-transition-new(.jf-mini) { height: 100%; object-fit: cover; }
+@media (min-width: 901px) { .jf-hero { view-transition-name: jf-hero; } }
+::view-transition-old(jf-hero) { animation: jf-sale-jefe .2s ease-in both; }
+::view-transition-new(jf-hero) { animation: jf-entra-jefe .42s .06s var(--ease) both; }
+@keyframes jf-sale-jefe { to { opacity: 0; } }
+@keyframes jf-entra-jefe { from { opacity: 0; transform: translateX(36px); } }
+.jf .jf-rail a { position: relative; flex: 1 1 0; min-width: 0; height: 78px; overflow: hidden; color: var(--text); text-decoration: none; box-shadow: inset 0 0 0 1px var(--border2); }
+.jf-rail img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.6) brightness(.5); transition: filter var(--t) var(--ease); }
+.jf-rail a:hover img, .jf-rail a.is-on img { filter: none; }
+.jf-rail span { position: absolute; inset: auto 0 0; padding: 18px 7px 6px; font: 700 15px/1.05 var(--font-display); text-transform: uppercase; background: linear-gradient(0deg, var(--jf-sombra) 30%, transparent); }
+.jf .jf-rail a.is-obras { cursor: default; color: var(--text2); }
+.jf .jf-rail a.is-obras img { filter: grayscale(1) brightness(.45) contrast(.8); }
+.jf-rail .is-obras small { display: block; margin-top: 3px; font-size: 12.5px; text-transform: none; }
+.jf .jf-rail a.is-on { flex-grow: 1.4; }
+.jf-rail .is-on::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--brand); }
+.jf-hero { position: relative; min-height: 440px; display: flex; align-items: center; margin-top: -12px; overflow: hidden; clip-path: var(--clip-card); background: var(--jf-sombra); }
+.jf-hero > img { position: absolute; right: 0; top: 0; width: 72%; height: 100%; object-fit: cover; -webkit-mask: linear-gradient(90deg, transparent, black 50%); mask: linear-gradient(90deg, transparent, black 50%); }
+.jf-hero__txt { position: relative; width: min(500px, 100%); padding: 34px; }
+.jf .jf-kicker { font: 700 17px var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.jf .jf-kicker a { color: inherit; }
+.jf .jf-hero h2 { margin: 8px 0 14px; padding: 0; border: 0; background: none; font-family: var(--font-display); font-size: clamp(46px, 7.4vw, 84px); font-weight: 800; line-height: .92; text-transform: uppercase; color: var(--text); }
+.jf .jf-hero h2::before, .jf .jf-hero h2::after { content: none; }
+.jf-hero__res { font-size: 19px; line-height: 1.5; }
+.jf-datos { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 24px 0 0; }
+.jf .jf-datos dt { font-size: 15px; font-weight: 600; color: var(--text2); }
+.jf-datos dd { margin: 0; }
+
+/* Botín sobre la imagen: arriba a la derecha y hacia abajo */
+.jf-botin { position: absolute; z-index: 1; right: 26px; top: 24px; display: grid; justify-items: center; gap: 10px; }
+.jf-botin > b { font: 700 17px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--gold); text-shadow: 0 1px 6px black; }
+.jf-botin ul { display: grid; gap: 16px; }
+.jf-botin li { position: relative; display: grid; justify-items: center; }
+.jf-botin small { width: min-content; margin-top: 13px; font: 700 15px/1.05 var(--font-display); text-align: center; text-transform: uppercase; color: var(--gold); text-shadow: 0 0 4px black, 0 1px 6px black; }
+.jf-botin a { display: block; border: 2px solid var(--qc, var(--border2)); border-radius: 6px; box-shadow: 0 4px 14px black; transition: transform var(--t-fast) var(--ease); }
+.jf-botin a:hover { transform: scale(1.08); }
+.jf-botin img { display: block; width: 56px; height: 56px; border-radius: 4px; }
+.jf-botin span { position: absolute; left: -13px; top: 37px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; pointer-events: none; }
+.jf-botin__bis { font: 800 15px/1 var(--font-display); color: var(--brand-ink); background: var(--gold); box-shadow: 0 0 0 2px var(--bg); }
+.jf-botin__sube svg { width: 30px; height: 30px; fill: none; stroke: var(--green); stroke-width: 4.5; filter: drop-shadow(0 0 1px black) drop-shadow(0 0 3px black); }
+
+/* Mecánicas, trabajo y mapa */
+.jf .jf-mecs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 30px; }
+.jf-mecs li { padding: 4px 0 4px 20px; border-left: 2px solid var(--border2); }
+.jf-mecs__n { display: block; margin-bottom: 8px; font: italic 700 40px/1 var(--font-display); color: var(--gold); }
+.jf-mecs img { display: block; margin-bottom: 10px; }
+.jf-mecs p, .jf-tareas p { font-size: 17.5px; line-height: 1.5; }
+.jf-job { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.jf-mapa { margin: 0; padding: 14px 16px 16px; background: var(--card); clip-path: var(--clip-card); box-shadow: inset 0 0 0 1px var(--border2); }
+.jf-sala { position: relative; aspect-ratio: 100 / 80; }
+.jf-sala svg { width: 100%; height: 100%; display: block; }
+.jf-sala__suelo { fill: var(--bg4); stroke: var(--brand-deep); stroke-width: .6; }
+.jf-sala__canto { fill: var(--jf-sombra); }
+.jf-zona { fill: color-mix(in srgb, var(--red) 22%, transparent); stroke: var(--red2); stroke-width: .45; stroke-dasharray: 1.6 1.3; }
+.jf-zona--hielo { fill: color-mix(in srgb, var(--brand-hi) 38%, transparent); stroke: none; }
+.jf-zona--sombra { fill: color-mix(in srgb, var(--jf-sombra) 75%, transparent); animation: jf-late .5s ease-in-out infinite alternate; }
+.jf-zona--golpe { fill: color-mix(in srgb, var(--red) 55%, transparent); stroke-dasharray: none; }
+.jf-zona.is-nueva { transform-box: fill-box; transform-origin: center; }
+.jf-zona.is-nueva:not(.jf-zona--sombra) { animation: jf-sale .35s var(--ease); }
+@keyframes jf-late { to { stroke-width: 1.1; } }
+.has-fondo .jf-zona { fill: color-mix(in srgb, var(--red) 34%, transparent); stroke-width: .6; }
+.has-fondo .jf-zona--golpe { fill: color-mix(in srgb, var(--red) 65%, transparent); }
+.has-fondo .jf-zona--sombra { fill: color-mix(in srgb, black 60%, transparent); }
+.has-fondo .jf-zona--hielo { fill: color-mix(in srgb, var(--brand-hi) 50%, transparent); stroke: var(--text); stroke-dasharray: none; }
+.jf-sala .jf-zona--agua { fill: color-mix(in srgb, var(--brand) 45%, transparent); stroke: var(--brand-hi); stroke-width: 1; stroke-dasharray: none; }
+.jf-sala .jf-zona--charco { fill: color-mix(in srgb, var(--green) 62%, transparent); stroke: var(--green); stroke-width: 1; stroke-dasharray: none; }
+.jf-totem { position: absolute; width: 9%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 3px solid var(--c-totem, var(--text)); border-radius: 6px; box-shadow: 0 0 14px 3px var(--c-totem, var(--text)); animation: jf-asoma .35s var(--ease); }
+.jf-totem--fuego { --c-totem: var(--red); }
+.jf-totem--viento { --c-totem: var(--text); }
+.jf-totem--agua { --c-totem: var(--brand); }
+.jf-totem--tierra { --c-totem: var(--green); }
+.jf-totem img { display: block; width: 100%; height: 100%; border-radius: 3px; }
+/* Trampas del suelo: muchas y pequeñas */
+.jf-totem[class*="--trampa"] { --c-totem: var(--dr); width: 4.2%; border-width: 1px; border-radius: 50%; box-shadow: 0 0 8px 2px var(--c-totem); }
+.jf-totem[class*="--trampa"] img { border-radius: 50%; }
+.jf-totem b { position: absolute; right: -11px; top: -12px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font: 800 15px/1 var(--font-display); color: var(--brand-ink); background: var(--c-totem, var(--text)); }
+@keyframes jf-asoma { from { opacity: 0; transform: translate(-50%, -50%) scale(.3); } }
+.jf-sala.has-fondo { overflow: hidden; background: black; }
+.jf-sala__fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.82); }
+.has-fondo svg { position: relative; }
+.has-fondo .jf-ficha { box-shadow: 0 0 0 2px var(--bg), 0 3px 8px black; }
+.jf-sala .jf-ficha--tu { box-shadow: 0 0 0 2px var(--text), 0 0 14px 4px var(--brand); }
+.jf-arrastre, .jf-nieve { opacity: 0; transition: opacity .4s; }
+.is-ventisca .jf-arrastre { opacity: .75; }
+.jf-arrastre path { fill: none; stroke: var(--text); stroke-width: .5; stroke-linecap: round; stroke-dasharray: 3 8; }
+.is-ventisca .jf-arrastre path { animation: jf-arrastra .7s linear infinite; }
+.jf-nieve { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 20% 30%, var(--text) 1.2px, transparent 2px) 0 0 / 46px 46px, radial-gradient(circle at 70% 60%, var(--text) 1.6px, transparent 2.4px) 0 0 / 74px 74px, color-mix(in srgb, var(--brand-hi) 14%, transparent); }
+.is-ventisca .jf-nieve { opacity: .8; animation: jf-nieva 1.6s linear infinite; }
+@keyframes jf-arrastra { to { stroke-dashoffset: -11; } }
+@keyframes jf-nieva { to { background-position: -46px 92px, -74px 148px, 0 0; } }
+@keyframes jf-sale { from { transform: scale(.3); opacity: 0; } }
+.jf-sala__mover { fill: none; stroke: var(--brand); stroke-width: .9; stroke-linecap: round; stroke-dasharray: .1 2.2; }
+/* Fichas redondas; el punto (x, y) es su centro. Tamaño en % para que la escala no cambie en móvil */
+.jf-ficha { --c-ficha: var(--brand); position: absolute; width: var(--t-ficha); height: auto; aspect-ratio: 1; object-fit: cover; transform: translate(-50%, -50%); border-radius: 50%; border: 3px solid var(--c-ficha); background: var(--bg); }
+.jf-ficha--jefe { --t-ficha: 15%; --c-ficha: var(--red2); }
+.jf-ficha--otro { --t-ficha: 10.5%; --c-ficha: var(--pl); }
+/* Frenada (trampa, concusión, telarañas): ficha helada con un anillo que late y su cartel */
+.jf-sala .jf-ficha.is-frenada { border-color: var(--text); filter: saturate(.7) brightness(1.1); box-shadow: 0 0 0 3px var(--brand); animation: jf-frenada .7s ease-in-out infinite alternate; }
+/* Aspecto de la manada: brillo verde en los que corren más */
+.jf-sala .jf-ficha.is-rapida { border-color: var(--green); box-shadow: 0 0 0 3px var(--green), 0 0 16px 6px var(--green); }
+@keyframes jf-frenada { to { box-shadow: 0 0 0 7px color-mix(in srgb, var(--brand) 55%, transparent); } }
+.jf-sala .jf-cartel--frena { transform: translate(-50%, -205%); }
+.jf-cartel--frena.is-visible { display: block; z-index: 2; background: var(--text); }
+/* Poder absorbido (Pozo de las Penas): ondas moradas que entran en la ficha y contador de cargas encima */
+.jf-poder { position: absolute; width: 25%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; background: radial-gradient(circle, color-mix(in srgb, var(--dr) 75%, transparent) 26%, color-mix(in srgb, var(--dr) 28%, transparent) 46%, transparent 68%); }
+.jf-sala .jf-poder svg { position: static; overflow: visible; }
+.jf-poder path { fill: none; stroke: var(--dr); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 15 9; animation: jf-absorbe .8s linear infinite; }
+.jf-poder path + path { stroke: var(--dr-soft); stroke-width: 1.5; }
+@keyframes jf-absorbe { to { stroke-dashoffset: -24; } }
+.jf-cargas { position: absolute; z-index: 3; display: grid; place-items: center; width: 28px; height: 28px; transform: translate(-50%, -150%); border-radius: 50%; border: 2px solid var(--dr-soft); font: 800 16px/1 var(--font-display); color: var(--text); background: var(--libro-violeta); pointer-events: none; }
+.jf-ficha.is-muerto { filter: grayscale(1) brightness(.45); transition: filter .4s 1.4s; }
+.jf-vidas { position: absolute; left: 3%; top: 4%; width: 27%; display: grid; gap: 7px; padding: 9px 11px; font: 700 15px/1 var(--font-display); text-transform: uppercase; background: color-mix(in srgb, var(--bg) 80%, transparent); }
+.jf-vidas[hidden] { display: none; }
+.jf-vidas span { display: grid; gap: 4px; }
+.jf-vidas i { height: 7px; background: linear-gradient(var(--red2), var(--red2)) no-repeat 0 / calc(var(--v, 1) * 100%) 100%, var(--bg4); transition: background-size 2s linear; }
+.jf-ficha--mascota { --t-ficha: 5.5%; --c-ficha: var(--gold); border-width: 2px; border-radius: 28%; } /* pequeña y cuadrada: no es un jugador de la banda */
+.jf-ficha--tanque { --t-ficha: 8.5%; --c-ficha: var(--text2); }
+.jf-ficha--tu { --t-ficha: 7.5%; z-index: 1; } /* algo menor que los demás jugadores; se distingue por el brillo */
+.jf-ficha--rango { --t-ficha: 8%; --c-ficha: var(--brand-deep); }
+.jf-cartel { display: none; position: absolute; z-index: 3; transform: translate(-50%, -180%); padding: 3px 9px; font: 800 15px/1.2 var(--font-display); text-transform: uppercase; color: var(--brand-ink); background: var(--gold); pointer-events: none; }
+.jf-cartel.is-corre, .jf-cartel.is-pega { display: block; }
+.jf-cartel.is-pega { background: var(--brand); }
+.jf-marco .jf-sala .jf-cartel.is-abajo { transform: translate(-50%, 95%); }
+/* Carteles del mapa: qué es cada zona y a qué distancia van dos fichas */
+.jf-nota { position: absolute; z-index: 2; transform: translateX(-50%); padding: 2px 7px; font: 700 13px/1.2 var(--font-body); white-space: nowrap; color: var(--text); background: color-mix(in srgb, var(--bg) 84%, transparent); pointer-events: none; }
+.jf-nota:empty { display: none; } /* `separa` sin texto: solo la línea */
+.jf-nota.is-arriba { transform: translate(-50%, -100%); }
+.jf-nota--lejos, .jf-nota--cerca, .jf-nota--mal { transform: translate(-50%, -50%); color: var(--c-hilo); }
+.jf-nota--lejos, .jf-hilo--lejos { --c-hilo: var(--gold); }
+.jf-nota--cerca, .jf-hilo--cerca { --c-hilo: var(--green); }
+.jf-nota--mal, .jf-hilo--mal { --c-hilo: var(--red2); }
+.jf-hilo { stroke: var(--c-hilo); stroke-width: .8; stroke-linecap: round; stroke-dasharray: 1.4 1.6; }
+/* Encantados: camino hacia el jefe y corazones que salen de la ficha */
+.jf-camino { fill: none; stroke: var(--jf-amor); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2.4 2; animation: jf-camino .6s linear infinite; }
+.jf-punta { fill: var(--jf-amor); }
+@keyframes jf-camino { to { stroke-dashoffset: -4.4; } }
+.jf-amor { position: absolute; z-index: 3; width: 0; height: 0; pointer-events: none; }
+.jf-amor i { position: absolute; left: -9px; top: -34px; width: 18px; height: 17px; background: var(--jf-amor); clip-path: path('M9 17C3 12 0 9 0 5a4.7 4.7 0 0 1 9-2 4.7 4.7 0 0 1 9 2c0 4-3 7-9 12Z'); animation: jf-amor 1.8s ease-out infinite; }
+.jf-amor i:nth-child(2) { left: -26px; top: -24px; scale: .8; animation-delay: -.45s; }
+.jf-amor i:nth-child(3) { left: 9px; top: -26px; scale: .9; animation-delay: -.9s; }
+.jf-amor i:nth-child(4) { left: -2px; top: -18px; scale: .65; animation-delay: -1.35s; }
+@keyframes jf-amor { 0% { transform: translateY(12px) scale(.4); opacity: 0; } 20% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(-26px) scale(1.1); opacity: 0; } }
+.jf-tiro { position: absolute; opacity: 0; pointer-events: none; }
+.jf-tiro--bola { width: 6%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--text), var(--brand-hi)); }
+.jf-rayo { fill: none; stroke: var(--text); stroke-width: .9; stroke-linejoin: round; stroke-dasharray: 1; opacity: 0; }
+.jf-rayo--luz { stroke: var(--dr); stroke-width: 2.8; filter: blur(.7px); }
+.jf-tiro--concusion { z-index: 3; width: 12%; height: 9px; border-radius: 5px; background: linear-gradient(90deg, transparent, var(--brand) 45%, var(--text)); box-shadow: 0 0 12px 3px var(--brand); }
+.jf-tiro--tiro { width: 5%; height: 3px; border-radius: 2px; background: var(--brand-hi); }
+.jf-momentos { display: none; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.is-lista .jf-momentos { display: flex; }
+.jf-momentos button { flex: 1 1 auto; min-height: 44px; padding: 8px 12px; font: 700 16px/1.2 var(--font-body); color: var(--text2); background: var(--bg4); border: 1px solid var(--border2); cursor: pointer; }
+.jf-momentos button:hover { color: var(--text); border-color: var(--brand); }
+.jf-momentos button[aria-pressed="true"] { color: var(--brand-ink); background: var(--brand); border-color: var(--brand); }
+.jf-relato { position: relative; display: flex; gap: 14px; align-items: center; min-height: 92px; margin-top: 10px; padding: 10px 14px; background: var(--bg4); }
+.jf-relato p { margin: 0; font-size: 17px; line-height: 1.4; }
+.jf-relato i { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--brand); transform: scaleX(0); transform-origin: left; }
+/* El mapa entero pausa y reanuda; en pausa, un play en el centro */
+.is-lista .jf-marco { position: relative; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.is-lista.is-parada .jf-marco::after { content: ''; position: absolute; z-index: 4; left: 50%; top: 50%; width: 72px; height: 72px; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; background: color-mix(in srgb, var(--bg) 82%, transparent); box-shadow: 0 0 0 2px var(--brand); }
+.is-lista.is-parada .jf-marco::before { content: ''; position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-36%, -50%); border-left: 26px solid var(--brand); border-block: 16px solid transparent; pointer-events: none; }
+.jf-mandos { display: none; flex: none; gap: 6px; align-items: center; }
+.is-lista .jf-mandos { display: flex; }
+.jf-pausa, .jf-salto { display: grid; flex: none; width: 44px; height: 44px; padding: 0; place-items: center; color: var(--brand); background: none; border: 1px solid var(--border2); cursor: pointer; }
+.jf-pausa:hover, .jf-salto:hover:enabled { border-color: var(--brand); }
+.jf-salto:disabled { opacity: .35; cursor: default; }
+.jf-salto::before { content: ''; width: 11px; height: 11px; margin-left: 5px; border: solid currentColor; border-width: 0 0 3px 3px; transform: rotate(45deg); }
+.jf-salto--sig::before { margin: 0 5px 0 0; transform: rotate(225deg); }
+.jf-cuenta { min-width: 46px; font: 700 16px/1 var(--font-body); text-align: center; color: var(--text2); }
+.jf-pausa::before { content: ''; border-left: 14px solid currentColor; border-block: 9px solid transparent; }
+.jf-pausa.is-anda::before { width: 14px; height: 16px; border: solid currentColor; border-width: 0 5px; }
+.jf-mapa figcaption { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 15.5px; color: var(--text2); }
+.jf-mapa figcaption span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 7px; border-radius: 50%; background: var(--brand); }
+.jf-mapa figcaption .is-jefe::before { background: var(--red2); }
+.jf-mapa figcaption .is-otro::before { background: var(--pl); }
+.jf-mapa .is-mascota::before { background: var(--gold); }
+.jf-mapa figcaption .is-rango::before { background: var(--brand-deep); }
+.jf-mapa figcaption .is-hielo::before { background: color-mix(in srgb, var(--brand-hi) 55%, transparent); }
+.jf-mapa figcaption .is-agua::before { background: color-mix(in srgb, var(--brand) 45%, transparent); box-shadow: 0 0 0 1px var(--brand-hi); }
+.jf-mapa figcaption .is-totem::before { border-radius: 3px; background: var(--red); }
+.jf-mapa .is-tanque::before { background: var(--text2); }
+.jf-mapa figcaption .is-peligro::before { background: color-mix(in srgb, var(--red) 30%, transparent); box-shadow: 0 0 0 1px var(--red2); }
+
+/* Listas, vídeo y navegación */
+.jf .box { margin: 0; }
+.jf-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 44px; }
+.jf-lista li { display: flex; gap: 15px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.jf-lista img { flex: none; box-shadow: 0 0 0 1px var(--border2); }
+.jf-lista li a { font-size: 18px; font-weight: 700; }
+.jf-lista p { font-size: 16.5px; line-height: 1.45; color: var(--text2); }
+.jf .jf-mas { margin-top: 12px; font-size: 16.5px; color: var(--text2); }
+.jf-mochila { display: flex; flex-wrap: wrap; gap: 18px 22px; align-items: center; }
+.jf-mochila__txt { flex: 1 1 230px; display: grid; gap: 12px; }
+.jf-mochila__txt p { font-size: 17.5px; line-height: 1.5; }
+/* Aviso especial de un jefe (`aviso`): lo que mata a la mascota o provoca un wipe */
+.jf-ojo { padding: 24px 26px 26px; background: linear-gradient(color-mix(in srgb, var(--red) 20%, transparent), transparent 70%), var(--card); clip-path: var(--clip-card); box-shadow: inset 0 0 0 2px var(--red2); }
+.jf-ojo header { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+.jf-ojo header img { flex: none; border: 2px solid var(--red2); border-radius: 6px; }
+.jf .jf-ojo h3 { margin: 0 0 6px; padding: 0; border: 0; background: none; font: 800 32px/1.05 var(--font-display); text-transform: uppercase; color: var(--text); }
+.jf .jf-ojo h3::before, .jf .jf-ojo h3::after { content: none; }
+.jf-ojo header p { font-size: 19px; line-height: 1.45; }
+.jf .jf-ojo ol { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; counter-reset: ojo; }
+.jf-ojo li { counter-increment: ojo; position: relative; padding: 16px 18px 18px 62px; background: color-mix(in srgb, var(--bg) 55%, transparent); box-shadow: inset 0 0 0 1px var(--border2); }
+.jf-ojo li::before { content: counter(ojo); position: absolute; left: 18px; top: 14px; font: 800 38px/1 var(--font-display); color: var(--red2); }
+.jf-ojo li p { font-size: 17.5px; line-height: 1.5; }
+@media (max-width: 900px) {
+  .jf-ojo { padding: 18px 16px; }
+  .jf-ojo header { align-items: flex-start; gap: 14px; }
+  .jf-ojo header img { width: 48px; height: 48px; }
+  .jf .jf-ojo h3 { font-size: 26px; }
+  .jf-ojo header p { font-size: 17.5px; }
+  .jf .jf-ojo ol { grid-template-columns: minmax(0, 1fr); }
+  .jf-ojo li { padding-left: 52px; }
+  .jf-ojo li::before { left: 14px; }
+}
+.jf-errores li { position: relative; padding: 12px 0 12px 32px; font-size: 17.5px; line-height: 1.45; border-bottom: 1px solid var(--border); }
+.jf-errores li::before { content: '×'; position: absolute; left: 4px; top: 8px; font: 700 28px/1 var(--font-display); color: var(--red2); }
+.jf #mf { --lv-gap: 18px; }
+.jf .mf-idioma { margin: 0 0 18px; }
+.jf .jf-cds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px 44px; }
+.jf-cds li { display: grid; grid-template-columns: 64px 1fr; gap: 18px; align-items: center; }
+.jf-cds p { font-size: 17.5px; line-height: 1.5; }
+.jf .jf-cds h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.jf-uso { padding: 4px 9px; font: 700 15px/1.1 var(--font-display); text-transform: uppercase; color: var(--brand-ink); background: var(--brand); }
+.jf-uso.is-guardar { background: var(--gold); }
+.jf-video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; border: 2px solid var(--brand-deep); background: var(--jf-sombra); }
+button.jf-video { cursor: pointer; }
+.jf-video img { width: 100%; height: 100%; object-fit: cover; transition: filter var(--t) var(--ease); }
+button.jf-video:hover img { filter: brightness(1.15); }
+.jf-video.is-pronto img { filter: brightness(.5) saturate(.7); }
+.jf-video i { position: absolute; left: 50%; top: 50%; width: 96px; height: 66px; transform: translate(-50%, -50%); border-radius: 16px; background: var(--red); }
+.jf-video i::after { content: ''; position: absolute; left: 37px; top: 18px; border-left: 27px solid var(--text); border-block: 15px solid transparent; }
+.jf-video.is-pronto i { background: color-mix(in srgb, var(--bg) 70%, transparent); box-shadow: 0 0 0 2px var(--text2); }
+.jf-video span { position: absolute; left: 26px; bottom: 20px; font-size: 17px; }
+.jf-video span b { display: block; font: 800 30px/1.1 var(--font-display); text-transform: uppercase; }
+.jf-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.jf .jf-nav a { position: relative; display: flex; align-items: center; min-height: 128px; padding: 18px 24px; overflow: hidden; color: var(--text); text-decoration: none; background: var(--card); box-shadow: inset 0 0 0 1px var(--border2); }
+.jf-nav img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.75); transition: filter var(--t) var(--ease); }
+.jf-nav a:hover img { filter: none; }
+.jf-nav a::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--jf-sombra) 20%, transparent 72%); }
+.jf-nav a:last-child::before { transform: scaleX(-1); }
+/* La figura, al lado contrario del texto */
+@media (min-width: 761px) { .jf-nav img { transform: translateX(14%); } .jf-nav a:last-child img { transform: translateX(-14%); } }
+.jf .jf-nav .jf-nav__raid { transform: none; }
+.jf .jf-nav a:last-child .jf-nav__raid { transform: scaleX(-1); }
+.jf-nav span { position: relative; z-index: 2; text-shadow: 0 2px 6px black; }
+.jf-nav a:last-child { justify-content: flex-end; text-align: right; }
+.jf-nav small { display: block; font-size: 16px; color: var(--gold); }
+.jf-nav b { font: 800 29px/1.05 var(--font-display); text-transform: uppercase; }
+
+.jf-marco__fondo { display: none; }
+.jf-mapa figcaption:empty { display: none; }
+/* El mapa ocupa el ancho (momentos encima, pausa y explicación debajo) y «Tu trabajo» va en tarjetas */
+.jf .jf-tareas { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.jf .jf-tareas li { grid-column: span 2; display: block; padding: 18px 20px 20px; border: 0; background: var(--card); clip-path: var(--clip-card); box-shadow: inset 0 0 0 1px var(--border2); }
+.jf .jf-tareas li > img { float: left; width: 46px; height: 46px; margin-right: 14px; }
+.jf .jf-tareas h4 { display: flex; align-items: center; min-height: 46px; margin-bottom: 12px; }
+.jf .jf-tareas p { clear: left; }
+/* Última fila con dos tarjetas: a medias, sin hueco */
+.jf .jf-tareas li:nth-child(3n + 1):nth-last-child(2), .jf .jf-tareas li:nth-child(3n + 2):last-child { grid-column: span 3; }
+@media (min-width: 901px) {
+  .jf .jf-momentos button { min-height: 50px; font-size: 18px; }
+  .jf-marco { position: relative; aspect-ratio: 1600 / 896; overflow: hidden; }
+  .jf-marco .jf-marco__fondo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .jf-marco .jf-sala { position: absolute; left: var(--izq); top: 0; width: var(--sala); height: 100%; aspect-ratio: auto; overflow: visible; background: none; }
+  .jf-marco .jf-nieve { left: -25%; right: -25%; width: auto; }
+  .jf-marco .jf-vidas { left: -18%; }
+  .jf-marco .jf-sala__fondo { display: none; }
+  .jf-marco .jf-cartel { transform: translate(-50%, -250%); font-size: 17px; }
+  .jf-marco .jf-cartel--frena { transform: translate(-50%, -290%); }
+  .jf-marco .jf-nota { font-size: 16px; }
+  .jf-cargas { width: 38px; height: 38px; font-size: 21px; transform: translate(-50%, -165%); }
+  .jf-marco .jf-sala svg { overflow: visible; }
+  .jf .jf-relato { min-height: 78px; padding: 14px 20px; }
+  .jf .jf-relato p { font-size: 20px; }
+}
+
+@media (max-width: 900px) {
+  .jf { gap: 28px; }
+  .jf .jf-tareas { grid-template-columns: minmax(0, 1fr); }
+  .jf .jf-tareas li { grid-column: auto; }
+  .jf-portada { height: 270px; }
+  .jf-portada__txt { left: 20px; right: 20px; bottom: 34px; }
+  .jf .jf-raids { grid-template-columns: 1fr; }
+  .jf .jf-aviso { margin-top: -8px; }
+  .jf .jf-tira, .jf .jf-tira--baja { flex-direction: column; gap: 8px; height: auto; margin: 0; }
+  .jf .jf-tira li { flex: none; margin: 0; }
+  .jf .jf-panel { height: 152px; clip-path: var(--clip-card); }
+  .jf .jf-panel > img { position: absolute; right: 0; width: 68%; height: 100%; -webkit-mask: linear-gradient(90deg, transparent, black 55%); mask: linear-gradient(90deg, transparent, black 55%); }
+  .jf-panel__num { left: 18px; top: 12px; font-size: 32px; color: var(--gold); }
+  .jf-panel__txt { left: 18px; right: 34%; bottom: 16px; }
+  .jf-rail { overflow-x: auto; margin: 0 -14px; padding: 0 14px 4px; scroll-snap-type: x proximity; }
+  .jf .jf-rail a { flex: 0 0 132px; scroll-snap-align: center; }
+  .jf-hero { min-height: 0; display: block; }
+  .jf-hero > img { position: static; display: block; width: 100%; height: 230px; -webkit-mask: linear-gradient(black 60%, transparent); mask: linear-gradient(black 60%, transparent); }
+  .jf-hero__txt { width: auto; margin-top: -46px; padding: 0 18px 24px; }
+  .jf-dos { grid-template-columns: minmax(0, 1fr); }
+  .jf .jf-mecs { gap: 20px; }
+  .jf-botin { right: 16px; top: 14px; }
+  .jf-botin > b { display: none; }
+  .jf-botin ul { gap: 12px; }
+  .jf-botin img { width: 48px; height: 48px; }
+  .jf-botin span { top: 29px; }
+  .jf-mochila { justify-content: center; }
+  .jf-ficha { border-width: 2px; }
+  .jf-ficha--tu { border-width: 3px; }
+  .jf-relato { flex-direction: column; align-items: stretch; gap: 10px; min-height: 190px; }
+  .jf-mandos { justify-content: center; }
+  .jf-nav b { font-size: 21px; }
+  .jf .jf-nav a { padding: 14px; }
 }

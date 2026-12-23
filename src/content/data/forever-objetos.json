@@ -324,6 +324,46 @@
       "nombre": "Ankle Slicers",
       "calidad": 4,
       "icono": "inv_throwingknife_07"
+    },
+    "13456": {
+      "nombre": "Poción de protección de Escarcha superior",
+      "calidad": 1,
+      "icono": "inv_potion_20"
+    },
+    "13458": {
+      "nombre": "Poción de protección de Naturaleza superior",
+      "calidad": 1,
+      "icono": "inv_potion_22"
+    },
+    "9224": {
+      "nombre": "Poción de matanza de demonios",
+      "calidad": 1,
+      "icono": "inv_potion_27"
+    },
+    "13457": {
+      "nombre": "Poción de protección de Fuego superior",
+      "calidad": 1,
+      "icono": "inv_potion_24"
+    },
+    "18641": {
+      "nombre": "Dinamita densa",
+      "calidad": 1,
+      "icono": "inv_misc_bomb_06"
+    },
+    "13459": {
+      "nombre": "Poción de protección de las Sombras superior",
+      "calidad": 1,
+      "icono": "inv_potion_23"
+    },
+    "13461": {
+      "nombre": "Poción de protección de Arcana superior",
+      "calidad": 1,
+      "icono": "inv_potion_83"
+    },
+    "19440": {
+      "nombre": "Antídoto potente",
+      "calidad": 1,
+      "icono": "inv_drink_14"
     }
   },
   "spell": {

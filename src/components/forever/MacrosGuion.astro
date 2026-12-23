@@ -1,0 +1,44 @@
+---
+// Selector de idioma y botón «Copiar» de las macros (contenedor id="mf").
+---
+
+<script is:inline>
+  (function () {
+    const root = document.getElementById('mf');
+    if (!root) return;
+    const btns = root.querySelectorAll('[data-mf-idioma]');
+    let idioma = 'es';
+    const poner = (i) => {
+      idioma = i;
+      btns.forEach((b) => {
+        const on = b.dataset.mfIdioma === i;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      root.querySelectorAll('pre.mf-code').forEach((pre) => { pre.textContent = pre.dataset[i] || pre.dataset.es; });
+    };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      poner(b.dataset.mfIdioma);
+      try { localStorage.setItem('fv-macro-idioma', idioma); } catch (e) {}
+    }));
+    let guardado = null;
+    try { guardado = localStorage.getItem('fv-macro-idioma'); } catch (e) {}
+    if (guardado && root.querySelector('[data-mf-idioma="' + guardado + '"]')) poner(guardado);
+
+    root.querySelectorAll('[data-mf-copy]').forEach((btn) => btn.addEventListener('click', () => {
+      const card = btn.closest('.mf-card');
+      const code = card.querySelector('pre.mf-code').textContent.trim();
+      const lbl = btn.querySelector('[data-mf-copy-txt]');
+      const fin = (txt, ok) => {
+        lbl.textContent = txt;
+        btn.classList.toggle('is-ok', ok);
+        setTimeout(() => { lbl.textContent = 'Copiar'; btn.classList.remove('is-ok'); }, 1500);
+      };
+      navigator.clipboard.writeText(code).then(() => {
+        fin('Copiada', true);
+        if (window.mkApoyo) mkApoyo(card.querySelector('.mf-card__pie'), 'macro', '¿Te ha servido la macro?');
+      }, () => fin('Error', false));
+      if (window.gtag) gtag('event', 'macro_copiar', { macro: card.querySelector('h4').textContent, idioma: idioma });
+    }));
+  })();
+</script>

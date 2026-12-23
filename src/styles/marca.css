@@ -189,21 +189,21 @@ strong { color: var(--text); font-weight: 700; }
 }
 .mk-tabs__inner {
   max-width: 1180px; margin: 0 auto; padding: 0 16px;
-  display: flex; gap: 2px; justify-content: center; flex-wrap: wrap;
+  display: flex; gap: 2px; justify-content: center; /* siempre en una línea */
 }
 .mk-tab {
   position: relative;
   appearance: none; border: 0; background: none; cursor: pointer;
-  padding: 16px 16px 14px;
+  padding: 16px 12px 14px;
   font: 700 15px/1 var(--font-display);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--text2);
   transition: color var(--t-fast);
 }
 .mk-tab::after {
   content: '';
-  position: absolute; left: 14px; right: 14px; bottom: -1px; height: 3px;
+  position: absolute; left: 10px; right: 10px; bottom: -1px; height: 3px;
   background: var(--brand);
   transform: scaleX(0);
   transform-origin: left;
@@ -227,6 +227,14 @@ a.mk-tab[hidden] { display: none; }
 }
 .mk-tab--cta::after { display: none; }
 .mk-tab--cta:hover, .mk-tab--cta.active { color: var(--brand-ink); background: var(--brand-fill-hi); transform: translateY(-1px); }
+
+/* «Nuevo» va encima del nombre, sin ocupar ancho */
+.mk-tab .mk-tab__new { position: absolute; top: 1px; right: 8px; margin: 0; padding: 2px 4px; font-size: 9px; }
+@media (max-width: 1180px) {
+  .mk-tab { padding-inline: 8px; font-size: 14px; letter-spacing: 0.04em; }
+  .mk-tab::after { left: 6px; right: 6px; }
+  .mk-tab--cta { padding-inline: 12px; }
+}
 
 /* ─── TÍTULOS ─── */
 .tab-panel h2 {
@@ -603,9 +611,9 @@ a.mk-tab[hidden] { display: none; }
 @keyframes mk-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
 /* ─── MÓVIL ─── */
-@media (max-width: 1100px) {
+@media (max-width: 960px) {
   .mk-tabs__inner {
-    flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none;
+    justify-content: flex-start; overflow-x: auto; scrollbar-width: none;
     mask-image: linear-gradient(90deg, #000 92%, transparent);
   }
   .mk-tabs__inner::-webkit-scrollbar { display: none; }

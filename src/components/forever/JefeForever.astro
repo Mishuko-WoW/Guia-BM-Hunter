@@ -1,0 +1,267 @@
+---
+// Ficha de un jefe de banda (Forever): tira de jefes, cabecera con el botín, mecánicas, trabajo del Hunter BM con el mapa del combate (MapaJefe.astro),
+// cooldowns, consejo, qué llevar, errores, macros (solo si hay), vídeo y anterior/siguiente.
+// Lo que falte en forever-jefes.json sale con el texto de `plantilla` (clase is-ph: gris y cursiva).
+import { JEFES, PLANTILLA as P, buscaJefe, botinDe, jefePath, mini } from '../../lib/jefes-forever';
+import objetos from '../../content/data/forever-objetos.json';
+import { tabPath } from '../../lib/seo';
+import { iconUrl, foreverIcon, getSpell } from '../../lib/spells';
+import { md } from '../../lib/markup';
+import Barras from './BarrasJefe.astro';
+import MapaJefe from './MapaJefe.astro';
+import TarjetaMacro from './TarjetaMacro.astro';
+import MacrosGuion from './MacrosGuion.astro';
+import IdiomaMacros from './IdiomaMacros.astro';
+
+interface Props { id: string }
+const j = buscaJefe(Astro.props.id);
+const hermanos = JEFES.filter((x) => x.raid.id === j.raid.id);
+const abierto = (x?: (typeof hermanos)[number]) => (x?.enObras ? undefined : x);
+const anterior = abierto(hermanos[j.numero - 2]);
+const siguiente = abierto(hermanos[j.numero]);
+const mapa = j.mapa ?? P.mapa;
+const botin = botinDe(j);
+const OBJ = objetos.item as Record<string, { nombre: string; calidad: number; icono: string }>;
+const consumibles = (j.consumibles ?? P.consumibles).map((c) => {
+  if (c.id && !OBJ[c.id]) throw new Error(`forever-objetos.json: falta el objeto ${c.id} (${j.nombre})`);
+  return { ...c, obj: OBJ[c.id] as (typeof OBJ)[string] | undefined };
+});
+const CASILLAS = 12;
+const bolsa = (j.mochila?.items ?? []).map((id) => {
+  if (!OBJ[id]) throw new Error(`forever-objetos.json: falta el objeto ${id} (${j.nombre})`);
+  return { id, ...OBJ[id] };
+});
+const url = (id: number) => `https://www.wowhead.com/forever/es/item=${id}`;
+const ph = (campo: keyof typeof P) => ({ 'is-ph': j[campo] === undefined });
+const cooldowns = j.cooldowns ?? P.cooldowns;
+for (const h of [...cooldowns, ...(j.macros ?? [])]) if (!getSpell(h.hechizo)) throw new Error(`forever-jefes.json: «${h.hechizo}» no está en spells.json (${j.nombre})`);
+const DATOS = [['Dificultad', j.dificultad], ['Movimiento', j.movimiento], ['Gasto de maná', j.mana]] as const;
+---
+
+<div id="tab-bandas" class="tab-panel active">
+<div class="jf">
+  <nav class="jf-rail" id="jefe" aria-label={`Jefes de ${j.raid.nombre}`}>
+    {hermanos.map((x) => (
+      <a href={x.enObras ? undefined : `${jefePath(x.id)}#jefe`} class:list={{ 'is-on': x.id === j.id, 'is-obras': x.enObras }} aria-current={x.id === j.id ? 'page' : undefined} data-img={x.enObras ? undefined : x.imagen} style={`view-transition-name:jf-${x.id};view-transition-class:jf-mini`}>
+        <img src={mini(x.imagen)} alt="" width="280" height="163" style={`object-position:${x.foco}`} />
+        <span>{x.numero}. {x.nombre}{x.enObras && <small>En construcción</small>}</span>
+      </a>
+    ))}
+  </nav>
+  <script is:inline>
+    {
+      const t = document.getElementById('jefe'), a = t.querySelector('.is-on'), franja = document.querySelector('.mk-patch');
+      // Móvil: la tira empieza con el jefe actual a la vista
+      t.scrollLeft = a.offsetLeft - (t.clientWidth - a.offsetWidth) / 2;
+      // Escritorio: «#jefe» deja arriba la franja del hotfix, con las pestañas a la vista
+      if (franja && innerWidth > 900) t.style.scrollMarginTop = t.getBoundingClientRect().top - franja.getBoundingClientRect().top + 'px';
+      // Al apuntar a un jefe se van cargando su página y su imagen, para que el cambio no dé tirones
+      const trae = (e) => {
+        const x = e.target.closest('a[data-img]');
+        if (!x || x.dataset.lista || x === a) return;
+        x.dataset.lista = 1;
+        new Image().src = x.dataset.img;
+        document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: x.href.split('#')[0] }));
+      };
+      for (const ev of ['pointerover', 'focusin', 'touchstart']) t.addEventListener(ev, trae, { passive: true });
+    }
+  </script>
+
+  <header class="jf-hero" id="jefe-cab">
+    <img src={j.imagen} alt={j.nombre} width="1400" height="816" fetchpriority="high" decoding="sync" style={`object-position:${j.foco}`} />
+    <div class="jf-hero__txt">
+      <p class="jf-kicker"><a href={tabPath('forever', 'bandas')}>{j.raid.nombre}</a> · Jefe {j.numero}</p>
+      <h2>{j.nombre}</h2>
+      <p class:list={['jf-hero__res', ph('resumen')]} set:html={md(j.resumen ?? P.resumen)} />
+      <dl class="jf-datos">
+        {DATOS.map(([n, v]) => <div><dt>{n}</dt><dd><Barras valor={v} etiqueta={n} /></dd></div>)}
+      </dl>
+    </div>
+    {!!botin.length && (
+      <div class="jf-botin">
+        <b>Botín</b>
+        <ul>
+          {botin.map((o) => {
+            const que = o.marca === 'bis' ? 'BiS de raid' : o.marca === 'mayor' ? 'Mejora mayor' : o.marca === 'menor' ? 'Mejora menor' : `Mejora situacional: ${o.nota.toLowerCase()}`;
+            return (
+              <li>
+                <a class={`q${o.calidad}`} href={url(o.id)} target="_blank" rel="noopener" aria-label={`${o.nombre} (${o.slot}): ${que}`} data-wh-icon-added="true">
+                  <img src={iconUrl(o.icono)} alt="" width="56" height="56" />
+                </a>
+                {o.marca === 'bis' ? <span class="jf-botin__bis" title={que}>BiS</span> : (
+                  <span class="jf-botin__sube" title={que}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={o.marca === 'mayor' ? 'M4 12 12 4l8 8M4 21l8-8 8 8' : 'M4 16l8-8 8 8'} /></svg>
+                  </span>
+                )}
+                {o.nota && <small>{o.nota}</small>}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    )}
+  </header>
+
+  {!j.listo && (
+    <div class="box box-info">
+      <div class="box-title">Guía en preparación</div>
+      Todavía estoy escribiendo este jefe. Lo que ves en gris se irá completando.
+    </div>
+  )}
+
+  <section>
+    <h3 class="jf-h">Mecánicas</h3>
+    <ol class:list={['jf-mecs', ph('mecanicas')]}>
+      {(j.mecanicas ?? P.mecanicas).map((m, i) => (
+        <li>
+          {m.icono ? <img src={iconUrl(m.icono)} alt="" width="52" height="52" loading="lazy" /> : <span class="jf-mecs__n" aria-hidden="true">{i + 1}</span>}
+          <h4>{m.titulo}</h4>
+          <p set:html={md(m.texto)} />
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  {j.aviso && (
+    <section class="jf-ojo" aria-labelledby="jf-ojo">
+      <header>
+        <img src={iconUrl(j.aviso.icono)} alt="" width="64" height="64" loading="lazy" />
+        <div><h3 id="jf-ojo">{j.aviso.titulo}</h3><p set:html={md(j.aviso.texto)} /></div>
+      </header>
+      <ol>{j.aviso.pasos.map((p) => <li><h4>{p.titulo}</h4><p set:html={md(p.texto)} /></li>)}</ol>
+    </section>
+  )}
+
+  <section>
+    <h3 class="jf-h">Tu trabajo como Hunter BM</h3>
+    <div class="jf-job">
+      <MapaJefe mapa={mapa} nombre={j.nombre} cara={j.cara} ejemplo={!j.mapa} />
+      <ul class:list={['jf-tareas', ph('trabajo')]}>
+        {(j.trabajo ?? P.trabajo).map((t) => (
+          <li>
+            <img src={iconUrl(t.icono)} alt="" width="56" height="56" loading="lazy" />
+            <div><h4>{t.titulo}</h4><p set:html={md(t.texto)} /></div>
+          </li>
+        ))}
+      </ul>
+
+    </div>
+  </section>
+
+  <section>
+    <h3 class="jf-h">Cooldowns</h3>
+    <ul class:list={['jf-cds', ph('cooldowns')]}>
+      {cooldowns.map((c) => (
+        <li>
+          <img src={foreverIcon(c.hechizo)} alt="" width="64" height="64" loading="lazy" />
+          <div>
+            <h4>{c.hechizo}{c.uso && <span class={`jf-uso is-${c.uso}`}>{c.uso === 'cd' ? 'A cooldown' : 'Guárdalo'}</span>}</h4>
+            <p set:html={md(c.texto)} />
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="box box-tip">
+    <div class="box-title">Un consejo</div>
+    <span class:list={[ph('consejo')]} set:html={md(j.consejo ?? P.consejo)} />
+  </div>
+
+  <div class="jf-dos">
+    <section>
+      <h3 class="jf-h">Qué llevar</h3>
+      {j.mochila ? (
+        <div class="jf-mochila">
+          <div class="bd-saco">
+            <div class="bd-saco__cab"><img src={iconUrl('inv_misc_bag_08')} alt="" width="30" height="30" loading="lazy" /><b>Mochila</b></div>
+            <div class="bd-saco__rejilla">
+              {bolsa.map((o) => (
+                <a class={`bd-saco__casilla q${o.calidad}`} href={url(o.id)} target="_blank" rel="noopener" title={o.nombre} data-wh-icon-added="true">
+                  <img src={iconUrl(o.icono)} alt={o.nombre} width="44" height="44" loading="lazy" />
+                </a>
+              ))}
+              {Array.from({ length: Math.max(0, CASILLAS - bolsa.length) }, () => <span class="bd-saco__casilla is-vacia" />)}
+            </div>
+          </div>
+          <div class="jf-mochila__txt">
+            <p set:html={md(j.mochila.texto)} />
+            {j.mochila.extra && <p set:html={md(j.mochila.extra)} />}
+          </div>
+        </div>
+      ) : (
+        <ul class:list={['jf-lista', ph('consumibles')]}>
+          {consumibles.map((c) => (
+            <li>
+              <img class={c.obj ? `q${c.obj.calidad}` : ''} src={iconUrl(c.obj?.icono ?? 'inv_potion_32')} alt="" width="44" height="44" loading="lazy" />
+              <div>
+                {c.obj && <a class={`q${c.obj.calidad}`} href={url(c.id)} target="_blank" rel="noopener" data-wh-icon-added="true">{c.obj.nombre}</a>}
+                <p set:html={md(c.texto)} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p class="jf-mas">Qué hace cada cosa y cuánto dura, en <a href={tabPath('forever', 'consumibles')}>Consumibles</a>.</p>
+    </section>
+    <section>
+      <h3 class="jf-h">Errores comunes</h3>
+      <ul class:list={['jf-errores', ph('errores')]}>
+        {(j.errores ?? P.errores).map((e) => <li set:html={md(e)} />)}
+      </ul>
+    </section>
+  </div>
+
+  {!!j.macros?.length && (
+    <section>
+      <h3 class="jf-h">Macros</h3>
+      <div id="mf">
+        <div class="mf-idioma">
+          <p>Elige el idioma de tu juego: los nombres de las habilidades tienen que coincidir.</p>
+          <IdiomaMacros />
+        </div>
+        <div class="mf-grid">
+          {j.macros.map((m) => <TarjetaMacro macro={{ ...m, cat: m.ejemplo ? 'De ejemplo' : m.cat }} icono={foreverIcon(m.hechizo)} />)}
+        </div>
+      </div>
+      <MacrosGuion />
+    </section>
+  )}
+
+  <section>
+    <h3 class="jf-h">El combate en vídeo</h3>
+    {j.video ? (
+      <button type="button" class="jf-video" data-jf-video={j.video} aria-label={`Ver el vídeo de ${j.nombre}`}>
+        <img src={`https://i.ytimg.com/vi/${j.video}/maxresdefault.jpg`} data-reserva={`https://i.ytimg.com/vi/${j.video}/hqdefault.jpg`} alt="" width="1280" height="720" loading="lazy" onload="if(this.naturalWidth<=120&&this.dataset.reserva){this.src=this.dataset.reserva;delete this.dataset.reserva}" onerror="if(this.dataset.reserva){this.src=this.dataset.reserva;delete this.dataset.reserva}" /><i aria-hidden="true"></i>
+      </button>
+    ) : (
+      <div class="jf-video is-pronto">
+        <img src={j.imagen} alt="" width="1400" height="816" loading="lazy" style={`object-position:${j.foco}`} /><i aria-hidden="true"></i>
+        <span><b>{j.nombre} con Hunter BM</b>Vídeo próximamente</span>
+      </div>
+    )}
+  </section>
+
+  <nav class="jf-nav" aria-label="Otros jefes">
+    {[[anterior, 'Jefe anterior'], [siguiente, 'Siguiente jefe']].map(([x, t]: any) => (
+      <a href={x ? `${jefePath(x.id)}#jefe` : tabPath('forever', 'bandas')}>
+        {x ? <img src={mini(x.imagen)} alt="" width="560" height="326" loading="lazy" style={`object-position:${x.focoNav ?? x.foco}`} />
+          : <img class="jf-nav__raid" src={`/jefes/raid-${j.raid.id}.webp`} alt="" width="900" height="300" loading="lazy" />}
+        <span><small>{x ? t : 'Volver a todos los jefes'}</small><b>{x ? x.nombre : j.raid.nombre}</b></span>
+      </a>
+    ))}
+  </nav>
+</div>
+</div>
+
+{j.video && (
+  <script is:inline>
+    // El reproductor de YouTube se carga solo al pulsar
+    document.querySelectorAll('[data-jf-video]').forEach((b) => b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.jfVideo + '?autoplay=1';
+      f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.className = 'jf-video';
+      b.replaceWith(f);
+    }));
+  </script>
+)}

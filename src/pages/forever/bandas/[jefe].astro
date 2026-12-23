@@ -1,0 +1,13 @@
+---
+// /forever/bandas/<jefe>/ → ficha de cada jefe (datos: src/content/data/forever-jefes.json).
+// Las que tienen `listo: false` llevan noindex y no salen en el sitemap.
+import PaginaForever from '../../../components/forever/PaginaForever.astro';
+import { JEFES } from '../../../lib/jefes-forever';
+
+export function getStaticPaths() {
+  return JEFES.map((j) => ({ params: { jefe: j.id } }));
+}
+const { jefe } = Astro.params;
+---
+
+<PaginaForever tab="bandas" jefe={jefe} />

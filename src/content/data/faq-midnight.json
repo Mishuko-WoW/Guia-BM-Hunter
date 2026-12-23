@@ -74,7 +74,7 @@
     },
     {
       "pregunta": "¿Por qué no me funciona una macro en el cliente español de WoW?",
-      "respuesta": "Casi siempre es el nombre: tiene que estar escrito **exactamente** como sale en el tooltip del juego, **con tildes y caracteres especiales**. Si no coincide letra por letra, la macro no lanza nada."
+      "respuesta": "Casi siempre es el nombre: tiene que estar escrito **exactamente** como sale en el tooltip del juego, **con tildes y caracteres especiales**. Si no coincide letra por letra, la macro no lanza nada. En Latinoamérica algunas se llaman distinto (Disparo con púas es *Disparo lacerante*): en la pestaña Macros eliges tu cliente y cambian solas."
     },
     {
       "pregunta": "¿Cómo interrumpo con Contradisparo sin cambiar de objetivo?",

@@ -82,7 +82,7 @@
       "claves": [
         "A nivel 30 aprendes [[Fingir muerte]]: si algo sale mal, finge, los enemigos se olvidan de ti y vuelves a empezar.",
         "[[Disciplina de bestias]] te deja recuperar maná mientras disparas: bebes mucho menos entre combates.",
-        "Enseña [[Carrerilla]] (o [[Lanzada]] si vuela) a tu mascota: llega antes al enemigo y te pierdes menos tiempo."
+        "Enseña [[Diligencia]] (o [[Lanzada]] si vuela) a tu mascota: llega antes al enemigo y te pierdes menos tiempo."
       ],
       "mascota": "El **felino** es la mejor mascota de daño: [[Mordedura]], [[Zarpa]] y [[Acechar]] (su primer golpe hace un 20% más). Desde nivel 32 ya puedes domesticar uno con Acechar.",
       "familias": [
@@ -467,7 +467,7 @@
         "texto": "El ataque de las familias sin [[Mordedura]]. Si tiene las dos (felino, raptor), enséñale las dos."
       },
       {
-        "hechizo": "Carrerilla",
+        "hechizo": "Diligencia",
         "texto": "Desde nivel 30. Llega antes al enemigo y te deja recolocarla rápido. [[Lanzada]] si vuela."
       },
       {

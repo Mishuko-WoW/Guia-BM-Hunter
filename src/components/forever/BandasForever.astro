@@ -1,172 +1,81 @@
 ---
-// Pestaña Bandas (Forever): preparación de raid del Cazador de Bestias. Sin precios (cambian a diario; Mishuko, 10-12).
-// 1. Cabecera con 4 datos e índice.
-// 1b. Mochila de una noche de 2 h (`mochila`) como una bolsa del juego.
-// 2. «Qué se acumula»: 6 reglas en tarjetas (`acumula`); la tabla completa queda plegada debajo.
-// 3. «Una noche de banda»: tabla consumible · cuándo · cada cuánto (por duración, por jefe, a CD o si hace falta).
-// 4. «Qué llevar»: tarjetas por grupo, todas abiertas y en parejas de altura parecida (el orden de `categorias`
-//    decide las parejas). Cada una: etiqueta, filas cortas (como General) y opciones con duración y origen.
-// 5. Lo que no te sirve.
-// Contenido: src/content/data/forever-bandas.json. Nombres e iconos: forever-objetos.json. Estilos: «BANDAS» en forever.css.
-import data from '../../content/data/forever-bandas.json';
-import objetos from '../../content/data/forever-objetos.json';
+// Portada de Bandas (Forever): raid, selector de raids y un panel por jefe que lleva a su ficha.
+// Datos: src/content/data/forever-jefes.json (src/lib/jefes-forever.ts). Estilos: «JEFES DE BANDA» en forever.css.
+import { RAIDS, JEFES, PLANTILLA, jefePath } from '../../lib/jefes-forever';
+import { tabPath } from '../../lib/seo';
 import { iconUrl } from '../../lib/spells';
-import { md } from '../../lib/markup';
-import IndiceForever from './IndiceForever.astro';
+import Barras from './BarrasJefe.astro';
 
-type Obj = { nombre: string; calidad: number; icono: string };
-const info = (id: number): Obj => {
-  const o = (objetos.item as Record<string, Obj>)[id];
-  if (!o) throw new Error(`forever-objetos.json: falta el objeto ${id}. Ejecuta node scripts/gen-forever-objetos.mjs`);
-  return o;
-};
-const url = (id: number) => `https://www.wowhead.com/forever/es/item=${id}`;
-const duracion = (m?: number | null) => (m == null ? 'Al momento' : m >= 60 ? `${m / 60} h` : `${m} min`);
-const categorias = data.categorias.map((c: any) => ({ ...c, opciones: c.opciones.map((o: any) => ({ ...info(o.id), ...o })) }));
-const grupos = data.grupos.map((g: any) => ({ ...g, cats: categorias.filter((c: any) => c.grupo === g.id) }));
-
-// Una noche de banda: qué se toma, cuándo y cada cuánto (por duración o por jefe)
-const N = data.noche;
-const noche = N.filas.map((f: any) => ({ ...info(f.id), ...f }));
-// Mochila del resumen: 16 casillas como una bolsa del juego (las que sobran, vacías)
-const CASILLAS = 16;
-const bolsa = data.mochila.items.map((x: any) => ({ ...info(x.id), ...x }));
-const vacias = Math.max(0, CASILLAS - bolsa.length);
-
-const INDICE = [
-  { id: 'bd-bolsa', texto: 'Tu mochila' },
-  { id: 'bd-reglas', texto: 'Qué se acumula' },
-  { id: 'bd-noche', texto: 'Una noche de banda' },
-  { id: 'bd-mochila', texto: 'Qué llevar' },
-  { id: 'bd-trampas', texto: 'Lo que no te sirve' },
+const raid = RAIDS[0];
+const grupos = [
+  { titulo: '', jefes: JEFES.filter((j) => j.raid.id === raid.id && !j.sellado) },
+  { titulo: 'Tras la puerta sellada', jefes: JEFES.filter((j) => j.raid.id === raid.id && j.sellado) },
 ];
 ---
 
-<div class="lv gn bd" id="bd">
-  <div class="gn-hero">
-    <p set:html={md(data.resumen)} />
-    <ul class="gn-datos">
-      {data.datos.map((d: any) => <li><b>{d.valor}</b><span>{d.texto}</span></li>)}
-    </ul>
+<script is:inline>
+  // Enlaces antiguos: hasta el 22-12-2026 los consumibles estaban aquí (/forever/bandas/#bd-noche…)
+  if (/^#bd(-|$)/.test(location.hash)) location.replace('/forever/consumibles/' + location.hash);
+</script>
+
+<div class="jf">
+  <div class="jf-portada">
+    {raid.imagenes?.map((src, i) => <img src={src} alt="" width="1600" height="900" fetchpriority={i ? 'low' : 'high'} decoding="async" />)}
+    <div class="jf-portada__txt">
+      <h3>{raid.nombre}</h3>
+      <p>Qué tienes que hacer tú como Hunter BM en cada jefe: dónde ponerte, qué hacer con la mascota y qué llevar.</p>
+    </div>
   </div>
 
-  <!-- Mochila: lo que llevarías a una noche normal -->
-  <section class="bd-bolsa" id="bd-bolsa">
-    <div class="bd-bolsa__txt">
-      <h3>{data.mochila.titulo}</h3>
-      <p set:html={md(data.mochila.texto)} />
-      <p class="bd-bolsa__pie">{data.mochila.pie}</p>
-      <p class="bd-bolsa__leyenda"><span class="bd-bolsa__opc" aria-hidden="true"></span> Borde punteado: solo para progreso.</p>
-    </div>
-    <div class="bd-saco" role="img" aria-label={`Mochila con: ${bolsa.map((x: any) => `${x.n} ${x.nombre}`).join(', ')}`}>
-      <div class="bd-saco__cab"><img src={iconUrl('inv_misc_bag_08')} alt="" width="30" height="30" loading="lazy" /><b>Mochila</b></div>
-      <div class="bd-saco__rejilla">
-        {bolsa.map((x: any) => (
-          <a class:list={['bd-saco__casilla', `q${x.calidad}`, { 'is-opc': x.opcional }]} href={url(x.id)} target="_blank" rel="noopener" title={x.nombre} data-wh-icon-added="true">
-            <img src={iconUrl(x.icono)} alt="" width="44" height="44" loading="lazy" />
-            {x.n > 1 && <span>{x.n}</span>}
-          </a>
-        ))}
-        {Array.from({ length: vacias }, () => <span class="bd-saco__casilla is-vacia" />)}
-      </div>
-    </div>
-  </section>
-
-  <IndiceForever items={INDICE} />
-
-  <!-- 1. Reglas de acumulación -->
-  <section class="lv-sec" id="bd-reglas">
-    <h3>Qué se acumula con qué</h3>
-    <p class="lv-lead" set:html={md(data.acumulaIntro)} />
-    <div class="bd-reglas-cards">
-      {data.acumula.map((r: any) => {
-        const x = info(r.id);
-        return (
-          <article class="bd-regla">
-            <img src={iconUrl(x.icono)} alt="" width="48" height="48" loading="lazy" />
-            <div><h4>{r.titulo}</h4><p set:html={md(r.texto)} /></div>
-          </article>
-        );
-      })}
-    </div>
-
-    <details class="bd-tabla">
-      <summary>Ver todas las reglas en tabla</summary>
-      <p set:html={md(data.reglasIntro)} />
-      <div class="mk-table-wrap">
-        <table class="mk-table bd-reglas">
-          <thead><tr><th>Categoría</th><th>Cuántos</th><th>Se suma con</th><th>No se suma con</th></tr></thead>
-          <tbody>
-            {data.reglas.map((r) => <tr><th scope="row">{r.cat}</th><td>{r.cuantos}</td><td>{r.suma}</td><td>{r.choca}</td></tr>)}
-          </tbody>
-        </table>
-      </div>
-    </details>
-  </section>
-
-  <!-- 2. Una noche de banda: cuándo y cada cuánto -->
-  <section class="lv-sec" id="bd-noche">
-    <h3>Una noche de banda</h3>
-    <p class="lv-lead">{N.intro}</p>
-    <div class="mk-table-wrap">
-      <table class="mk-table bd-noche">
-        <thead><tr><th>Consumible</th><th>Cuándo</th><th>Cada cuánto</th></tr></thead>
-        <tbody>
-          {noche.map((f: any) => (
-            <tr>
-              <th scope="row"><span class="bd-noche__obj"><img src={iconUrl(f.icono)} alt="" width="30" height="30" loading="lazy" /><b class={`q${f.calidad}`}>{f.nombre}</b></span></th>
-              <td>{f.cuando}</td>
-              <td><span class:list={['bd-cada', `is-${f.tipo}`]}>{f.cada}</span></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-    <p class="bd-nota">{N.nota}</p>
-  </section>
-
-  <!-- 3 y 4. Tarjetas por grupo, con etiqueta de veredicto -->
-  <section class="lv-sec" id="bd-mochila">
-    <h3>Qué llevar a la banda</h3>
-    <p class="lv-lead" set:html={md(data.mochilaIntro)} />
-
-    {grupos.map((g: any) => (
-      <div class:list={['bd-grupo', `is-${g.id}`]}>
-        <div class="bd-grupo__head"><h4>{g.titulo}</h4><span>{g.texto}</span></div>
-        <div class="bd-cats">
-          {g.cats.map((c: any) => (
-            <article class="bd-cat" id={c.id}>
-              <header class="bd-cat__head">
-                <img src={iconUrl(c.icono)} alt="" width="44" height="44" loading="lazy" />
-                <h5>{c.titulo}</h5>
-                <span class:list={['bd-tag', `is-${c.etiqueta.tipo}`]}>{c.etiqueta.texto}</span>
-              </header>
-              <ul class="lv-claves bd-cat__filas">{c.filas.map((f: string) => <li set:html={md(f)} />)}</ul>
-              <ul class="bd-ops">
-                {c.opciones.map((o: any) => (
-                  <li class:list={['bd-op', { 'is-top': o.top }]}>
-                    <a href={url(o.id)} target="_blank" rel="noopener" class="bd-op__obj" data-wh-icon-added="true">
-                      <img src={iconUrl(o.icono)} alt="" width="36" height="36" loading="lazy" />
-                      <span><b class={`q${o.calidad}`}>{o.nombre}</b><small>{o.efecto}</small></span>
-                    </a>
-                    <span class="bd-op__dato"><small>Dura</small>{o.duraTexto ?? duracion(o.dura)}{o.usos ? ` · ${o.usos} usos` : ''}</span>
-                    {o.origen && <span class="bd-op__dato bd-op__origen"><small>Dónde</small>{o.origen}</span>}
-                    {o.top && <span class="bd-op__tag">Recomendada</span>}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </div>
+  <ul class="jf-raids" aria-label="Bandas">
+    {RAIDS.map((r) => (
+      <li class:list={[`jf-raid--${r.id}`, { 'is-on': r.id === raid.id }]} aria-current={r.id === raid.id ? 'true' : undefined}>
+        <img src={`/jefes/raid-${r.id}.webp`} alt="" width="900" height="300" />
+        <i aria-hidden="true"></i>
+        <div><b>{r.nombre}</b>{r.pronto && <small>Próximamente</small>}</div>
+        <span><strong>{r.jugadores}</strong> jugadores</span>
+      </li>
     ))}
-  </section>
+  </ul>
 
-  <section class="lv-sec" id="bd-trampas">
-    <h3>Lo que no te sirve como Cazador</h3>
-    <ul class="bd-trampas">
-      {data.trampas.map((t) => <li set:html={md(t)} />)}
-    </ul>
-  </section>
+  <a class="jf-aviso" href={tabPath('forever', 'consumibles')}>
+    <img src={iconUrl('inv_potion_32')} alt="" width="34" height="34" />
+    <span>¿Buscas qué llevar en la mochila? Ahora está en <b>Consumibles</b></span>
+  </a>
 
+  <h3 class="jf-h">Elige un jefe</h3>
+  {grupos.map((g) => (
+    <>
+      {g.titulo && <p class="jf-puerta"><span>{g.titulo}</span></p>}
+      <ol class:list={['jf-tira', { 'jf-tira--baja': g.titulo }]}>
+        {g.jefes.map((j) => (
+          <li class:list={{ 'is-obras': j.enObras }}>
+            {/* En construcción: se ve, pero sin enlace */}
+            <a class="jf-panel" href={j.enObras ? undefined : `${jefePath(j.id)}#jefe`}>
+              <img src={j.imagen} alt="" width="1400" height="816" style={`object-position:${j.foco}`} />
+              <span class="jf-panel__num" aria-hidden="true">{j.numero}</span>
+              <span class="jf-panel__txt">
+                <b>{j.nombre}</b>
+                <small>{j.enObras ? 'En construcción' : j.frase ?? PLANTILLA.frase}</small>
+                {!j.enObras && j.dificultad && <Barras valor={j.dificultad} etiqueta="Dificultad para un Hunter" />}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </>
+  ))}
+
+  <section class="jf-abrir" aria-labelledby="jf-abrir">
+    <div>
+      <h4 id="jf-abrir">Cómo se abre la puerta</h4>
+      <ol>
+        <li><b>Junta los 5 fragmentos.</b> Cada uno de los cinco primeros jefes suelta uno solo: que se los quede siempre <b>la misma persona</b>.</li>
+        <li><b>Sube a Honorable con Los Observadores.</b> Solo hace falta que llegue esa persona: son los 6.000 puntos que van después de Amistoso.</li>
+        <li><b>Consigue el broche.</b> Los fragmentos forman una gema que empieza una misión en Cuna del Invierno. Pide 2 lingotes de arcanita, una esencia eterna superior y una filigrana que cuesta 200 de oro.</li>
+      </ol>
+      <p>Con el <b>Broche de las Celadoras</b>, esa persona abre la puerta para toda la banda.</p>
+    </div>
+    <img src="/jefes/puerta-sellada.webp" alt="La puerta sellada de las Cavernas del Túmulo, con un arco de piedra helada y dos estatuas con cuernos" width="760" height="511" loading="lazy" decoding="async" />
+  </section>
 </div>
