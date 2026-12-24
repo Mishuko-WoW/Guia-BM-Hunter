@@ -1,13 +1,17 @@
 ---
-// /forever/bandas/<jefe>/ → ficha de cada jefe (datos: src/content/data/forever-jefes.json).
+// /forever/bandas/<jefe>/ → ficha de cada jefe y /forever/bandas/<raid>/ → portada de cada raid menos la primera (datos: src/content/data/forever-jefes.json).
 // Las que tienen `listo: false` llevan noindex y no salen en el sitemap.
 import PaginaForever from '../../../components/forever/PaginaForever.astro';
-import { JEFES } from '../../../lib/jefes-forever';
+import { JEFES, RAIDS_CON_PAGINA } from '../../../lib/jefes-forever';
 
 export function getStaticPaths() {
-  return JEFES.map((j) => ({ params: { jefe: j.id } }));
+  return [
+    ...JEFES.map((j) => ({ params: { jefe: j.id }, props: { raid: undefined } })),
+    ...RAIDS_CON_PAGINA.map((r) => ({ params: { jefe: r.id }, props: { raid: r.id } })),
+  ];
 }
 const { jefe } = Astro.params;
+const { raid } = Astro.props;
 ---
 
-<PaginaForever tab="bandas" jefe={jefe} />
+<PaginaForever tab="bandas" jefe={raid ? undefined : jefe} raid={raid} />

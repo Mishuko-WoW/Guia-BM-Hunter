@@ -9,6 +9,44 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 ---
 
+## 2026-12-24 — Vídeos de jefes: final nuevo, música del juego y montaje en tanda
+
+- Final (`scripts/videos-jefes/entrada_final.py`): la ficha baja a página completa sin zooms (menú, carrusel y portada → mapa → tarjetas → cooldowns → qué llevar) y debajo va el recorrido de la raid, con sello «HECHO» en el jefe del vídeo y el siguiente latiendo.
+- `grabar_ficha.mjs`: captura a escala 2 por trozos, guarda la posición de cada zona y admite el puerto como último dato.
+- `grabar_ficha.mjs` cierra Edge al acabar (se quedaba abierto y oculto en cada grabación).
+- `musica_juego.py`: saca temas de la banda sonora del WoW instalado (solo lectura). `tanda.py`: monta varios jefes seguidos con sus temas encadenados (qué canción lleva cada uno está ahí).
+
+## 2026-12-24 — Cima Hyjal cerrada en la web publicada
+
+- `jefes-forever.ts`: con `CI` (GitHub Actions), las raids con `pronto` se quedan sin jefes: tarjeta «Próximamente», sin enlace y sin generar sus páginas. En local se ven enteras para revisarlas. Para abrirla, quitar `pronto` en `forever-jefes.json`.
+- Entrada en `changelog.json` por las macros de Amethrax. En `PENDIENTES.md`: repetir los vídeos de Aullido Gélido y Garranudo.
+
+## 2026-12-24 — Macros en más jefes y Fuego rápido en Gharalis (dictado por Mishuko)
+
+- Macros nuevas en `forever-jefes.json`: Amethrax y Anciano de la Descomposición (mascota en pasivo y al ataque), Batallón (mascota al ataque), Bandalar y Kathris (halcón y Aguijón de serpiente al foco) y Sylvestris (mascota al ataque y Aguijón con Alt para el foco).
+- Gharalis: Fuego rápido se guarda para Kathris nada más salir (antes, para cuando Gharalis se levanta); también en su mapa. Fuera de «Errores» lo de gastarlo en el pull.
+
+## 2026-12-23 — Cima Hyjal: página de la raid y sus 13 jefes (Forever)
+
+- Portada propia de cada raid con jefes: `/forever/bandas/cima-hyjal/` (`raidPath` y `RAIDS_CON_PAGINA` en `jefes-forever.ts`, `raidMeta` en `seo.ts`, prop `raid` en `PaginaForever`, `GuideForever` y `BandasForever`). Los botones de raid enlazan entre ellas. Con `pronto: true` lleva noindex y no entra en el sitemap (`astro.config.mjs`).
+- Jefes agrupados por ala (`ala` en cada jefe). Las 13 fichas, con `listo: false` hasta que Mishuko las revise.
+- Imágenes de los 13 con `scripts/imagenes-hyjal.mjs` (figura sobre capturas oficiales de Blizzard teñidas por ala).
+- Kathris pasa a «Kathris el Embrujado» (nombre del logro 62034), también en el origen de su pieza del BiS.
+- `forever-jefes.json` normalizado (`45.0` → `45`) para poder editarlo con scripts.
+- Bandalar relleno (por revisar por Mishuko, `listo: false`): textos, cooldowns, mochila, 5 habilidades en `spells.json`, 4 iconos HD y mapa animado de 4 momentos con la sala real. Iconos de mapa con id `arbol…` más pequeños (`forever.css`). Manteo de la espina negra (278215): origen Bandalar. Arbolitos según Mishuko: Multidisparo, Trampa explosiva a sus pies, Fingir muerte si hay agro y Lluvia si aguantan; sin trampa si el grupo pega mucho.
+- Anciano de la Descomposición relleno (por revisar por Mishuko, `listo: false`): textos, cooldowns, mochila, 5 habilidades en `spells.json`, 6 iconos HD y mapa animado de 4 momentos con la sala real (112 metros de ancho el 5:4).
+- Batallón Tiempo Perdido relleno (por revisar por Mishuko, `listo: false`): textos, cooldowns, mochila, 11 habilidades en `spells.json`, 11 iconos HD, caras de los tres comandantes (`vaelorian-cara`, `basaltus-cara`, `astraea-cara`) y mapa animado de 4 momentos con la sala real (125 metros de ancho el 5:4). `MapaJefe`: tercer jefe y siguientes (`mas`), jefes que entran y salen (`fuera`), barras de vida para los que haya (`vidasDerecha`), proyectiles `roca` y `vil` e iconos `tropa…`. Cinturón de marchas infinitas (278256) y Capa de comandante fantasma (278259): origen Batallón Tiempo Perdido.
+- Sylvestris Cantocaso relleno (por revisar por Mishuko, `listo: false`): textos, cooldowns, mochila, 7 habilidades en `spells.json`, iconos HD y mapa animado de 4 momentos con la sala real (56 metros de ancho el 5:4). `MapaJefe`: `vidaUnica` (dos jefes con una sola barra). Skywarden Pendant (278298) y Kindred Bands (278499): origen Sylvestris Cantocaso.
+- Viejo Acechapenumbras relleno (por revisar por Mishuko, `listo: false`): textos, cooldowns, mochila, dos macros de mascota, 7 hechizos en `spells.json` (6 del jefe y Rastrear elementales), 5 iconos HD y mapa animado de 4 momentos con la sala real (125 metros de ancho el 5:4).
+- Gharalis el Abisal relleno (por revisar por Mishuko, `listo: false`): textos, cooldowns, mochila, una macro de mascota, 5 habilidades en `spells.json`, iconos HD y mapa animado de 4 momentos con la sala real (131 metros de ancho el 5:4). `MapaJefe`: zonas en anillo (`anillo`, para el agua que rodea la plataforma) y tipo `flema` (violeta) en zonas y proyectiles.
+- Kathris el Embrujado relleno (por revisar por Mishuko, `listo: false`): textos, cooldowns, mochila, tres macros de mascota, 9 habilidades en `spells.json`, 6 iconos HD y mapa animado de 4 momentos con la sala real (las dos imágenes de RaidPlan unidas; unos 84 metros de ancho el 5:4, escala sacada de las distancias de las guías).
+- Anara Viento Gélido relleno (por revisar por Mishuko, `listo: false`): textos, cooldowns, mochila, las dos macros de mascota, 9 habilidades en `spells.json`, 6 iconos HD y mapa animado de 4 momentos con la sala real (106 metros de ancho el 5:4).
+- Anciano Minderel relleno (por revisar por Mishuko, `listo: false`): textos, cooldowns, mochila, cuatro macros, 11 hechizos en `spells.json` (10 del jefe y Disparo de distracción), 9 iconos HD, caras de Sylandris, Aelandra y Ala'ro y mapa animado de 4 momentos con la sala real (100 metros de ancho el 5:4). `MapaJefe`: cada paso enseña solo las barras de vida que nombra, `vidasAbajo` y `aliado` (barra verde).
+- Rastreador Ventoleve relleno (por revisar por Mishuko, `listo: false`): textos, cooldowns, mochila, sin macros (su enfurecimiento no es un frenesí y Disparo tranquilizante no lo quita), 8 habilidades en `spells.json`, 9 iconos HD y mapa animado de 4 momentos con la sala real (81 metros de ancho el 5:4). `MapaJefe`: `viento` (rayas paralelas hacia un lado, en grados). Ataduras de Vientoquieto (278502): origen Rastreador Ventoleve.
+- Consejo de las Espinas relleno (por revisar por Mishuko, `listo: false`): textos, cooldowns, mochila, dos macros, 10 habilidades en `spells.json`, 8 iconos HD, caras de Baelin, Mave, Sendariel y Starsong y mapa animado de 4 momentos con la sala real (77 metros de ancho el 5:4; la imagen original viene cortada y la mitad que falta de la plataforma es un espejo de la otra). `MapaJefe`: con `vidaUnica` se apagan todos los jefes al morir, no solo el segundo.
+- Nythus el Vinculasueño relleno (por revisar por Mishuko, `listo: false`): textos, cooldowns (los dos guardados para el aturdimiento de 1:26), mochila, una macro de mascota, 5 habilidades en `spells.json`, 4 iconos HD y mapa animado de 4 momentos con la sala real (77 metros de ancho el 5:4) y el Cazador de cebo del rayo.
+- El Rey Salvaje relleno (por revisar por Mishuko, `listo: false`): textos, cooldowns (la segunda Ira de bestias, guardada para el 45 %), mochila, sin macros, 13 habilidades en `spells.json`, 6 iconos HD y mapa animado de 4 momentos con la sala real (94 metros de ancho el 5:4).
+
 ## 2026-12-23 — Macros para el cliente de Latinoamérica y macros de mascota con Diligencia
 
 - Selector de idioma de las macros con España / Latinoamérica / Inglés (`IdiomaMacros.astro`) en Macros y fichas de jefes de Forever; en Midnight, España / Latinoamérica. La versión latina se genera de la española con `src/lib/macros-latam.ts` (nombres cotejados en Wowhead es/mx); una habilidad fuera de su lista rompe el build.

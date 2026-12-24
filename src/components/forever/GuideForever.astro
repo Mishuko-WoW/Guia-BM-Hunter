@@ -19,8 +19,8 @@ import BandasForever from './BandasForever.astro';
 import ConsumiblesForever from './ConsumiblesForever.astro';
 import JefeForever from './JefeForever.astro';
 import { TABS_FOREVER } from '../../lib/tabs';
-import { SEO, jefeMeta } from '../../lib/seo';
-import { buscaJefe } from '../../lib/jefes-forever';
+import { SEO, jefeMeta, raidMeta } from '../../lib/seo';
+import { buscaJefe, RAIDS } from '../../lib/jefes-forever';
 import { formatLong, latestChangeDate } from '../../lib/changelog';
 import type { CollectionEntry } from 'astro:content';
 import '../../styles/forever.css';
@@ -29,11 +29,13 @@ interface Props {
   tab?: string;
   /** id de un jefe: pinta su ficha (/forever/bandas/<jefe>/) en vez de la portada de Bandas */
   jefe?: string;
+  /** id de una raid con página propia: Bandas pinta esa raid */
+  raid?: string;
   paginas: Map<string, CollectionEntry<'foreverPaginas'>>;
 }
-const { tab = 'mecanicas', jefe, paginas } = Astro.props;
+const { tab = 'mecanicas', jefe, raid, paginas } = Astro.props;
 const datosJefe = jefe ? buscaJefe(jefe) : undefined;
-const subtitulo = datosJefe ? jefeMeta(datosJefe.nombre, datosJefe.raid.nombre).h1sub : SEO.forever[tab]?.h1sub;
+const subtitulo = datosJefe ? jefeMeta(datosJefe.nombre, datosJefe.raid.nombre).h1sub : raid ? raidMeta(RAIDS.find((r) => r.id === raid)!.nombre).h1sub : SEO.forever[tab]?.h1sub;
 const lastUpdate = latestChangeDate(undefined, 'forever');
 const visibles = TABS_FOREVER.filter((t) => t.id === tab || (tab === 'rotacion' && t.id === 'opener'));
 ---
@@ -54,7 +56,7 @@ const visibles = TABS_FOREVER.filter((t) => t.id === tab || (tab === 'rotacion' 
       {t.id === 'macros' && <MacrosForever />}
       {t.id === 'bis' && <BisForever />}
       {t.id === 'estadisticas' && <StatsForever />}
-      {t.id === 'bandas' && <BandasForever />}
+      {t.id === 'bandas' && <BandasForever raid={raid} />}
       {t.id === 'consumibles' && <ConsumiblesForever />}
     </SeccionForever>
   ))}

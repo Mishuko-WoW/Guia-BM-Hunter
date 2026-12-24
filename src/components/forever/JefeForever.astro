@@ -2,7 +2,7 @@
 // Ficha de un jefe de banda (Forever): tira de jefes, cabecera con el botín, mecánicas, trabajo del Hunter BM con el mapa del combate (MapaJefe.astro),
 // cooldowns, consejo, qué llevar, errores, macros (solo si hay), vídeo y anterior/siguiente.
 // Lo que falte en forever-jefes.json sale con el texto de `plantilla` (clase is-ph: gris y cursiva).
-import { JEFES, PLANTILLA as P, buscaJefe, botinDe, jefePath, mini } from '../../lib/jefes-forever';
+import { JEFES, PLANTILLA as P, buscaJefe, botinDe, jefePath, raidPath, mini } from '../../lib/jefes-forever';
 import objetos from '../../content/data/forever-objetos.json';
 import { tabPath } from '../../lib/seo';
 import { iconUrl, foreverIcon, getSpell } from '../../lib/spells';
@@ -70,7 +70,7 @@ const DATOS = [['Dificultad', j.dificultad], ['Movimiento', j.movimiento], ['Gas
   <header class="jf-hero" id="jefe-cab">
     <img src={j.imagen} alt={j.nombre} width="1400" height="816" fetchpriority="high" decoding="sync" style={`object-position:${j.foco}`} />
     <div class="jf-hero__txt">
-      <p class="jf-kicker"><a href={tabPath('forever', 'bandas')}>{j.raid.nombre}</a> · Jefe {j.numero}</p>
+      <p class="jf-kicker"><a href={raidPath(j.raid)}>{j.raid.nombre}</a> · Jefe {j.numero}</p>
       <h2>{j.nombre}</h2>
       <p class:list={['jf-hero__res', ph('resumen')]} set:html={md(j.resumen ?? P.resumen)} />
       <dl class="jf-datos">
@@ -244,7 +244,7 @@ const DATOS = [['Dificultad', j.dificultad], ['Movimiento', j.movimiento], ['Gas
 
   <nav class="jf-nav" aria-label="Otros jefes">
     {[[anterior, 'Jefe anterior'], [siguiente, 'Siguiente jefe']].map(([x, t]: any) => (
-      <a href={x ? `${jefePath(x.id)}#jefe` : tabPath('forever', 'bandas')}>
+      <a href={x ? `${jefePath(x.id)}#jefe` : raidPath(j.raid)}>
         {x ? <img src={mini(x.imagen)} alt="" width="560" height="326" loading="lazy" style={`object-position:${x.focoNav ?? x.foco}`} />
           : <img class="jf-nav__raid" src={`/jefes/raid-${j.raid.id}.webp`} alt="" width="900" height="300" loading="lazy" />}
         <span><small>{x ? t : 'Volver a todos los jefes'}</small><b>{x ? x.nombre : j.raid.nombre}</b></span>

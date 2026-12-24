@@ -6,13 +6,13 @@ import catalogo from '../content/data/forever-bis-catalogo.json';
 
 export type Mecanica = { titulo: string; texto: string; icono?: string };
 export type Punto = [number, number];
-export type Zona = { x: number; y: number; r: number; tipo?: 'peligro' | 'hielo' | 'sombra' | 'golpe' | 'agua' | 'charco'; nota?: string; notaEn?: Punto; cono?: [number, number] };
-type Ficha = 'jefe' | 'otro' | 'tu' | 'mascota' | 'tanque' | `rango${number}`;
-export type Paso = { texto: string; seg: number; pos?: Partial<Record<Ficha, Punto | Punto[]>>; vida?: { jefe: number; otro: number }; frena?: Ficha[]; rapido?: Ficha[]; poder?: Partial<Record<Ficha, [number, number]>>; zonas?: Zona[]; lanza?: { de: Ficha | Punto; a: Ficha | Punto; tipo: 'bola' | 'tiro' | 'concusion' | 'rayo'; veces?: number; espera?: number }[]; iconos?: { id: string; icono: string; en: Punto; numero?: number; nota?: string }[]; separa?: { de: Ficha; a: Ficha; texto: string; tipo?: 'lejos' | 'cerca' | 'mal' }[]; avanza?: { de: Ficha; a: Ficha; por?: Punto[] }[]; encanta?: Ficha[]; salta?: boolean; tele?: boolean | 'iconos'; ventisca?: boolean; accion?: 'corre' | 'pega'; cartel?: string };
+export type Zona = { x: number; y: number; r: number; tipo?: 'peligro' | 'hielo' | 'sombra' | 'golpe' | 'agua' | 'charco' | 'flema'; anillo?: number; nota?: string; notaEn?: Punto; cono?: [number, number] };
+type Ficha = 'jefe' | 'otro' | `otro${number}` | 'tu' | 'mascota' | 'tanque' | `rango${number}`;
+export type Paso = { texto: string; seg: number; pos?: Partial<Record<Ficha, Punto | Punto[]>>; vida?: Partial<Record<Ficha, number>>; fuera?: Ficha[]; frena?: Ficha[]; rapido?: Ficha[]; poder?: Partial<Record<Ficha, [number, number]>>; zonas?: Zona[]; lanza?: { de: Ficha | Punto; a: Ficha | Punto; tipo: 'bola' | 'tiro' | 'concusion' | 'rayo' | 'roca' | 'vil' | 'flema'; veces?: number; espera?: number }[]; iconos?: { id: string; icono: string; en: Punto; numero?: number; nota?: string }[]; separa?: { de: Ficha; a: Ficha; texto: string; tipo?: 'lejos' | 'cerca' | 'mal' }[]; avanza?: { de: Ficha; a: Ficha; por?: Punto[] }[]; encanta?: Ficha[]; salta?: boolean; tele?: boolean | 'iconos'; ventisca?: boolean; viento?: number; accion?: 'corre' | 'pega'; cartel?: string };
 export type Momento = { titulo: string; sigue?: boolean; inicio?: Partial<Record<Ficha, Punto>>; pasos: Paso[] };
-export type Mapa = { fondo?: string; fondoAncho?: { src: string; izq: number; ancho: number }; jefe: Punto; jefeCara?: string; jefeNombre?: string; otro?: { en: Punto; cara: string; nombre: string }; tu: Punto; mascota: Punto; tanque?: Punto; mover?: boolean; rangos?: { en: Punto; icono: string; nombre: string }[]; leyenda?: { peligro?: string; hielo?: string; agua?: string; totem?: string }; peligro: Zona[]; momentos?: Momento[] };
+export type Mapa = { fondo?: string; fondoAncho?: { src: string; izq: number; ancho: number }; jefe: Punto; jefeCara?: string; jefeNombre?: string; otro?: { en: Punto; cara: string; nombre: string }; mas?: { en: Punto; cara: string; nombre: string; aliado?: boolean }[]; vidasDerecha?: boolean; vidasAbajo?: boolean; vidaUnica?: string; tu: Punto; mascota: Punto; tanque?: Punto; mover?: boolean; rangos?: { en: Punto; icono: string; nombre: string }[]; leyenda?: { peligro?: string; hielo?: string; agua?: string; totem?: string }; peligro: Zona[]; momentos?: Momento[] };
 export type Jefe = {
-  id: string; nombre: string; listo: boolean; enObras?: boolean; imagen: string; cara?: string; foco: string; focoNav?: string; sellado?: boolean;
+  id: string; nombre: string; listo: boolean; enObras?: boolean; imagen: string; cara?: string; foco: string; focoNav?: string; sellado?: boolean; ala?: string;
   frase?: string; resumen?: string; aviso?: { titulo: string; icono: string; texto: string; pasos: { titulo: string; texto: string }[] }; mecanicas?: Mecanica[]; trabajo?: Mecanica[]; mapa?: Mapa; consejo?: string;
   mochila?: { texto: string; items: number[]; extra?: string };
   consumibles?: { id: number; texto: string }[]; errores?: string[]; cooldowns?: { hechizo: string; uso?: 'cd' | 'guardar'; texto: string }[];
@@ -21,11 +21,16 @@ export type Jefe = {
 };
 export type Raid = { id: string; nombre: string; jugadores: number; pronto?: boolean; imagenes?: string[]; jefes: Jefe[] };
 
-export const RAIDS = data.raids as unknown as Raid[];
+/** En la web publicada (GitHub Actions pone CI=true) una raid con `pronto` sale cerrada: «Próximamente», sin jefes ni páginas. En local se ve entera, para revisarla. */
+const PUBLICADA = !!process.env.CI;
+export const RAIDS = (data.raids as unknown as Raid[]).map((r) => (PUBLICADA && r.pronto ? { ...r, jefes: [] } : r));
 export const PLANTILLA = data.plantilla as unknown as Required<Pick<Jefe, 'frase' | 'resumen' | 'mecanicas' | 'trabajo' | 'cooldowns' | 'mapa' | 'consejo' | 'consumibles' | 'errores'>>;
 export const JEFES = RAIDS.flatMap((raid) => raid.jefes.map((j, i) => ({ ...j, raid, numero: i + 1 })));
 
 export const jefePath = (id: string) => `/forever/bandas/${id}/`;
+/** La primera raid es la portada de Bandas; las demás con jefes tienen página propia */
+export const raidPath = (raid: Pick<Raid, 'id'>) => (raid.id === RAIDS[0].id ? '/forever/bandas/' : `/forever/bandas/${raid.id}/`);
+export const RAIDS_CON_PAGINA = RAIDS.slice(1).filter((r) => r.jefes.length);
 export const mini = (imagen: string) => imagen.replace(/\.webp$/, '-mini.webp');
 
 export function buscaJefe(id: string) {

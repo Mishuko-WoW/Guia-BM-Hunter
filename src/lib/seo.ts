@@ -187,6 +187,13 @@ export const jefeMeta = (nombre: string, raid: string): Meta => ({
   h1sub: `${nombre} · ${raid}`,
 });
 
+/** Portada de una raid con página propia (/forever/bandas/cima-hyjal/) */
+export const raidMeta = (raid: string): Meta => ({
+  title: `${raid} con Hunter BM: jefes | WoW Forever`,
+  description: `Guía de ${raid} en WoW Forever para el Cazador de Bestias (Hunter BM): jefe a jefe, dónde colocarte, qué hacer con la mascota y qué llevar.`,
+  h1sub: `${raid} jefe a jefe para Hunter BM`,
+});
+
 /** JSON-LD de la ficha de un jefe (solo cuando está lista) */
 export function jefeJsonLd(id: string, nombre: string, raid: string, imagen: string, dateModified?: string) {
   const meta = jefeMeta(nombre, raid);

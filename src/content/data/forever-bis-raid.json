@@ -577,7 +577,7 @@
       ]
     },
     "278215": {
-      "origen": "Cima Hyjal",
+      "origen": "Cima Hyjal · Bandalar, Guardián de la Cima",
       "stats": []
     },
     "278219": {
@@ -585,14 +585,14 @@
       "stats": []
     },
     "278256": {
-      "origen": "Cima Hyjal · Vaelorian",
+      "origen": "Cima Hyjal · Batallón Tiempo Perdido",
       "stats": [
         "26 Agility",
         "8 Intellect"
       ]
     },
     "278259": {
-      "origen": "Cima Hyjal · Vaelorian",
+      "origen": "Cima Hyjal · Batallón Tiempo Perdido",
       "stats": [
         "23 Agility",
         "+10 Attack Power"
@@ -606,7 +606,7 @@
       ]
     },
     "278298": {
-      "origen": "Cima Hyjal",
+      "origen": "Cima Hyjal · Sylvestris Cantocaso",
       "stats": [
         "13 Agility",
         "critical strike by 0.5%",
@@ -665,7 +665,7 @@
       ]
     },
     "278499": {
-      "origen": "Cima Hyjal",
+      "origen": "Cima Hyjal · Sylvestris Cantocaso",
       "stats": [
         "19 Agility",
         "11 Intellect",
@@ -673,7 +673,7 @@
       ]
     },
     "278502": {
-      "origen": "Cima Hyjal",
+      "origen": "Cima Hyjal · Rastreador Ventoleve",
       "stats": [
         "15 Agility",
         "chance to hit by 1.0%"
@@ -778,7 +778,7 @@
       ]
     },
     "280897": {
-      "origen": "Cima Hyjal · Kathris · Ficha de hombros",
+      "origen": "Cima Hyjal · Kathris el Embrujado · Ficha de hombros",
       "stats": [
         "24 Agility",
         "8 Intellect",

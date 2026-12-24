@@ -19,9 +19,9 @@ const foreverConContenido = new Set([
     .map((f) => f.slice(0, -3)),
   ...FOREVER_CON_COMPONENTE,
 ]);
-// Fichas de jefes (/forever/bandas/<jefe>/): solo entran las terminadas (`listo: true` en forever-jefes.json)
+// Fichas de jefes (/forever/bandas/<jefe>/): solo entran las terminadas (`listo: true` en forever-jefes.json) y las raids sin `pronto`
 const jefesListos = new Set(
-  JSON.parse(fs.readFileSync('./src/content/data/forever-jefes.json', 'utf8')).raids.flatMap((r) => r.jefes).filter((j) => j.listo).map((j) => j.id),
+  JSON.parse(fs.readFileSync('./src/content/data/forever-jefes.json', 'utf8')).raids.flatMap((r) => [...r.jefes.filter((j) => j.listo), ...(r.jefes.length && !r.pronto ? [r] : [])]).map((x) => x.id),
 );
 const changelog = JSON.parse(fs.readFileSync('./src/content/data/changelog.json', 'utf8'));
 const ultimaFecha = (realm, tab) =>

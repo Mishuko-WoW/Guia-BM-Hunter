@@ -1,16 +1,23 @@
 ---
-// Portada de Bandas (Forever): raid, selector de raids y un panel por jefe que lleva a su ficha.
+// Portada de una raid (Forever): /forever/bandas/ = la primera; las demás, /forever/bandas/<raid>/. Raid, selector de raids y un panel por jefe que lleva a su ficha.
 // Datos: src/content/data/forever-jefes.json (src/lib/jefes-forever.ts). Estilos: «JEFES DE BANDA» en forever.css.
-import { RAIDS, JEFES, PLANTILLA, jefePath } from '../../lib/jefes-forever';
+import { RAIDS, JEFES, PLANTILLA, jefePath, raidPath } from '../../lib/jefes-forever';
 import { tabPath } from '../../lib/seo';
 import { iconUrl } from '../../lib/spells';
 import Barras from './BarrasJefe.astro';
 
-const raid = RAIDS[0];
-const grupos = [
-  { titulo: '', jefes: JEFES.filter((j) => j.raid.id === raid.id && !j.sellado) },
-  { titulo: 'Tras la puerta sellada', jefes: JEFES.filter((j) => j.raid.id === raid.id && j.sellado) },
-];
+interface Props { raid?: string }
+const raid = RAIDS.find((r) => r.id === Astro.props.raid) ?? RAIDS[0];
+const jefes = JEFES.filter((j) => j.raid.id === raid.id);
+const conPuerta = jefes.some((j) => j.sellado);
+/** Raids con alas (`ala` en cada jefe): un grupo por ala. Las demás: los jefes y, si hay, los de la puerta sellada */
+const alas = [...new Set(jefes.map((j) => j.ala).filter(Boolean))] as string[];
+const grupos = alas.length
+  ? alas.map((titulo) => ({ titulo, jefes: jefes.filter((j) => j.ala === titulo) }))
+  : [
+      { titulo: '', jefes: jefes.filter((j) => !j.sellado) },
+      { titulo: 'Tras la puerta sellada', jefes: jefes.filter((j) => j.sellado) },
+    ].filter((g) => g.jefes.length);
 ---
 
 <script is:inline>
@@ -32,8 +39,9 @@ const grupos = [
       <li class:list={[`jf-raid--${r.id}`, { 'is-on': r.id === raid.id }]} aria-current={r.id === raid.id ? 'true' : undefined}>
         <img src={`/jefes/raid-${r.id}.webp`} alt="" width="900" height="300" />
         <i aria-hidden="true"></i>
-        <div><b>{r.nombre}</b>{r.pronto && <small>Próximamente</small>}</div>
+        <div><b>{r.nombre}</b>{r.pronto && <small>{r.jefes.length ? 'En preparación' : 'Próximamente'}</small>}</div>
         <span><strong>{r.jugadores}</strong> jugadores</span>
+        {r.id !== raid.id && !!r.jefes.length && <a href={raidPath(r)} aria-label={`Ver los jefes de ${r.nombre}`}></a>}
       </li>
     ))}
   </ul>
@@ -66,7 +74,7 @@ const grupos = [
     </>
   ))}
 
-  <section class="jf-abrir" aria-labelledby="jf-abrir">
+  {conPuerta && <section class="jf-abrir" aria-labelledby="jf-abrir">
     <div>
       <h4 id="jf-abrir">Cómo se abre la puerta</h4>
       <p><b>Basta con que lo haga una sola persona</b>: cuando abre la puerta, entra toda la banda.</p>
@@ -78,5 +86,5 @@ const grupos = [
       <p>Con el <b>Broche de las Celadoras</b>, esa persona ya puede abrir la puerta.</p>
     </div>
     <img src="/jefes/puerta-sellada.webp" alt="La puerta sellada de las Cavernas del Túmulo, con un arco de piedra helada y dos estatuas con cuernos" width="760" height="511" loading="lazy" decoding="async" />
-  </section>
+  </section>}
 </div>

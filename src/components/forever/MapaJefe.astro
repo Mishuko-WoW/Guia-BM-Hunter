@@ -13,13 +13,17 @@ const fichas = ([
   ...(mapa.rangos ?? []).map((p, i) => [`rango${i + 1}`, 'rango', p.en, iconUrl(p.icono), p.nombre]),
   ['jefe', 'jefe', mapa.jefe, mapa.jefeCara ?? cara ?? iconUrl('inv_misc_bone_skull_02'), mapa.jefeNombre ?? nombre],
   ['otro', 'otro', mapa.otro?.en, mapa.otro?.cara, mapa.otro?.nombre],
+  ...(mapa.mas ?? []).map((o, i) => [`otro${i + 2}`, `otro${i + 2}`, o.en, o.cara, o.nombre]), // tercer jefe y siguientes: otro2, otro3…
   ['tu', 'tu', mapa.tu, iconUrl('classicon_hunter'), 'Tú'],
 ] as [string, string, Punto | undefined, string, string][]).filter((f) => f[2]);
 const marco = mapa.fondoAncho ?? { src: '', izq: 15, ancho: 70 }; // escritorio: la sala entera detrás
 const [tx, ty] = mapa.tu;
 const SALA = 'M12 24 30 8 70 7 89 23 97 46 88 66 66 76 32 76 11 65 3 46Z';
 const momentos = (mapa.momentos ?? []).map((m) => ({ ...m, pasos: m.pasos.map((p) => ({ ...p, iconos: p.iconos?.map((t) => ({ ...t, icono: iconUrl(t.icono) })) })) }));
-const conVida = momentos.some((m) => m.pasos.some((p) => p.vida));
+const barras = [...new Set(momentos.flatMap((m) => m.pasos).flatMap((p) => Object.keys(p.vida ?? {})))]; // una por jefe, en el orden en que salen; un paso solo enseña las que nombra
+const aliados = (mapa.mas ?? []).flatMap((o, i) => (o.aliado ? [`otro${i + 2}`] : [])); // a los que se cura: barra verde
+const deJefe = (id: string) => fichas.find((f) => f[0] === id)?.[4];
+const fuera = momentos[0]?.pasos[0].fuera ?? [];
 const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
 ---
 
@@ -47,14 +51,13 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
     <div class="jf-nieve" aria-hidden="true"></div>
     <div class="jf-notas" data-notas aria-hidden="true"></div>
     {fichas.map(([id, tipo, p, img, alt]) => (
-      <img class={`jf-ficha jf-ficha--${tipo}`} data-ficha={id} src={img} alt={alt} width="96" height="96" style={`left:${p![0]}%;top:${p![1]}%`} />
+      <img class:list={[`jf-ficha jf-ficha--${tipo}`, { 'is-fuera': fuera.includes(id as never) }]} data-ficha={id} src={img} alt={alt} width="96" height="96" style={`left:${p![0]}%;top:${p![1]}%`} />
     ))}
     {!!momentos.length && <span class="jf-cartel" data-cartel aria-hidden="true"></span>}
     {!!momentos.length && <span class="jf-cartel jf-cartel--frena" data-frenada aria-hidden="true">Frenada</span>}
-    {conVida && (
-      <div class="jf-vidas" data-vidas hidden aria-hidden="true">
-        <span>{mapa.jefeNombre ?? nombre}<i data-vida="jefe"></i></span>
-        <span>{mapa.otro?.nombre}<i data-vida="otro"></i></span>
+    {!!barras.length && (
+      <div class:list={['jf-vidas', { 'is-derecha': mapa.vidasDerecha, 'is-abajo': mapa.vidasAbajo }]} data-vidas data-unica={mapa.vidaUnica} hidden aria-hidden="true">
+        {barras.map((id) => <span>{mapa.vidaUnica ?? deJefe(id)}<i data-vida={id} class={aliados.includes(id) ? 'is-aliado' : undefined}></i></span>)}
       </div>
     )}
   </div>
@@ -72,7 +75,7 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
     </div>
   )}
   <figcaption>
-    {mapa.otro && <><span class="is-jefe">{mapa.jefeNombre}</span><span class="is-otro">{mapa.otro.nombre}</span></>}
+    {mapa.otro && <><span class="is-jefe">{mapa.jefeNombre}</span><span class="is-otro">{mapa.otro.nombre}</span>{mapa.mas?.map((o, i) => <span class={`is-otro${i + 2}`}>{o.nombre}</span>)}</>}
     {mapa.leyenda?.totem && <span class="is-totem">{mapa.leyenda.totem}</span>}
     {mapa.leyenda?.peligro && <span class="is-peligro">{mapa.leyenda.peligro}</span>}
     {mapa.leyenda?.hielo && <span class="is-hielo">{mapa.leyenda.hielo}</span>}
@@ -126,11 +129,14 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
       function pinta(lista) {
         const antes = new Set([...zonas.children].map((z) => z.dataset.k));
         zonas.replaceChildren(...lista.map((z) => {
-          const c = document.createElementNS('http://www.w3.org/2000/svg', z.cono ? 'path' : 'circle');
+          const c = document.createElementNS('http://www.w3.org/2000/svg', z.cono || z.anillo ? 'path' : 'circle');
           c.setAttribute('class', 'jf-zona jf-zona--' + (z.tipo || 'peligro'));
           if (z.cono) { // [hacia dónde, abertura] en grados; 90 = hacia abajo
             const punta = (g) => [z.x + Math.cos((g * Math.PI) / 180) * z.r, z.y * 0.8 + Math.sin((g * Math.PI) / 180) * z.r].join(' '), [d, ab] = z.cono;
             c.setAttribute('d', `M${z.x} ${z.y * 0.8}L${punta(d - ab / 2)}A${z.r} ${z.r} 0 0 1 ${punta(d + ab / 2)}Z`);
+          } else if (z.anillo) { // solo lo de fuera: el agua que rodea una plataforma
+            const aro = (r) => `M${z.x - r} ${z.y * 0.8}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0Z`;
+            c.setAttribute('d', aro(z.r) + aro(z.anillo)); c.setAttribute('fill-rule', 'evenodd');
           } else { c.setAttribute('cx', z.x); c.setAttribute('cy', z.y * 0.8); c.setAttribute('r', z.r); }
           c.dataset.k = JSON.stringify(z);
           if (!antes.has(c.dataset.k) && !quieto) c.classList.add('is-nueva');
@@ -202,7 +208,7 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
         if (w) for (const { de, a, por, l } of caminos) {
           const p = en(de), q = en(a), lejos = (x, y) => Math.hypot(x[0] - y[0], (x[1] - y[1]) * 0.8);
           por.splice(0, por.findLastIndex((c) => lejos(p, c) < 2) + 1); // puntos ya pasados
-          const previo = por.at(-1) || p, k = 1 - (a === 'otro' ? 8 : 10) / lejos(previo, q); // la punta se queda en el borde del jefe
+          const previo = por.at(-1) || p, k = 1 - (a.startsWith('otro') ? 8 : 10) / lejos(previo, q); // la punta se queda en el borde del jefe
           const fin = [0, 1].map((i) => previo[i] + (q[i] - previo[i]) * k);
           l.setAttribute('d', 'M' + [p, ...por, fin].map((c) => c[0] + ' ' + c[1] * 0.8).join('L'));
         }
@@ -260,18 +266,22 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
         latido = requestAnimationFrame(cuentaCargas);
       }
 
-      // Ventisca: nieve en toda la sala y rayas que corren hacia el jefe
+      // Ventisca: nieve en toda la sala y rayas que corren hacia el jefe. `viento` (grados, 0 = hacia la derecha): rayas paralelas hacia ese lado
       const arrastre = fig.querySelector('[data-arrastre]');
-      function ventisca(si) {
-        if (si && !arrastre.childElementCount) {
-          const [x, y] = [pos.jefe[0], pos.jefe[1] * 0.8];
-          for (let g = 0; g < 16; g++) {
-            const a = (g * Math.PI) / 8, l = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-            l.setAttribute('d', `M${x + Math.cos(a) * 75} ${y + Math.sin(a) * 75}L${x + Math.cos(a) * 20} ${y + Math.sin(a) * 20}`);
-            arrastre.append(l);
-          }
+      function ventisca(si, viento) {
+        const hacia = viento ?? (si ? 'jefe' : null);
+        if (hacia !== null && arrastre.dataset.hacia !== String(hacia)) {
+          arrastre.dataset.hacia = hacia;
+          const raya = (d) => { const l = document.createElementNS('http://www.w3.org/2000/svg', 'path'); l.setAttribute('d', d); return l; };
+          const [x, y] = [pos.jefe[0], pos.jefe[1] * 0.8], v = (viento * Math.PI) / 180, [c, s] = [Math.cos(v), Math.sin(v)];
+          arrastre.replaceChildren(...Array.from({ length: 16 }, (_, g) => {
+            const a = (g * Math.PI) / 8, o = (g - 7.5) * 7;
+            return hacia === 'jefe'
+              ? raya(`M${x + Math.cos(a) * 75} ${y + Math.sin(a) * 75}L${x + Math.cos(a) * 20} ${y + Math.sin(a) * 20}`)
+              : raya(`M${50 - c * 75 - s * o} ${40 - s * 75 + c * o}L${50 + c * 75 - s * o} ${40 + s * 75 + c * o}`);
+          }));
         }
-        sala.classList.toggle('is-ventisca', !!si);
+        sala.classList.toggle('is-ventisca', hacia !== null);
       }
 
       // Relámpago en zigzag que parpadea; con `espera` se encadenan los rebotes
@@ -310,7 +320,7 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
       function lanza(l, ms, dura) {
         if (quieto) return;
         if (l.tipo === 'rayo') return rayo(pos[l.de], typeof l.a === 'string' ? pos[l.a] : l.a, l.espera || 0);
-        const vuelo = { bola: ms, concusion: 900 }[l.tipo] || 420;
+        const vuelo = { bola: ms, roca: ms, vil: 1100, flema: 1100, concusion: 900 }[l.tipo] || 420;
         // Con varios disparos se sigue pegando mientras dure la explicación
         const cada = ms / (l.veces || 1), veces = l.veces > 1 ? Math.max(1, Math.floor(dura / cada)) : 1;
         for (let i = 0; i < veces; i++) {
@@ -325,14 +335,18 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
         }
       }
 
-      // Barras de vida de los dos jefes; la ficha del que muere se apaga
+      // Barras de vida de los jefes; la ficha del que muere se apaga y la barra del que está fuera, también
       const vidas = fig.querySelector('[data-vidas]');
-      function vida(v) {
+      function vida(v, fuera) {
         if (!vidas) return;
         vidas.hidden = !v;
-        for (const id of ['jefe', 'otro']) {
-          if (v) vidas.querySelector(`[data-vida="${id}"]`).style.setProperty('--v', v[id] / 100);
+        for (const b of vidas.querySelectorAll('[data-vida]')) {
+          const id = b.dataset.vida;
+          if (v) b.parentElement.hidden = !(id in v);
+          if (v && id in v) b.style.setProperty('--v', v[id] / 100);
+          b.parentElement.classList.toggle('is-fuera', fuera.includes(id));
           fichas[id].classList.toggle('is-muerto', !!v && v[id] === 0);
+          if ('unica' in vidas.dataset) for (const o in fichas) if (o.startsWith('otro')) fichas[o].classList.toggle('is-muerto', !!v && v[id] === 0); // comparten la vida: caen todos
         }
       }
 
@@ -346,7 +360,7 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
         pinta(s.zonas || []);
         iconos(s.iconos || [], ms, s.tele);
         anota(s);
-        ventisca(s.ventisca);
+        ventisca(s.ventisca, s.viento);
         cartel.textContent = s.cartel || { corre: 'Corre', pega: 'Pega' }[s.accion] || '';
         cartel.className = 'jf-cartel' + (s.accion ? ' is-' + s.accion : '');
         poder(s.poder || {});
@@ -363,7 +377,8 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
           rutas[id] = tele ? [fin, fin] : [pos[id], ...ruta];
           pos[id] = fin;
         }
-        vida(s.vida);
+        vida(s.vida, s.fuera || []);
+        for (const id in fichas) fichas[id].classList.toggle('is-fuera', !!s.fuera?.includes(id));
         for (const id in fichas) fichas[id].classList.toggle('is-frenada', !!s.frena?.includes(id));
         for (const id in fichas) fichas[id].classList.toggle('is-rapida', !!s.rapido?.includes(id));
         frenada.classList.toggle('is-visible', !!s.frena?.includes('otro'));

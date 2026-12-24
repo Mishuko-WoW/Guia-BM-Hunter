@@ -19,6 +19,42 @@ Las conversaciones comparten carpeta y archivo (`src/content/data/forever-jefes.
 
 Vídeos: Sonya (`video` = id de YouTube; sin él sale «Vídeo próximamente»). Imagen y cara de los 9 ya están en `public/jefes/`.
 
+## Cima Hyjal (23-12-2026)
+
+20 jugadores, 13 jefes, `raids[1]` de `forever-jefes.json`. Portada: `/forever/bandas/cima-hyjal/`. Conversación madre: «Bosses Hyjal», con una conversación por jefe colgando de ella, **de una en una**. Nombres: los del logro 62034. Orden: el del logro; tras Bandalar cada banda elige camino (`ala`).
+Imagen, miniatura y cara de los 13 ya están hechas (`scripts/imagenes-hyjal.mjs`). La raid lleva `pronto: true` (noindex y «En preparación»): quitarlo cuando Mishuko la dé por buena.
+
+| # | Jefe | `id` | En las guías | Sala (`cdn.raidplan.io/raid/wow.forever-hyjalsummit/map/<archivo>.jpg`) | Estado |
+|---|---|---|---|---|---|
+| 1 | Bandalar | `bandalar` | `bandalar` | `01.bandalar-ort-v70` | Relleno, por revisar |
+| 2 | Anciano de la Descomposición | `anciano-de-la-descomposicion` | `ancient-of-decay` | `08.ancient-ort-v90` | Relleno, por revisar |
+| 3 | Batallón Tiempo Perdido | `batallon-tiempo-perdido` | `time-lost-battalion` | `03.battalion-ort-v100` y `03.battalion-ort-lower-v70` | Relleno, por revisar |
+| 4 | Sylvestris Cantocaso | `sylvestris` | `sylvestris-dusksong` | `04.sylvestris-ort-v45` | Relleno, por revisar |
+| 5 | Viejo Acechapenumbras | `viejo-acechapenumbras` | `old-gloomlurker` | `02.gloomlurker-ort-v100` | Relleno, por revisar |
+| 6 | Gharalis el Abisal | `gharalis` | `gharalis-the-abyssal` | `09.gharalis-ort-v105` | Relleno, por revisar |
+| 7 | Kathris el Embrujado | `kathris` | `kathris-the-haunted` | `10.kathris-ort-lower-v105` y `10.kathris-ort-v180` | Relleno, por revisar |
+| 8 | Anara Viento Gélido | `anara` | `anara-chillwind` | `05.anara-ort-v85` | Relleno, por revisar |
+| 9 | Anciano Minderel | `anciano-minderel` | `elder-minderel` | `06.minderel-ort-v80` | Relleno, por revisar |
+| 10 | Rastreador Ventoleve | `rastreador-ventoleve` | `tracker-stillwind` | `07.stillwind-ort-v65` | Relleno, por revisar |
+| 11 | Consejo de las Espinas | `consejo-de-las-espinas` | `council-of-thorns` | `11.council-ort-v62` | Relleno, por revisar |
+| 12 | Nythus el Vinculasueño | `nythus` | `nythus-the-dreambound` | `12.nythus-ort-v80` | Relleno, por revisar |
+| 13 | El Rey Salvaje | `el-rey-salvaje` | `the-wild-king` | `13.wildking-ort-v100` | Relleno, por revisar |
+
+- **Guías** (las cuatro cubren a los 13): `umbralmarket.com/forever/guides/hyjal-summit/<guía>` · `classicwowforever.com/boss-guides/<guía>/` (elegir Hunter BM) · `www.method.gg/wow-forever/raids/hyjal-summit/<guía>` · `talentsforever.com/raids/hyjal-summit/<guía>`.
+- **Hotfixes**: 15, 16 y 17-12 bajaron vida y daño a casi todos. Usar solo números posteriores al 17-12.
+- **Botín**: ya no quedan piezas del BiS con origen «Cima Hyjal» a secas. La 278502 (Ataduras de Vientoquieto) es del Rastreador Ventoleve. La 278215 es de Bandalar; la 278298 y la 278499, de Sylvestris. Las 2 de «Vaelorian» (278256 y 278259) ya están puestas al Batallón. Si las guías dan claro de qué jefe salen, poner el nombre del jefe en `origen` (`forever-bis-raid.json` y `forever-bis-equipo.json`) para que salgan en su ficha.
+- `forever-jefes.json` es `JSON.stringify(datos, null, 2)`: se puede leer, cambiar un jefe y volver a escribir con un script de node sin tocar el resto.
+
+### Encargo de cada conversación de Cima Hyjal
+
+1. Leer este documento entero y, en `forever-jefes.json`, solo `_ayuda`, `amethrax` (modelo principal) y `khalith` si hay dos jefes o más (`otro`, `jefeCara`, `jefeNombre`, `vida`). Mirar `MapaJefe.astro`.
+2. Hacer los pasos 1 a 6 para su jefe y solo para ese: contrastar 3 o 4 guías y los hotfixes, rellenar todos los campos que tiene Amethrax, lo que falte en `spells.json` y `forever-objetos.json`, iconos HD, sala y mapa animado de 3 o 4 momentos con las fichas comprobadas con números.
+3. Conservar `id`, `nombre`, `ala`, `imagen` y `cara`. Son 20 jugadores: enfocarlo a la banda de 20. Cooldowns con Matanza rápida (Fuego rápido cada 3 minutos) y la duración real del combate tras el 17-12.
+4. `npm run build` sin errores y sin errores nuevos de consola en `http://localhost:4321/forever/bandas/<id>/#jefe` (la vista previa ya está en marcha: no arrancar otra), en escritorio y móvil, sin capturas.
+5. No preguntar a Mishuko: decidir con las guías y apuntar las dudas. No inventar: lo que no se pueda contrastar, no se pone o se dice. No citar guías en la web.
+6. No tocar otros jefes ni revertir cambios sin commit (son de otras conversaciones). `listo: false`, sin commit ni publicar, hasta el visto bueno de Mishuko.
+7. Al acabar: su fila de la tabla a «Relleno, por revisar», una línea en `CHANGELOG.md` dentro de «Cima Hyjal», y responder a Mishuko corto y coloquial: enlace, lo decidido sin él (notas, colocación, cooldowns, macros) y las dudas.
+
 ## Pasos
 
 1. **Leer 3 o 4 guías** con el navegador integrado y contrastarlas. Mirar siempre los hotfixes. Lo que diga Mishuko manda sobre las guías.
@@ -55,6 +91,11 @@ Vídeos: Sonya (`video` = id de YouTube; sin él sale «Vídeo próximamente»).
 - **Tiempo de lectura**: automático según el largo del texto; las flechas pasan de explicación en explicación. `seg` es solo lo que duran los movimientos (5 en los recorridos largos).
 - **Mascota**: ficha pequeña y cuadrada, por debajo de las demás, para que no parezca un jugador ni tape nada. Solo se mueve si hace falta: ir a un objetivo, seguir al jefe o volver contigo. Si un paso no lo pide, no ponerle posición.
 - **Teletransportes**: `tele: true` en el paso (el jefe y los iconos se apagan y salen en su sitio nuevo); `tele: "iconos"`, solo los iconos. `separa` con `texto` vacío = solo la línea.
+- **Tres jefes o más**: `jefe`, `otro` y, en `mapa.mas` [{en, cara, nombre}], los siguientes (ids `otro2`, `otro3`; bordes violeta y verde). `jefe` sale más grande que los demás. `fuera: [ids]` en cada paso en que un jefe no está en la sala. `vida` lleva una barra por jefe, en el orden en que las escribe el primer paso que la use; `mapa.vidasDerecha: true` las pone arriba a la derecha si a la izquierda estorban. Ejemplo: `batallon-tiempo-perdido`. Cada paso enseña solo las barras que nombra en `vida`; `mapa.vidasAbajo: true` las pone abajo a la izquierda y `aliado: true` en `mas` pinta la barra en verde (a quien se cura). Ejemplo: `anciano-minderel`.
+- **Dos jefes con la misma vida**: `mapa.vidaUnica: "Vida de los dos"` = una sola barra (en los pasos, `vida: {jefe: n}`); a 0 se apagan todos, sean dos o más. Ejemplos: `sylvestris`, `consejo-de-las-espinas`.
+- **Proyectiles**: `lanza` admite también `roca` y `vil` (verde). Iconos con id `tropa…` = tropas, pequeños y en rojo.
+- **Agua alrededor de una plataforma**: `anillo` en una zona = radio del hueco (`x` 50, `y` 49,9, `r` 85). Zonas y proyectiles `flema` = violeta. Ejemplo: `gharalis`.
+- **Viento que empuja a todos hacia un lado**: `viento` en un paso, en grados (0 = hacia la derecha, 90 = hacia abajo). Nieve y rayas paralelas. Ejemplo: `rastreador-ventoleve`.
 - **Conos**: `cono: [dirección, abertura]` en una zona (90 = hacia abajo); la punta es su `x`, `y`.
 - **Señalar lo que pasa**: `nota` en zonas e iconos (qué es) y `separa` entre dos fichas (`lejos`, `cerca` o `mal`) cuando la distancia importa. Si alguien camina hacia un jefe, su camino con flecha (`avanza`); si está encantado, corazones (`encanta`), y siempre **en todos los afectados**, no solo en uno. Los recorridos, tan largos como en el combate.
 - **Efecto en un jugador**: `poder: {id: [de, a]}` = ondas moradas que entran en la ficha; en `tu`, además, un circulito con las cargas subiendo.

@@ -2112,6 +2112,9 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 @keyframes jf-destello { 0%, 30% { background-position: 100% 0; } 75%, 100% { background-position: 0 0; } }
 @keyframes jf-latido { from { opacity: .3; } to { opacity: 1; } }
 .jf-raids div, .jf-raids span { position: relative; z-index: 4; }
+.jf-raids a { position: absolute; inset: 0; z-index: 5; }
+.jf-raids a:focus-visible { outline: 3px solid var(--c); outline-offset: -5px; }
+.jf-raids li:has(a):hover img { filter: brightness(1.12); }
 .jf-raids b { display: block; font-family: var(--font-display); font-size: 24px; text-transform: uppercase; line-height: 1.1; text-shadow: 0 2px 6px black; }
 .jf-raids small { font-size: 15px; font-weight: 600; color: var(--c); text-shadow: 0 1px 4px black; }
 .jf-raids span { display: flex; align-items: center; gap: 7px; padding: 4px 11px 4px 9px; font-size: 16px; font-weight: 600; color: var(--text); background: color-mix(in srgb, var(--jf-sombra) 80%, transparent); border-left: 3px solid var(--c); }
@@ -2234,6 +2237,7 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 .has-fondo .jf-zona--hielo { fill: color-mix(in srgb, var(--brand-hi) 50%, transparent); stroke: var(--text); stroke-dasharray: none; }
 .jf-sala .jf-zona--agua { fill: color-mix(in srgb, var(--brand) 45%, transparent); stroke: var(--brand-hi); stroke-width: 1; stroke-dasharray: none; }
 .jf-sala .jf-zona--charco { fill: color-mix(in srgb, var(--green) 62%, transparent); stroke: var(--green); stroke-width: 1; stroke-dasharray: none; }
+.jf-sala .jf-zona--flema { fill: color-mix(in srgb, var(--dr) 55%, transparent); stroke: var(--dr-soft); stroke-width: 1; stroke-dasharray: none; }
 .jf-totem { position: absolute; width: 9%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 3px solid var(--c-totem, var(--text)); border-radius: 6px; box-shadow: 0 0 14px 3px var(--c-totem, var(--text)); animation: jf-asoma .35s var(--ease); }
 .jf-totem--fuego { --c-totem: var(--red); }
 .jf-totem--viento { --c-totem: var(--text); }
@@ -2243,6 +2247,7 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 /* Trampas del suelo: muchas y pequeñas */
 .jf-totem[class*="--trampa"] { --c-totem: var(--dr); width: 4.2%; border-width: 1px; border-radius: 50%; box-shadow: 0 0 8px 2px var(--c-totem); }
 .jf-totem[class*="--trampa"] img { border-radius: 50%; }
+.jf-totem[class*="--arbol"] { --c-totem: var(--green); width: 5.5%; border-width: 2px; box-shadow: 0 0 8px 2px var(--c-totem); } /* oleadas de muchos (Bandalar) */
 .jf-totem b { position: absolute; right: -11px; top: -12px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font: 800 15px/1 var(--font-display); color: var(--brand-ink); background: var(--c-totem, var(--text)); }
 @keyframes jf-asoma { from { opacity: 0; transform: translate(-50%, -50%) scale(.3); } }
 .jf-sala.has-fondo { overflow: hidden; background: black; }
@@ -2264,6 +2269,12 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 .jf-ficha { --c-ficha: var(--brand); position: absolute; width: var(--t-ficha); height: auto; aspect-ratio: 1; object-fit: cover; transform: translate(-50%, -50%); border-radius: 50%; border: 3px solid var(--c-ficha); background: var(--bg); }
 .jf-ficha--jefe { --t-ficha: 15%; --c-ficha: var(--red2); }
 .jf-ficha--otro { --t-ficha: 10.5%; --c-ficha: var(--pl); }
+/* Tercer jefe y siguientes (Batallón, Consejo de las Espinas); `fuera` = no está en la sala en ese paso */
+.jf-ficha--otro2 { --t-ficha: 10.5%; --c-ficha: var(--dr); }
+.jf-ficha--otro3 { --t-ficha: 10.5%; --c-ficha: var(--green); }
+.jf-ficha { transition: opacity .5s; }
+.jf-ficha.is-fuera { opacity: 0; }
+.jf-vidas .is-fuera { opacity: .5; }
 /* Frenada (trampa, concusión, telarañas): ficha helada con un anillo que late y su cartel */
 .jf-sala .jf-ficha.is-frenada { border-color: var(--text); filter: saturate(.7) brightness(1.1); box-shadow: 0 0 0 3px var(--brand); animation: jf-frenada .7s ease-in-out infinite alternate; }
 /* Aspecto de la manada: brillo verde en los que corren más */
@@ -2281,6 +2292,10 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 .jf-ficha.is-muerto { filter: grayscale(1) brightness(.45); transition: filter .4s 1.4s; }
 .jf-vidas { position: absolute; left: 3%; top: 4%; width: 27%; display: grid; gap: 7px; padding: 9px 11px; font: 700 15px/1 var(--font-display); text-transform: uppercase; background: color-mix(in srgb, var(--bg) 80%, transparent); }
 .jf-vidas[hidden] { display: none; }
+.jf-vidas.is-derecha { left: auto; right: 3%; }
+.jf-vidas.is-abajo { top: auto; bottom: 4%; }
+.jf-vidas span[hidden] { display: none; }
+.jf-vidas i.is-aliado { background-image: linear-gradient(var(--green), var(--green)); } /* a quien se cura (Ala'ro) */
 .jf-vidas span { display: grid; gap: 4px; }
 .jf-vidas i { height: 7px; background: linear-gradient(var(--red2), var(--red2)) no-repeat 0 / calc(var(--v, 1) * 100%) 100%, var(--bg4); transition: background-size 2s linear; }
 .jf-ficha--mascota { --t-ficha: 5.5%; --c-ficha: var(--gold); border-width: 2px; border-radius: 28%; } /* pequeña y cuadrada: no es un jugador de la banda */
@@ -2312,6 +2327,10 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 @keyframes jf-amor { 0% { transform: translateY(12px) scale(.4); opacity: 0; } 20% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(-26px) scale(1.1); opacity: 0; } }
 .jf-tiro { position: absolute; opacity: 0; pointer-events: none; }
 .jf-tiro--bola { width: 6%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--text), var(--brand-hi)); }
+.jf-tiro--roca { z-index: 2; width: 8%; aspect-ratio: 1; border-radius: 46% 54% 50% 50%; background: radial-gradient(circle at 35% 30%, var(--text2), var(--bg4) 75%); box-shadow: 0 0 0 2px var(--bg), 0 0 12px 3px var(--red2); }
+.jf-tiro--vil { z-index: 2; width: 3.4%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 60% 50%, var(--text), var(--green)); box-shadow: 0 0 10px 4px var(--green); }
+.jf-tiro--flema { z-index: 2; width: 4.4%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 60% 50%, var(--text), var(--dr)); box-shadow: 0 0 12px 5px var(--dr); }
+.jf-totem[class*="--tropa"] { --c-totem: var(--red2); width: 5.5%; border-width: 2px; box-shadow: 0 0 8px 2px var(--c-totem); }
 .jf-rayo { fill: none; stroke: var(--text); stroke-width: .9; stroke-linejoin: round; stroke-dasharray: 1; opacity: 0; }
 .jf-rayo--luz { stroke: var(--dr); stroke-width: 2.8; filter: blur(.7px); }
 .jf-tiro--concusion { z-index: 3; width: 12%; height: 9px; border-radius: 5px; background: linear-gradient(90deg, transparent, var(--brand) 45%, var(--text)); box-shadow: 0 0 12px 3px var(--brand); }
@@ -2342,6 +2361,8 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 .jf-mapa figcaption span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 7px; border-radius: 50%; background: var(--brand); }
 .jf-mapa figcaption .is-jefe::before { background: var(--red2); }
 .jf-mapa figcaption .is-otro::before { background: var(--pl); }
+.jf-mapa figcaption .is-otro2::before { background: var(--dr); }
+.jf-mapa figcaption .is-otro3::before { background: var(--green); }
 .jf-mapa .is-mascota::before { background: var(--gold); }
 .jf-mapa figcaption .is-rango::before { background: var(--brand-deep); }
 .jf-mapa figcaption .is-hielo::before { background: color-mix(in srgb, var(--brand-hi) 55%, transparent); }
@@ -2434,6 +2455,7 @@ button.jf-video:hover img { filter: brightness(1.15); }
   .jf-marco .jf-sala { position: absolute; left: var(--izq); top: 0; width: var(--sala); height: 100%; aspect-ratio: auto; overflow: visible; background: none; }
   .jf-marco .jf-nieve { left: -25%; right: -25%; width: auto; }
   .jf-marco .jf-vidas { left: -18%; }
+  .jf-marco .jf-vidas.is-derecha { left: auto; right: -28%; }
   .jf-marco .jf-sala__fondo { display: none; }
   .jf-marco .jf-cartel { transform: translate(-50%, -250%); font-size: 17px; }
   .jf-marco .jf-cartel--frena { transform: translate(-50%, -290%); }
