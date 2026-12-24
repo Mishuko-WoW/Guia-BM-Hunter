@@ -6,6 +6,7 @@ import json, subprocess as sp, sys
 from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
+from avisos import AVISOS
 AQUI = Path(__file__).resolve().parent; REPO = AQUI.parents[1]; SR = 48000
 GRAB = Path("D:/Grabaciones/RAID MIDNIGHT/warcraft-forever"); SAL = Path("D:/Grabaciones/YouTube Jefes"); MUS = SAL/"musica/World of Warcraft"
 f, r = "wowf", "wow"
@@ -58,10 +59,12 @@ def monta(id_, T):
     ef = [sys.executable, AQUI/"entrada_final.py"]; largo = mezcla(id_, W/"m.wav")
     sp.run([*ef, "entrada", W/"e.mov", W/"capas", mini], check=True)
     sp.run([*ef, "final", W/"f.mov", corto, T/"fichas2"/id_, m, seg, REPO/f"informes/miniaturas-jefes/{sig}.jpg", id_], check=True)
+    av = []
+    if id_ in AVISOS: sp.run([sys.executable, AQUI/"avisos.py", id_, video, W/"a.mov"], check=True); av = [W/"a.mov", str(AVISOS[id_]["desde"])]
     sale = SAL/f"{archivo} - POV Hunter BM.mp4"
-    sp.run([sys.executable, AQUI/"montar.py", video, sale, str(muerte), W/"m.wav", W/"e.mov", W/"f.mov", str(corte)], check=True, stdout=sp.DEVNULL)
+    sp.run([sys.executable, AQUI/"montar.py", video, sale, str(muerte), W/"m.wav", W/"e.mov", W/"f.mov", str(corte), *av], check=True, stdout=sp.DEVNULL)
     (SAL/f"{archivo} - miniatura.jpg").write_bytes(mini.read_bytes())
-    for x in ("e.mov", "f.mov"): (W/x).unlink()
+    for x in ("e.mov", "f.mov", "a.mov"): (W/x).unlink(missing_ok=True)
     print(f"{id_} | muerte {muerte:.1f} | música {largo:.0f} s | mapa {m} desde {seg}", flush=True)
 
 if __name__ == "__main__":

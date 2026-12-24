@@ -9,6 +9,12 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 ---
 
+## 2026-12-24 — Vídeos de jefes: avisos dentro del combate
+
+- `scripts/videos-jefes/avisos.py`: tarjetas en español e inglés con flecha, aro o caja que señalan un error y cómo hacerlo bien; sigue a la mascota por su color. Textos y segundos en `AVISOS`. `tanda.py` los genera y `montar.py` los pone encima. Hechos en Aullido Gélido, Anciano Garranudo, Amethrax (Fingir muerte antes del puñetazo), Khalith (Aspecto salvaje) y Pozo de las Penas (mejor halcón que salvaje).
+- Pozo de las Penas: la ficha dice que se lleve Aspecto del halcón. Comprobado en el registro de combate de la kill del 19-12: 68 % Escarcha, 29 % físico, 3 % Sombras y nada de Naturaleza (Khalith: 63 % Naturaleza).
+- Vídeos de Cavernas del Túmulo listos en `D:/Grabaciones/YouTube Jefes/LISTOS PARA SUBIR - Barrow Deeps`, numerados. `tanda.py` sigue guardando en la carpeta de arriba: si se rehace uno, hay que moverlo.
+
 ## 2026-12-24 — Vídeos de jefes: final nuevo, música del juego y montaje en tanda
 
 - Final (`scripts/videos-jefes/entrada_final.py`): la ficha baja a página completa sin zooms (menú, carrusel y portada → mapa → tarjetas → cooldowns → qué llevar) y debajo va el recorrido de la raid, con sello «HECHO» en el jefe del vídeo y el siguiente latiendo.
