@@ -2,7 +2,7 @@
 // Ficha de un jefe de banda (Forever): tira de jefes, cabecera con el botín, mecánicas, trabajo del Hunter BM con el mapa del combate (MapaJefe.astro),
 // cooldowns, consejo, qué llevar, errores, macros (solo si hay), vídeo y anterior/siguiente.
 // Lo que falte en forever-jefes.json sale con el texto de `plantilla` (clase is-ph: gris y cursiva).
-import { JEFES, PLANTILLA as P, buscaJefe, botinDe, jefePath, raidPath, mini } from '../../lib/jefes-forever';
+import { JEFES, PLANTILLA as P, buscaJefe, botinDe, jefePath, raidPath, boton } from '../../lib/jefes-forever';
 import objetos from '../../content/data/forever-objetos.json';
 import { tabPath } from '../../lib/seo';
 import { iconUrl, foreverIcon, getSpell } from '../../lib/spells';
@@ -42,8 +42,8 @@ const DATOS = [['Dificultad', j.dificultad], ['Movimiento', j.movimiento], ['Gas
 <div class="jf">
   <nav class="jf-rail" id="jefe" aria-label={`Jefes de ${j.raid.nombre}`}>
     {hermanos.map((x) => (
-      <a href={x.enObras ? undefined : `${jefePath(x.id)}#jefe`} class:list={{ 'is-on': x.id === j.id, 'is-obras': x.enObras }} aria-current={x.id === j.id ? 'page' : undefined} data-img={x.enObras ? undefined : x.imagen} style={`view-transition-name:jf-${x.id};view-transition-class:jf-mini`}>
-        <img src={mini(x.imagen)} alt="" width="280" height="163" style={`object-position:${x.foco}`} />
+      <a href={x.enObras ? undefined : `${jefePath(x.id)}#jefe`} class:list={{ 'is-on': x.id === j.id, 'is-obras': x.enObras }} aria-current={x.id === j.id ? 'page' : undefined} data-img={x.enObras ? undefined : x.imagen} style={`view-transition-name:jf-${x.id};view-transition-class:jf-mini;${boton(x.id).estilo}`}>
+        <img src={boton(x.id).mini} alt="" width="280" height="163" />
         <span>{x.numero}. {x.nombre}{x.enObras && <small>En construcción</small>}</span>
       </a>
     ))}
@@ -245,7 +245,7 @@ const DATOS = [['Dificultad', j.dificultad], ['Movimiento', j.movimiento], ['Gas
   <nav class="jf-nav" aria-label="Otros jefes">
     {[[anterior, 'Jefe anterior'], [siguiente, 'Siguiente jefe']].map(([x, t]: any) => (
       <a href={x ? `${jefePath(x.id)}#jefe` : raidPath(j.raid)}>
-        {x ? <img src={mini(x.imagen)} alt="" width="560" height="326" loading="lazy" style={`object-position:${x.focoNav ?? x.foco}`} />
+        {x ? <img src={boton(x.id).mini} alt="" width="560" height="326" loading="lazy" />
           : <img class="jf-nav__raid" src={`/jefes/raid-${j.raid.id}.webp`} alt="" width="900" height="300" loading="lazy" />}
         <span><small>{x ? t : 'Volver a todos los jefes'}</small><b>{x ? x.nombre : j.raid.nombre}</b></span>
       </a>

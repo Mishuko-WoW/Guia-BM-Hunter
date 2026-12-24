@@ -1,6 +1,7 @@
 // Miniaturas de YouTube (1920×1080) de los jefes de las bandas de Forever: Cavernas del Túmulo, Cima Hyjal y Onyxia.
 // Uso: node scripts/miniaturas-youtube.mjs [id …]   → informes/miniaturas-jefes/<id>.jpg (no se publican en la web)
 // Fondo = public/jefes/<id>.webp (o `fondo`, en informes/miniaturas-jefes/fondos/) desenfocado; figura = informes/miniaturas-jefes/figuras/<id>.webp (sin fondo).
+// Si existe fondos/<id>.jpg (la sala del jefe, sin interfaz) va ese fondo nítido y sin rayos: estilo elegido por Mishuko el 24-12-2026 para Cavernas del Túmulo. `luz` = cuánto se aclara.
 // La esquina de abajo a la derecha va sin texto: ahí pone YouTube la duración.
 // --capas=<carpeta> → además, cada pieza en su PNG, para la entrada animada de los vídeos (scripts/videos-jefes/entrada_final.py).
 // Colocación de los logos: --logos=0…6 (ver LOGOS) → <id>-logos-<n>.jpg; sin la opción usa la 3 (elegida por Mishuko).
@@ -17,14 +18,14 @@ const HYJAL = { raid: 'RAID · CIMA HYJAL', fondo: 'cima-hyjal' };
 
 // lineas = nombre; color = rayos y halo; alto = altura de la figura; x/y = centro y borde superior de la figura
 const JEFES = {
-  chillhowl: { n: 1, lineas: ['AULLIDO', 'GÉLIDO'], color: '#35b6ff', alto: 1010, x: 1370, y: 90 },
-  'anciano-garranudo': { n: 2, lineas: ['ANCIANO', 'GARRANUDO'], color: '#ff9a2e', alto: 1180, x: 1440, y: 40 },
-  khalith: { n: 3, lineas: ['KHALITH'], color: '#ffb01f', alto: 900, x: 1430, y: 90 },
-  amethrax: { n: 4, lineas: ['AMETHRAX'], color: '#b53dff', alto: 1330, x: 1430, y: 25 },
-  'pozo-de-las-penas': { n: 5, lineas: ['POZO DE', 'LAS PENAS'], color: '#20c8ff', alto: 960, x: 1370, y: 70 },
-  'ravus-y-darlissa': { n: 6, lineas: ['RAVUS Y', 'DARLISSA'], color: '#ff3da8', alto: 860, x: 1520, y: 135 },
-  dellynar: { n: 7, lineas: ['DEL’LYNAR'], color: '#ff8a1f', alto: 1750, x: 1430, y: 30 },
-  sonya: { n: 8, lineas: ['SONYA'], color: '#c05cff', alto: 1750, x: 1430, y: 30 },
+  chillhowl: { n: 1, lineas: ['AULLIDO', 'GÉLIDO'], color: '#1a9fe8', luz: 1.6, alto: 1010, x: 1370, y: 90 },
+  'anciano-garranudo': { n: 2, lineas: ['ANCIANO', 'GARRANUDO'], color: '#ff9a2e', luz: 1.9, alto: 1180, x: 1440, y: 40 },
+  khalith: { n: 3, lineas: ['KHALITH'], color: '#e83a6a', luz: 1.5, alto: 900, x: 1430, y: 90 },
+  amethrax: { n: 4, lineas: ['AMETHRAX'], color: '#b53dff', luz: 1.7, alto: 1330, x: 1430, y: 25 },
+  'pozo-de-las-penas': { n: 5, lineas: ['POZO DE', 'LAS PENAS'], color: '#18c8b4', luz: 1.6, alto: 960, x: 1370, y: 70 },
+  'ravus-y-darlissa': { n: 6, lineas: ['RAVUS Y', 'DARLISSA'], color: '#ff3da8', luz: 1.7, alto: 860, x: 1520, y: 135 },
+  dellynar: { n: 7, lineas: ['DEL’LYNAR'], color: '#8a4dff', luz: 1.8, alto: 1750, x: 1430, y: 30 },
+  sonya: { n: 8, lineas: ['SONYA'], color: '#6a7cff', luz: 1.9, alto: 1750, x: 1430, y: 30 },
   umbrinoth: { n: 9, lineas: ['UMBRINOTH'], color: '#5bff3a', alto: 1200, x: 1480, y: 40 },
   // Cima Hyjal: nombres del logro 62034. Sin número: solo el primero y el último son fijos, el resto se elige por el camino
   bandalar: { ...HYJAL, lineas: ['BANDALAR'], color: '#ff8a1f', alto: 1600, x: 1450, y: 30 },
@@ -79,13 +80,17 @@ async function miniatura(id, version) {
     const a = (i * Math.PI) / 9, b = a + Math.PI / 20, R = 2400;
     return `<path d="M${j.x} 520L${j.x + Math.cos(a) * R} ${520 + Math.sin(a) * R}L${j.x + Math.cos(b) * R} ${520 + Math.sin(b) * R}Z"/>`;
   }).join('');
-  const fondo = await sharp(j.fondo ? `${DIR}/fondos/${j.fondo}.webp` : `public/jefes/${id}.webp`).resize(W, H, { fit: 'cover' }).blur(26).modulate({ saturation: 1.7, brightness: 1.15 }).toBuffer();
+  const sala = `${DIR}/fondos/${id}.jpg`, conSala = fs.existsSync(sala);
+  const tinte = svg(W, H, `<rect width="${W}" height="${H}" fill="${j.color}" fill-opacity=".6"/>`);
+  const fondo = conSala
+    ? await sharp(await sharp(sala).resize(W, H, { fit: 'cover' }).linear(j.luz ?? 1.7, 14).toBuffer()).modulate({ saturation: 1.45, brightness: 1.25 }).composite([{ input: tinte, blend: 'soft-light' }]).toBuffer()
+    : await sharp(j.fondo ? `${DIR}/fondos/${j.fondo}.webp` : `public/jefes/${id}.webp`).resize(W, H, { fit: 'cover' }).blur(26).modulate({ saturation: 1.7, brightness: 1.15 }).toBuffer();
   const luz = svg(W, H, `
     <defs>
-      <radialGradient id="h" gradientUnits="userSpaceOnUse" cx="${j.x}" cy="520" r="900"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".3" stop-color="${j.color}" stop-opacity=".75"/><stop offset="1" stop-color="${j.color}" stop-opacity="0"/></radialGradient>
-      <linearGradient id="s"><stop offset="0" stop-color="#000" stop-opacity=".78"/><stop offset=".62" stop-color="#000" stop-opacity="0"/></linearGradient>
+      <radialGradient id="h" gradientUnits="userSpaceOnUse" cx="${j.x}" cy="520" r="900"><stop offset="0" stop-color="#fff" stop-opacity="${conSala ? .6 : .75}"/><stop offset=".3" stop-color="${j.color}" stop-opacity="${conSala ? .6 : .75}"/><stop offset="1" stop-color="${j.color}" stop-opacity="0"/></radialGradient>
+      <linearGradient id="s"><stop offset="0" stop-color="#000" stop-opacity="${conSala ? .3 : .78}"/><stop offset=".62" stop-color="#000" stop-opacity="0"/></linearGradient>
     </defs>
-    <g fill="${j.color}" fill-opacity=".28">${rayos}</g><rect width="${W}" height="${H}" fill="url(#h)"/><rect width="${W}" height="${H}" fill="url(#s)"/>`);
+    ${conSala ? '' : `<g fill="${j.color}" fill-opacity=".28">${rayos}</g>`}<rect width="${W}" height="${H}" fill="url(#h)"/><rect width="${W}" height="${H}" fill="url(#s)"/>`);
 
   // Figura con contorno blanco y sombra
   const M = 60;

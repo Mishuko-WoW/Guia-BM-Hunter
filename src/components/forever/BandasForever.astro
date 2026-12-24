@@ -1,7 +1,7 @@
 ---
 // Portada de una raid (Forever): /forever/bandas/ = la primera; las demás, /forever/bandas/<raid>/. Raid, selector de raids y un panel por jefe que lleva a su ficha.
 // Datos: src/content/data/forever-jefes.json (src/lib/jefes-forever.ts). Estilos: «JEFES DE BANDA» en forever.css.
-import { RAIDS, JEFES, PLANTILLA, jefePath, raidPath } from '../../lib/jefes-forever';
+import { RAIDS, JEFES, PLANTILLA, boton, jefePath, raidPath } from '../../lib/jefes-forever';
 import { tabPath } from '../../lib/seo';
 import { iconUrl } from '../../lib/spells';
 import Barras from './BarrasJefe.astro';
@@ -59,8 +59,9 @@ const grupos = alas.length
         {g.jefes.map((j) => (
           <li class:list={{ 'is-obras': j.enObras }}>
             {/* En construcción: se ve, pero sin enlace */}
-            <a class="jf-panel" href={j.enObras ? undefined : `${jefePath(j.id)}#jefe`}>
-              <img src={j.imagen} alt="" width="1400" height="816" style={`object-position:${j.foco}`} />
+            <a class="jf-panel" style={boton(j.id).estilo} href={j.enObras ? undefined : `${jefePath(j.id)}#jefe`}>
+              <img src={boton(j.id).fondo} alt="" width="900" height="600" />
+              <img class="jf-panel__fig" src={boton(j.id).figura} alt="" />
               <span class="jf-panel__num" aria-hidden="true">{j.numero}</span>
               <span class="jf-panel__txt">
                 <b>{j.nombre}</b>

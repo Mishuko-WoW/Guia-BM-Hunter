@@ -1,5 +1,6 @@
 // Jefes de banda de Forever (src/content/data/forever-jefes.json): lista plana, búsqueda y botín para Cazador.
 import data from '../content/data/forever-jefes.json';
+import botones from '../content/data/forever-jefes-botones.json';
 import raidBis from '../content/data/forever-bis-raid.json';
 import equipo from '../content/data/forever-bis-equipo.json';
 import catalogo from '../content/data/forever-bis-catalogo.json';
@@ -31,7 +32,12 @@ export const jefePath = (id: string) => `/forever/bandas/${id}/`;
 /** La primera raid es la portada de Bandas; las demás con jefes tienen página propia */
 export const raidPath = (raid: Pick<Raid, 'id'>) => (raid.id === RAIDS[0].id ? '/forever/bandas/' : `/forever/bandas/${raid.id}/`);
 export const RAIDS_CON_PAGINA = RAIDS.slice(1).filter((r) => r.jefes.length);
-export const mini = (imagen: string) => imagen.replace(/\.webp$/, '-mini.webp');
+/** Botones de jefe (imágenes de scripts/botones-jefes.mjs): color y encuadre, como variables CSS del panel */
+export function boton(id: string) {
+  const b = (botones as Record<string, { color: string; x: number; alto: number; movil: number }>)[id];
+  if (!b) throw new Error(`forever-jefes-botones.json: falta el jefe «${id}»`);
+  return { estilo: `--c:${b.color};--x:${b.x}%;--alto:${b.alto}%;--alto-m:${b.movil}%`, fondo: `/jefes/${id}-fondo.webp`, figura: `/jefes/${id}-figura.webp`, mini: `/jefes/${id}-boton.webp` };
+}
 
 export function buscaJefe(id: string) {
   const j = JEFES.find((x) => x.id === id);
