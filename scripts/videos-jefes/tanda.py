@@ -52,13 +52,13 @@ def mezcla(id_, sal):
 
 def monta(id_, T):
     raid = next(q for q in DATOS if any(j["id"] == id_ for j in q.get("jefes", []))); js = raid["jefes"]; k = next(i for i, j in enumerate(js) if j["id"] == id_)
-    nombre, sig = js[k]["nombre"], js[k+1]["id"]; _, corto, mom, lista = JEFES[id_]; video, muerte = grabacion(id_); corte = round(muerte+{"chillhowl": 1.5, "amethrax": 1.5, "anciano-garranudo": .9}.get(id_, 2.4), 2)   # en esos tres, el botín tapa la pantalla enseguida
+    nombre = js[k]["nombre"]; _, corto, mom, lista = JEFES[id_]; video, muerte = grabacion(id_); corte = round(muerte+{"chillhowl": 1.5, "amethrax": 1.5, "anciano-garranudo": .9}.get(id_, 2.4), 2)   # en esos tres, el botín tapa la pantalla enseguida
     archivo = nombre.replace(":", ""); W = T/"tanda"/id_; W.mkdir(parents=True, exist_ok=True); mini = REPO/f"informes/miniaturas-jefes/{id_}.jpg"
     sp.run(["node", "scripts/miniaturas-youtube.mjs", id_, f"--capas={W/'capas'}"], cwd=REPO, check=True, stdout=sp.DEVNULL)
     m, seg, _ = sp.check_output([sys.executable, T/"movido.py", T/"fichas2"/id_], text=True).split()
     ef = [sys.executable, AQUI/"entrada_final.py"]; largo = mezcla(id_, W/"m.wav")
     sp.run([*ef, "entrada", W/"e.mov", W/"capas", mini], check=True)
-    sp.run([*ef, "final", W/"f.mov", corto, T/"fichas2"/id_, m, seg, REPO/f"informes/miniaturas-jefes/{sig}.jpg", id_], check=True)
+    sp.run([*ef, "final", W/"f.mov", corto, T/"fichas2"/id_, m, seg, id_], check=True)
     av = []
     if id_ in AVISOS: sp.run([sys.executable, AQUI/"avisos.py", id_, video, W/"a.mov"], check=True); av = [W/"a.mov", str(AVISOS[id_]["desde"])]
     sale = SAL/f"{archivo} - POV Hunter BM.mp4"

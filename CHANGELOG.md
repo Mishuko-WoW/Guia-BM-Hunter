@@ -9,6 +9,12 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 ---
 
+## 2026-12-24 — Vídeos de Cavernas del Túmulo en sus fichas y pantalla final de YouTube
+
+- `forever-jefes.json`: campo `video` en los siete jefes que faltaban (Aullido Gélido a Del'lynar). Los vídeos están en oculto en YouTube hasta que Mishuko los apruebe.
+- Pantalla final puesta en YouTube Studio en los siete: el vídeo del siguiente jefe tapa el recuadro de la outro (x 1093-1840, y 287-708 en 1920×1080).
+- `entrada_final.py`: la outro deja dos huecos vacíos, sin marco ni miniatura: vídeo sugerido en x 1110-1830, y 175-580; botón de suscribirse (YouTube lo pinta fijo a 300 px) en x 1110-1410, y 605-905. En el último jefe de una raid pone «Sigue con la otra raid», para enlazar su lista. `tanda.py` ya no usa la miniatura del siguiente.
+
 ## 2026-12-24 — Vídeos de jefes: avisos dentro del combate
 
 - `scripts/videos-jefes/avisos.py`: tarjetas en español e inglés con flecha, aro o caja que señalan un error y cómo hacerlo bien; sigue a la mascota por su color. Textos y segundos en `AVISOS`. `tanda.py` los genera y `montar.py` los pone encima. Hechos en Aullido Gélido, Anciano Garranudo, Amethrax (Fingir muerte antes del puñetazo), Khalith (Aspecto salvaje) y Pozo de las Penas (mejor halcón que salvaje).

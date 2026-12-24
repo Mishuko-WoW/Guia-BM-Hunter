@@ -1,10 +1,12 @@
 """Entrada (3 s, la miniatura cobra vida) y final (19 s, la web) de los vídeos de jefes, con transparencia para ponerlos encima.
 Uso: python entrada_final.py entrada <salida.mov> <carpeta de capas> <miniatura.jpg>   (capas: node scripts/miniaturas-youtube.mjs <id> --capas=<carpeta>)
-     python entrada_final.py final <salida.mov> "<Nombre corto>" <carpeta de grabar_ficha.mjs> <momento> <segundo del mapa> <miniatura del siguiente.jpg> <id>
+     python entrada_final.py final <salida.mov> "<Nombre corto>" <carpeta de grabar_ficha.mjs> <momento> <segundo del mapa> <id>
 La entrada tapa la cuenta atrás del pull (no alarga el vídeo) y deja <salida>.wav con el sonido del telón.
 El primer fotograma es la miniatura tal cual (pedido por Mishuko): quien la pulsa la ve arrancar en el mismo sitio.
 El final deja hueco para la pantalla final de YouTube (admite los últimos 5-20 s):
-vídeo sugerido en x 1110-1830, y 298-706 · botón de suscribirse en el círculo del logo (centro 1215, 822; 200 px).
+vídeo sugerido en x 1110-1830, y 175-580 · botón de suscribirse, que YouTube pinta fijo a 300 px, en x 1110-1410, y 605-905.
+Los dos huecos van vacíos, sin marco ni miniatura (pedido por Mishuko): si no, se ve lo de debajo medio segundo antes de que salga lo de YouTube.
+En el último jefe de la raid el hueco es para la lista de reproducción de la otra raid.
 Abajo, el recorrido de la raid (caras y orden de forever-jefes.json): el actual marcado y el siguiente resaltado.
 """
 import json, math, random, subprocess as sp, sys, tempfile
@@ -38,9 +40,6 @@ def rotulo(txt, peso, t, col=TEXTO):
 def placa(txt, t, w=None, h=None, icono=False):
     f = letra("Black", t); an = f.getlength(txt)/2; w = w or int(an+t*1.1); h = h or int(t*1.35)
     return capa(w, h, lambda im, d: (d.polygon(corte(0, 0, w, h, h*.22), fill=LIMA), d.text(s(w/2, h*.49), txt, font=f, fill=TINTA, anchor="mm")))
-def halo(t):
-    a = Image.new("L", (t+120,)*2); ImageDraw.Draw(a).ellipse((60, 60, t+60, t+60), fill=170); a = a.filter(ImageFilter.GaussianBlur(26))
-    im = Image.new("RGBA", a.size, (*LIMA, 0)); im.putalpha(a); im.alpha_composite(LOGO.resize((t, t), Image.LANCZOS), (60, 60)); return im
 def pon(im, c, x, y, a=1.):
     if a <= 0: return
     if a < 1: c = c.copy(); c.putalpha(c.getchannel("A").point(lambda v: int(v*a)))
@@ -78,7 +77,7 @@ def prepara(modo, *d):
         im = Image.new("L", (1200, 1200)); dd = ImageDraw.Draw(im); k = 1200/4800
         for i in range(18): dd.polygon([(600, 600)]+[(600+math.cos(a)*850, 600+math.sin(a)*850) for a in (i*math.pi/9, i*math.pi/9+math.pi/20)], fill=71)
         G["rayos"] = im; return
-    corto, web_, mom, ini, mini, id_, crudo = d; G["fondo"] = fondo()
+    corto, web_, mom, ini, id_, crudo = d; G["fondo"] = fondo()
     m = json.loads((Path(web_)/"mapa.json").read_text()); z = m["zonas"]; mw, mh = medidas(m)
     G.update(m=m, pag=Image.open(Path(web_)/"ficha.png").convert("RGB"), mapa=np.memmap(crudo, np.uint8, "r").reshape(-1, mh, mw, 3))
     # Cámara: baja por la página sin acercarse (así lo quiere Mishuko): menú, carrusel y portada → mapa → tarjetas → cooldowns → qué llevar y macros
@@ -91,14 +90,12 @@ def prepara(modo, *d):
         d.polygon(corte(0, 0, VW+8, VH+CAB+4, 20), fill=(22, 29, 19), outline=LIMA, width=5)
         for i in range(3): d.ellipse(s(26+i*28, 25, 42+i*28, 41), fill=(72, 88, 58))
         d.polygon(corte(122, 8, VW-134, 50, 12), fill=LIMA); d.text(s(122+(VW-134)/2, 31), "guiahunterbm.com", font=letra("Black", 43), fill=TINTA, anchor="mm")
-    v = Image.open(mini).convert("RGBA").resize((712, 400), Image.LANCZOS)
-    hueco = capa(720, 408, lambda im, d: d.rectangle(s(0, 0, 720, 408), fill=LIMA)); hueco.paste(v, (4, 4))
     def redes(im, d): tiktok(im, 20, 30, 40); ImageDraw.Draw(im).text(s(50, 30), "@mishuko.wow", font=letra("SemiBold", 40), fill=GRIS, anchor="lm")
     te = 100
     while (letra("Black", te).getlength("¿TE TOCA "+corto.upper()+"?"))/2 > VW: te -= 2
-    G.update(barra=capa(VW+8, VH+CAB+4, barra), hueco=hueco, t1=rotulo("¿TE TOCA ", "Black", te), t2=rotulo(f"{corto.upper()}?", "Black", te, LIMA),
-             sub=rotulo("Su guía completa para Hunter BM, en mi web", "SemiBold", 42, TEXTO), sig=rotulo("SIGUIENTE JEFE", "Black", 50), logo=halo(200), sus=rotulo("SUSCRÍBETE", "Black", 78), tk=capa(400, 60, redes))
-    tira(id_)
+    G.update(barra=capa(VW+8, VH+CAB+4, barra), t1=rotulo("¿TE TOCA ", "Black", te), t2=rotulo(f"{corto.upper()}?", "Black", te, LIMA),
+             sub=rotulo("Su guía completa para Hunter BM, en mi web", "SemiBold", 42, TEXTO), sus=rotulo("SUSCRÍBETE", "Black", 78), tk=capa(400, 60, redes))
+    tira(id_); G["sig"] = rotulo("SIGUIENTE JEFE" if G["nom"] else "SIGUE CON LA OTRA RAID", "Black", 50)
 
 REPO = Path(__file__).resolve().parents[2]
 def medidas(m): return round(m["w"]*VW/(m["zonas"]["jf-hero"]["w"]+28)), round(m["h"]*VW/(m["zonas"]["jf-hero"]["w"]+28))
@@ -191,8 +188,8 @@ def final(t):
     p = q(.35); y = 90-G["t1"].height/2; pon(im, G["t1"], 60, y+50*(1-p), p); pon(im, G["t2"], 60+G["t1"].width-4, y+50*(1-p), p)
     p = q(.5); pon(im, G["sub"], 60, 146+40*(1-p), p)
     p = q(.6, .6); b = G["barra"].copy(); b.paste(ventana(t), (4, CAB)); b.putalpha(G["barra"].getchannel("A")); pon(im, b, 60, 212+80*(1-p), p)
-    p = q(1.0); pon(im, G["sig"], 1106, 224, p); pon(im, G["hueco"], 1110+90*(1-p), 298, p)
-    p = q(1.15); pon(im, G["logo"], 1055, 662, p); pon(im, G["sus"], 1345+60*(1-p), 748, p); pon(im, G["tk"], 1350+60*(1-p), 848, p)
+    p = q(1.0); pon(im, G["sig"], 1106, 102, p)
+    p = q(1.15); pon(im, G["sus"], 1440+60*(1-p), 690, p); pon(im, G["tk"], 1445+60*(1-p), 790, p)
     pinta_tira(im, t)
     return barrido(im, t/.55, True) if t < .55 else im
 def uno(i): return (entrada if G["modo"] == "entrada" else final)(i/FPS).tobytes()
