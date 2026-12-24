@@ -9,9 +9,14 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 ---
 
+## 2026-12-24 — Anciano Garranudo: los cuatro tótems a la vez, y vídeos públicos
+
+- `forever-jefes.json` y `spells.json` (`Totemic Resurgence`): al 30 % saca los cuatro tótems a la vez, no «los que falten» (corregido por Mishuko al revisar el vídeo corto).
+- Los ocho vídeos de Cavernas del Túmulo ya son públicos en YouTube.
+
 ## 2026-12-24 — Vídeos de Cavernas del Túmulo en sus fichas y pantalla final de YouTube
 
-- `forever-jefes.json`: campo `video` en los siete jefes que faltaban (Aullido Gélido a Del'lynar). Los vídeos están en oculto en YouTube hasta que Mishuko los apruebe.
+- `forever-jefes.json`: campo `video` en los siete jefes que faltaban (Aullido Gélido a Del'lynar).
 - Pantalla final puesta en YouTube Studio en los siete: el vídeo del siguiente jefe tapa el recuadro de la outro (x 1093-1840, y 287-708 en 1920×1080).
 - `entrada_final.py`: la outro deja dos huecos vacíos, sin marco ni miniatura: vídeo sugerido en x 1110-1830, y 175-580; botón de suscribirse (YouTube lo pinta fijo a 300 px) en x 1110-1410, y 605-905. En el último jefe de una raid pone «Sigue con la otra raid», para enlazar su lista. `tanda.py` ya no usa la miniatura del siguiente.
 

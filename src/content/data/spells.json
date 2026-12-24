@@ -874,7 +874,7 @@
     "icon": "ability_shaman_totemrelocation",
     "badge": "pr",
     "type": "Habilidad de Anciano Garranudo · Una vez, al 30 % de vida",
-    "desc": "Saca los tótems que falten hasta tener los cuatro y cura al máximo los que sigan en pie."
+    "desc": "Saca los cuatro tótems a la vez y cura al máximo a los que siguieran en pie."
   },
   "Fixate": {
     "icon": "ability_fixated_state_red",

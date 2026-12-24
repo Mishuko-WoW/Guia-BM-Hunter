@@ -878,7 +878,7 @@
             {
               "titulo": "Los cuatro a la vez",
               "icono": "ability_shaman_totemrelocation",
-              "texto": "Al **30 % de vida**, y solo una vez, [[Totemic Resurgence>saca los tótems que falten]] y cura del todo a los que sigan en pie. Después vuelve a sacarlos de dos en dos."
+              "texto": "Al **30 % de vida**, y solo una vez, [[Totemic Resurgence>saca los cuatro tótems a la vez]]. Si alguno seguía en pie, lo cura del todo. Después vuelve a sacarlos de dos en dos."
             }
           ],
           "trabajo": [
