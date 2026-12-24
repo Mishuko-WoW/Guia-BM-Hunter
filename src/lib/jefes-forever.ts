@@ -36,7 +36,7 @@ export const RAIDS_CON_PAGINA = RAIDS.slice(1).filter((r) => r.jefes.length);
 export function boton(id: string) {
   const b = (botones as Record<string, { color: string; x: number; alto: number; movil: number }>)[id];
   if (!b) throw new Error(`forever-jefes-botones.json: falta el jefe «${id}»`);
-  return { estilo: `--c:${b.color};--x:${b.x}%;--alto:${b.alto}%;--alto-m:${b.movil}%`, fondo: `/jefes/${id}-fondo.webp`, figura: `/jefes/${id}-figura.webp`, mini: `/jefes/${id}-boton.webp` };
+  return { estilo: `--c:${b.color};--x:${b.x}%;--alto:${b.alto}%;--alto-m:${b.movil}%`, fondo: `/jefes/${id}-fondo.webp`, figura: `/jefes/${id}-figura.webp`, mini: `/jefes/${id}-boton.webp`, cabecera: `/jefes/${id}-cabecera.webp` };
 }
 
 export function buscaJefe(id: string) {

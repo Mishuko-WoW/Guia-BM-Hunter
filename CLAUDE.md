@@ -78,7 +78,7 @@ Guía en español de Beast Mastery Hunter: WoW Midnight S2 y WoW Forever. Autor:
   `{ "fecha": "AAAA-MM-DD", "pestana": "<data-tab>", "texto": "Actualización de", "enlace": "Nombre visible" }`
   → se pinta como «14 Oct. 2026: Actualización de [Nombre visible](#pestana)».
 - Cambios del BiS: siempre **«Cambios en el [BiS de raid]»** (o «BiS pre-raid»), sin detallar las piezas (Mishuko, 22-12-2026).
-- Lenguaje para el visitante (qué cambia para él), **nunca** cambios técnicos (refactors, CSS, arreglos de código): esos no llevan entrada.
+- Lenguaje para el visitante (qué cambia para él), **nunca** cambios técnicos (refactors, CSS, arreglos de código) ni estéticos (imágenes, botones, colores; Mishuko, 24-12-2026): esos no llevan entrada.
 - La cabecera muestra las 2 más recientes (`CHANGELOG_VISIBLE` en `Header.astro`); el resto queda como historial.
 - De aquí salen automáticamente: "Última revisión" de cada sección (última entrada de su pestaña) y la fecha del footer (última entrada global). No editar esas fechas a mano.
 - Entradas de Forever llevan `"version": "forever"` (sin `version` = Midnight); cada cabecera solo muestra las suyas.

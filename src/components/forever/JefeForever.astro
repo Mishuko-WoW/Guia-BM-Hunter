@@ -42,7 +42,7 @@ const DATOS = [['Dificultad', j.dificultad], ['Movimiento', j.movimiento], ['Gas
 <div class="jf">
   <nav class="jf-rail" id="jefe" aria-label={`Jefes de ${j.raid.nombre}`}>
     {hermanos.map((x) => (
-      <a href={x.enObras ? undefined : `${jefePath(x.id)}#jefe`} class:list={{ 'is-on': x.id === j.id, 'is-obras': x.enObras }} aria-current={x.id === j.id ? 'page' : undefined} data-img={x.enObras ? undefined : x.imagen} style={`view-transition-name:jf-${x.id};view-transition-class:jf-mini;${boton(x.id).estilo}`}>
+      <a href={x.enObras ? undefined : `${jefePath(x.id)}#jefe`} class:list={{ 'is-on': x.id === j.id, 'is-obras': x.enObras }} aria-current={x.id === j.id ? 'page' : undefined} data-img={x.enObras ? undefined : boton(x.id).cabecera} style={`view-transition-name:jf-${x.id};view-transition-class:jf-mini;${boton(x.id).estilo}`}>
         <img src={boton(x.id).mini} alt="" width="280" height="163" />
         <span>{x.numero}. {x.nombre}{x.enObras && <small>En construcción</small>}</span>
       </a>
@@ -68,7 +68,7 @@ const DATOS = [['Dificultad', j.dificultad], ['Movimiento', j.movimiento], ['Gas
   </script>
 
   <header class="jf-hero" id="jefe-cab">
-    <img src={j.imagen} alt={j.nombre} width="1400" height="816" fetchpriority="high" decoding="sync" style={`object-position:${j.foco}`} />
+    <img src={boton(j.id).cabecera} alt={j.nombre} width="1400" height="816" fetchpriority="high" decoding="sync" />
     <div class="jf-hero__txt">
       <p class="jf-kicker"><a href={raidPath(j.raid)}>{j.raid.nombre}</a> · Jefe {j.numero}</p>
       <h2>{j.nombre}</h2>
@@ -236,7 +236,7 @@ const DATOS = [['Dificultad', j.dificultad], ['Movimiento', j.movimiento], ['Gas
       </button>
     ) : (
       <div class="jf-video is-pronto">
-        <img src={j.imagen} alt="" width="1400" height="816" loading="lazy" style={`object-position:${j.foco}`} /><i aria-hidden="true"></i>
+        <img src={boton(j.id).cabecera} alt="" width="1400" height="816" loading="lazy" /><i aria-hidden="true"></i>
         <span><b>{j.nombre} con Hunter BM</b>Vídeo próximamente</span>
       </div>
     )}

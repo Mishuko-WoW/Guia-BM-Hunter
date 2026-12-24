@@ -2205,6 +2205,7 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 
 /* Botín sobre la imagen: arriba a la derecha y hacia abajo */
 .jf-botin { position: absolute; z-index: 1; right: 26px; top: 24px; display: grid; justify-items: center; gap: 10px; }
+.jf-botin::before { content: ''; position: absolute; z-index: -1; inset: -40px -60px -46px -44px; background: radial-gradient(closest-side, color-mix(in srgb, var(--jf-sombra) 82%, transparent) 45%, transparent); }
 .jf-botin > b { font: 700 17px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--gold); text-shadow: 0 1px 6px black; }
 .jf-botin ul { display: grid; gap: 16px; }
 .jf-botin li { position: relative; display: grid; justify-items: center; }
@@ -2489,7 +2490,7 @@ button.jf-video:hover img { filter: brightness(1.15); }
   .jf-rail { overflow-x: auto; margin: 0 -14px; padding: 0 14px 4px; scroll-snap-type: x proximity; }
   .jf .jf-rail a { flex: 0 0 132px; scroll-snap-align: center; }
   .jf-hero { min-height: 0; display: block; }
-  .jf-hero > img { position: static; display: block; width: 100%; height: 230px; -webkit-mask: linear-gradient(black 60%, transparent); mask: linear-gradient(black 60%, transparent); }
+  .jf-hero > img { position: static; display: block; width: 100%; height: 240px; -webkit-mask: linear-gradient(black 50%, transparent 88%); mask: linear-gradient(black 50%, transparent 88%); }
   .jf-hero__txt { width: auto; margin-top: -46px; padding: 0 18px 24px; }
   .jf-dos { grid-template-columns: minmax(0, 1fr); }
   .jf .jf-mecs { gap: 20px; }

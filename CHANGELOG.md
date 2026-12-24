@@ -12,6 +12,7 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 ## 2026-12-24 — Bandas: botones de jefe a juego con las miniaturas
 
 - Botones de la portada de Bandas, tira de cada ficha y «Jefe anterior / Siguiente jefe»: sala del jefe de fondo con su color, jefe recortado con borde blanco y nombre en cursiva. Imágenes `public/jefes/<id>-{fondo,figura,boton}.webp`, generadas con `node scripts/botones-jefes.mjs [id]`; color y encuadre en `src/content/data/forever-jefes-botones.json`; `boton()` en `src/lib/jefes-forever.ts` (sustituye a `mini()`).
+- Cabecera de cada ficha con el mismo estilo: `public/jefes/<id>-cabecera.webp` (mismo script), con el fondo algo desenfocado (`DESENFOQUE`, 4) y partículas nítidas en Sonya (`motas`). El botín lleva una sombra detrás para leerse sobre fondos claros.
 - `scripts/miniaturas-youtube.mjs`: si existe `informes/miniaturas-jefes/fondos/<id>.jpg`, la miniatura lleva la sala del jefe en vez de los rayos. Cambiadas en YouTube las ocho de Cavernas del Túmulo y el banner del canal. La entrada y el final de esos vídeos siguen con el fondo antiguo (aceptado por Mishuko).
 
 ## 2026-12-24 — Anciano Garranudo: los cuatro tótems a la vez, y vídeos públicos
