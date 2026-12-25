@@ -1,7 +1,7 @@
 // Imágenes de los botones de jefe (/forever/bandas/ y la tira de cada ficha), a juego con las miniaturas de YouTube.
 // Uso: node scripts/botones-jefes.mjs [id …]  → public/jefes/<id>-fondo.webp, <id>-figura.webp, <id>-boton.webp y <id>-cabecera.webp (cabecera de la ficha)
 // Entradas en informes/miniaturas-jefes/: figuras/<id>.webp (jefe recortado) y fondos/<id>.jpg (su sala; si falta, el de su raid).
-// Color y encuadre de cada jefe: src/content/data/forever-jefes-botones.json (x = centro del cuerpo en %, alto = % del panel).
+// Color y encuadre de cada jefe: src/content/data/forever-jefes-botones.json (x = centro del cuerpo en %, alto = % del panel, sube = % de su alto que se sube para centrar la cara (subeMovil = lo mismo, en móvil), brillo = luz del jefe, suave = fondo apagado).
 import fs from 'node:fs';
 import sharp from 'sharp';
 
@@ -24,15 +24,26 @@ function motas(w, h) {
 async function boton(id) {
   const d = DATOS[id];
   const sala = [`${DIR}/fondos/${id}.jpg`, `${DIR}/fondos/${d.fondo}.jpg`].find((f) => fs.existsSync(f));
-  const fondo = async (w, h) => sharp(await sharp(sala).resize(w, h, { fit: 'cover' }).linear(d.luz ?? 1.7, 14).toBuffer())
-    .modulate({ saturation: 1.45, brightness: 1.2 })
-    .composite([{ input: svg(w, h, `<rect width="${w}" height="${h}" fill="${d.color}" fill-opacity=".6"/>`), blend: 'soft-light' }]).toBuffer();
+  // `suave` (Cima Hyjal): fondo apagado y algo desenfocado, y sombra detrás del jefe, para que destaque él
+  const fondo = async (w, h) => {
+    const base = sharp(await sharp(sala).resize(w, h, { fit: 'cover' }).linear(d.luz ?? 1.7, d.suave ? 0 : 14).toBuffer())
+      .modulate(d.suave ? { saturation: 0.8, brightness: 0.62 } : { saturation: 1.45, brightness: 1.2 })
+      .composite([{ input: svg(w, h, `<rect width="${w}" height="${h}" fill="${d.color}" fill-opacity="${d.suave ? 0.4 : 0.6}"/>`), blend: 'soft-light' }]);
+    return d.suave ? sharp(await base.toBuffer()).blur(w / 260).toBuffer() : base.toBuffer();
+  };
+  /** Sombra de una figura ya recortada, del mismo tamaño que ella */
+  const sombra = async (trozo) => {
+    const { width, height } = await sharp(trozo).metadata();
+    const alfa = await sharp(trozo).extractChannel(3).blur(16).linear(0.85, 0).toColourspace('b-w').raw().toBuffer();
+    return sharp({ create: { width, height, channels: 3, background: '#000000' } }).joinChannel(alfa, { raw: { width, height, channels: 1 } }).png().toBuffer();
+  };
+  const capas = async (input, left, top) => [...(d.suave ? [{ input: await sombra(input), left, top }] : []), { input, left, top }];
   await sharp(await fondo(900, 600)).webp({ quality: 72 }).toFile(`public/jefes/${id}-fondo.webp`);
 
   // Figura con borde blanco fino; `alto` en píxeles
-  const recorta = async (alto) => {
+  const recorta = async (alto, origen = `${DIR}/figuras/${id}.webp`) => {
   const M = 10;
-  const f = await sharp(`${DIR}/figuras/${id}.webp`).resize({ height: alto }).modulate({ saturation: 1.25, brightness: 1.15 }).sharpen()
+  const f = await sharp(origen).resize({ height: alto }).modulate({ saturation: 1.25, brightness: d.brillo ?? 1.15 }).sharpen()
     .extend({ top: M, bottom: M, left: M, right: M, background: '#0000' }).png().toBuffer({ resolveWithObject: true });
   const { width: w, height: h } = f.info;
   const alfa = await sharp(f.data).extractChannel(3).blur(2.2).linear(10, -10 * 26).toColourspace('b-w').raw().toBuffer();
@@ -48,16 +59,16 @@ async function boton(id) {
   const fh = Math.round(H * (d.boton ?? 1.2)), fig = await sharp(figura).resize({ height: fh }).png().toBuffer({ resolveWithObject: true });
   const x = Math.round(W * 0.56 - (fig.info.width * d.x) / 100), y = 12;
   const l = Math.max(0, -x), corte = { left: l, top: 0, width: Math.min(fig.info.width - l, W - Math.max(0, x)), height: Math.min(fh, H - y) };
-  await sharp(await fondo(W, H)).composite([{ input: await sharp(fig.data).extract(corte).toBuffer(), left: Math.max(0, x), top: y }])
+  await sharp(await fondo(W, H)).composite(await capas(await sharp(fig.data).extract(corte).png().toBuffer(), Math.max(0, x), y))
     .webp({ quality: 80 }).toFile(`public/jefes/${id}-boton.webp`);
 
   // Cabecera de la ficha (1400×816): el jefe grande; los altos y estrechos, cortados por las piernas
-  const CW = 1400, CH = 816;
-  const g = await recorta(Math.round(d.cabecera ? CH * d.cabecera : forma < 0.6 ? CH * 1.5 : forma < 1 ? CH * 1.12 : Math.min(CH * 0.92, 1000 / forma)));
+  const CW = 1400, CH = 816, propia = `${DIR}/figuras/${id}-cabecera.webp`; // figura solo para la cabecera (Batallón: los pequeños, más grandes)
+  const g = await recorta(Math.round(d.cabecera ? CH * d.cabecera : forma < 0.6 ? CH * 1.5 : forma < 1 ? CH * 1.12 : Math.min(CH * 0.92, 1000 / forma)), fs.existsSync(propia) ? propia : undefined);
   const gx = Math.round(CW * 0.57 - (g.info.width * d.x) / 100), gy = Math.max(20, Math.round((CH - g.info.height) / 2));
   const gl = Math.max(0, -gx);
   const trozo = await sharp(g.data).extract({ left: gl, top: 0, width: Math.min(g.info.width - gl, CW - Math.max(0, gx)), height: Math.min(g.info.height, CH - gy) }).png().toBuffer();
-  await sharp(await sharp(await fondo(CW, CH)).blur(DESENFOQUE).toBuffer()).composite([...(d.motas ? [{ input: motas(CW, CH) }] : []), { input: trozo, left: Math.max(0, gx), top: gy }]).webp({ quality: 80 }).toFile(`public/jefes/${id}-cabecera.webp`);
+  await sharp(await sharp(await fondo(CW, CH)).blur(DESENFOQUE).toBuffer()).composite([...(d.motas ? [{ input: motas(CW, CH) }] : []), ...(await capas(trozo, Math.max(0, gx), gy))]).webp({ quality: 80 }).toFile(`public/jefes/${id}-cabecera.webp`);
   console.log(id);
 }
 const ids = process.argv.slice(2);

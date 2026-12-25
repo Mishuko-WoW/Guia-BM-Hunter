@@ -1,5 +1,5 @@
 ---
-// Portada de una raid (Forever): /forever/bandas/ = la primera; las demás, /forever/bandas/<raid>/. Raid, selector de raids y un panel por jefe que lleva a su ficha.
+// Sin `raid` (/forever/bandas/): selector con las raids en grande. Con `raid` (/forever/bandas/<raid>/): su portada, el selector pequeño y un panel por jefe que lleva a su ficha.
 // Datos: src/content/data/forever-jefes.json (src/lib/jefes-forever.ts). Estilos: «JEFES DE BANDA» en forever.css.
 import { RAIDS, JEFES, PLANTILLA, boton, jefePath, raidPath } from '../../lib/jefes-forever';
 import { tabPath } from '../../lib/seo';
@@ -7,8 +7,8 @@ import { iconUrl } from '../../lib/spells';
 import Barras from './BarrasJefe.astro';
 
 interface Props { raid?: string }
-const raid = RAIDS.find((r) => r.id === Astro.props.raid) ?? RAIDS[0];
-const jefes = JEFES.filter((j) => j.raid.id === raid.id);
+const raid = RAIDS.find((r) => r.id === Astro.props.raid);
+const jefes = JEFES.filter((j) => j.raid.id === raid?.id);
 const conPuerta = jefes.some((j) => j.sellado);
 /** Raids con alas (`ala` en cada jefe): un grupo por ala. Las demás: los jefes y, si hay, los de la puerta sellada */
 const alas = [...new Set(jefes.map((j) => j.ala).filter(Boolean))] as string[];
@@ -25,7 +25,30 @@ const grupos = alas.length
   if (/^#bd(-|$)/.test(location.hash)) location.replace('/forever/consumibles/' + location.hash);
 </script>
 
-<div class="jf">
+{!raid && <div class="jf">
+  <h3 class="jf-h">Elige una banda</h3>
+  <ul class="jf-raids jf-raids--grande">
+    {RAIDS.map((r) => (
+      <li class:list={[`jf-raid--${r.id}`, { 'is-cerrada': !r.jefes.length }]}>
+        <img src={`/jefes/raid-${r.id}-grande.webp`} alt="" width="1500" height="500" />
+        <i aria-hidden="true"></i>
+        <div>
+          <b>{r.nombre}</b>
+          <small>{r.jefes.length ? `${r.jefes.length} ${r.jefes.length === 1 ? 'jefe' : 'jefes'}${r.pronto ? ' · En preparación' : ''}` : 'Próximamente'}</small>
+        </div>
+        {!!r.jefes.length && <p class="jf-raids__caras" aria-hidden="true">{r.jefes.map((j) => <img src={j.cara} alt="" title={j.nombre} width="44" height="44" loading="lazy" decoding="async" />)}</p>}
+        <span><strong>{r.jugadores}</strong> jugadores</span>
+        {!!r.jefes.length && <a href={raidPath(r)} aria-label={`Ver los jefes de ${r.nombre}`}></a>}
+      </li>
+    ))}
+  </ul>
+  <a class="jf-aviso" href={tabPath('forever', 'consumibles')}>
+    <img src={iconUrl('inv_potion_32')} alt="" width="34" height="34" />
+    <span>¿Buscas qué llevar en la mochila? Ahora está en <b>Consumibles</b></span>
+  </a>
+</div>}
+
+{raid && <div class="jf">
   <div class="jf-portada">
     {raid.imagenes?.map((src, i) => <img src={src} alt="" width="1600" height="900" fetchpriority={i ? 'low' : 'high'} decoding="async" />)}
     <div class="jf-portada__txt">
@@ -88,4 +111,4 @@ const grupos = alas.length
     </div>
     <img src="/jefes/puerta-sellada.webp" alt="La puerta sellada de las Cavernas del Túmulo, con un arco de piedra helada y dos estatuas con cuernos" width="760" height="511" loading="lazy" decoding="async" />
   </section>}
-</div>
+</div>}

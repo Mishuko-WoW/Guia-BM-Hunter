@@ -146,6 +146,15 @@
   --text3: #7b7567;
 }
 
+/* Efectos del mapa de los jefes (src/components/forever/efectos-mapa.js), con los colores del juego */
+:root {
+  --fx-oro: #ffdf7a; --fx-fuego: #ff7a1f; --fx-brasa: #a11f0c;
+  --fx-lima: #e6ff6b; --fx-vil: #7fd321; --fx-vil-hondo: #2c6b10;
+  --fx-lila: #dc9bff; --fx-violeta: #7d35d6; --fx-sombra: #2a1145; --fx-negro: #04020a;
+  --fx-celeste: #7fd4ff; --fx-vaho: #f2fbff; --fx-niebla: #9fb3b5;
+  --fx-espora: #d9c22e; --fx-seta: #57514e; --fx-hongo: #c42f25; --fx-hongo-claro: #ff9678; --fx-rosa: #ff6fae; --fx-tallo: #cdb99a; --fx-tierra: #5b3a1e;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root { --t-fast: 0ms; --t: 0ms; --t-slow: 0ms; }
   *, *::before, *::after {

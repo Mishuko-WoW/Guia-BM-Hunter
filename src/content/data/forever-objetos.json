@@ -345,6 +345,11 @@
       "calidad": 1,
       "icono": "inv_potion_24"
     },
+    "18588": {
+      "nombre": "Dinamita EZ-Thro 2",
+      "calidad": 1,
+      "icono": "inv_misc_bomb_03"
+    },
     "18641": {
       "nombre": "Dinamita densa",
       "calidad": 1,

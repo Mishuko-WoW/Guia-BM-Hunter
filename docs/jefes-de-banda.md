@@ -15,14 +15,16 @@ Las conversaciones comparten carpeta y archivo (`src/content/data/forever-jefes.
 | 6 | Ravus y Darlissa | `ravus-y-darlissa` | **Terminado** (`listo: true`). Nombre: sin traducción oficial, los dos son nombres propios y se quedan así. Sin botín: su BiS de raid no lleva nada de este jefe |
 | 7 | Del'lynar Songwood | `dellynar` | **Terminado** (`listo: true`). Nombre en inglés por decisión de Mishuko: sin traducción oficial en Wowhead; una web en español pone «Del'lynar Melomadera». Sin botín: su BiS de raid no lleva nada de este jefe |
 | 8 | Sonya Darkhallow | `sonya` | **Terminado** (`listo: true`). Nombre: sin traducción oficial en Wowhead, es nombre propio y se queda así. La franja de abajo de la sala está completada a mano (la imagen original viene cortada) |
-| 9 | Umbrinoth | `umbrinoth` | Relleno, pero **en construcción** (`enObras: true`: se ve en gris y sin enlace, pedido por Mishuko; quitarlo para abrirlo). Falta la revisión de Mishuko para `listo: true`. Nombre: sin traducción oficial en Wowhead, es nombre propio y se queda así. Sin botín: su BiS de raid no lleva nada de este jefe. Los cooldowns cuentan con Matanza rápida (Fuego rápido cada 3 minutos) |
+| 9 | Umbrinoth | `umbrinoth` | Relleno y **abierto** (25-12-2026, sin vídeo). Falta la revisión de Mishuko para `listo: true`. Nombre: sin traducción oficial en Wowhead, es nombre propio y se queda así. Sin botín: su BiS de raid no lleva nada de este jefe. Los cooldowns cuentan con Matanza rápida (Fuego rápido cada 3 minutos) |
 
 Vídeos: Sonya (`video` = id de YouTube; sin él sale «Vídeo próximamente»). Imagen y cara de los 9 ya están en `public/jefes/`.
 
 ## Cima Hyjal (23-12-2026)
 
 20 jugadores, 13 jefes, `raids[1]` de `forever-jefes.json`. Portada: `/forever/bandas/cima-hyjal/`. Conversación madre: «Bosses Hyjal», con una conversación por jefe colgando de ella, **de una en una**. Nombres: los del logro 62034. Orden: el del logro; tras Bandalar cada banda elige camino (`ala`).
-Imagen, miniatura y cara de los 13 ya están hechas (`scripts/imagenes-hyjal.mjs`). La raid lleva `pronto: true` (noindex y «En preparación»): quitarlo cuando Mishuko la dé por buena.
+Imagen, miniatura y cara de los 13 ya están hechas (`scripts/imagenes-hyjal.mjs`). **Abierta desde el 25-12-2026** (Mishuko: todas clicables aunque no haya vídeo). Los nueve con kill, `listo: true`; Ventoleve, Consejo, Nythus y El Rey Salvaje, `listo: false` hasta su revisión.
+
+**Guarida de Onyxia** (`raids[2]`, 40 jugadores): un jefe, `onyxia`, relleno y abierto el 25-12-2026; `listo: false` hasta que Mishuko lo revise. Colocación por defecto: pared del fondo, banda a la izquierda.
 
 | # | Jefe | `id` | En las guías | Sala (`cdn.raidplan.io/raid/wow.forever-hyjalsummit/map/<archivo>.jpg`) | Estado |
 |---|---|---|---|---|---|
@@ -32,7 +34,7 @@ Imagen, miniatura y cara de los 13 ya están hechas (`scripts/imagenes-hyjal.mjs
 | 4 | Sylvestris Cantocaso | `sylvestris` | `sylvestris-dusksong` | `04.sylvestris-ort-v45` | Relleno, por revisar |
 | 5 | Viejo Acechapenumbras | `viejo-acechapenumbras` | `old-gloomlurker` | `02.gloomlurker-ort-v100` | Relleno, por revisar |
 | 6 | Gharalis el Abisal | `gharalis` | `gharalis-the-abyssal` | `09.gharalis-ort-v105` | Relleno, por revisar |
-| 7 | Kathris el Embrujado | `kathris` | `kathris-the-haunted` | `10.kathris-ort-lower-v105` y `10.kathris-ort-v180` | Relleno, por revisar |
+| 7 | Kathris | `kathris` | `kathris-the-haunted` | `10.kathris-ort-lower-v105` y `10.kathris-ort-v180` | Relleno, por revisar |
 | 8 | Anara Viento Gélido | `anara` | `anara-chillwind` | `05.anara-ort-v85` | Relleno, por revisar |
 | 9 | Anciano Minderel | `anciano-minderel` | `elder-minderel` | `06.minderel-ort-v80` | Relleno, por revisar |
 | 10 | Rastreador Ventoleve | `rastreador-ventoleve` | `tracker-stillwind` | `07.stillwind-ort-v65` | Relleno, por revisar |
@@ -78,10 +80,16 @@ Imagen, miniatura y cara de los 13 ya están hechas (`scripts/imagenes-hyjal.mjs
 - **Botín**: sale solo de su BiS de raid (primera = BiS, entre las opciones = mejora mayor). `menor` baja una pieza a mejora menor y `situacional` añade un caso concreto; las dos, solo si él lo pide.
 - Decirle siempre qué se ha decidido sin él, para que lo confirme.
 - **Aspecto de la manada** (velocidad para todo el grupo): Mishuko lo quiere bien visible cuando la banda tiene que correr, y siempre con el aviso de volver a Aspecto del halcón al llegar (ver Del'lynar, `rapido` en el mapa).
-- El aspecto de resistencia a la Naturaleza (hoja verde, 60) se llama **Aspecto salvaje**, no «de la manada». La provocación de la mascota es **Bramido**, no «Gruñido».
+- El aspecto de resistencia a la Naturaleza (hoja verde, 60) se llama **Aspecto salvaje**, no «de la manada». La provocación de la mascota es **Bramido**, no «Gruñido», y **no se menciona en ningún jefe**: nunca se lleva (25-12-2026).
+- **Dinamita**: la que pone la ficha es la **Dinamita EZ-Thro 2** (18588), la más potente que se puede usar sin ser ingeniero y la que usa Mishuko.
+- **Cooldowns**: contrastarlos con los mejores registros de Warcraft Logs. Casi siempre los dos en el pull; guardarlos es una opción según el grupo, no una norma. Excepción decidida por él: Garranudo, para el 30 %.
+- **Marca del cazador**: siempre en el jefe al que toca pegar; si entra otro, se cambia.
 
 ## Mapa animado
 
+- **`sinKill: true`** en un jefe que Mishuko aún no ha matado: publicado sale «En construcción», gris y sin enlace; en local se ve entero. Quitarlo al tener su kill.
+- **Fondos apagados**: `suave: true` en `forever-jefes-botones.json` baja brillo y color del fondo, lo desenfoca y pone una sombra detrás del jefe; `brillo` aclara la figura. Lo llevan todos los jefes, de las dos raids (Mishuko: los colores fuertes dañan la vista y el jefe no resalta).
+- **Sala de fondo de botones y cabecera** (`informes/miniaturas-jefes/fondos/<id>.jpg`): nunca de capturas de los vídeos (Mishuko: pixeladas y feas), sino del explorador 3D `umbralmarket.com/forever/raids/<barrow-deeps|hyjal-summit>/explore`. En la consola, `__explore.fly.setView([ojo],[mira])`. En Hyjal, posición = la del registro de combate + (5030, −4670). Después, Real-ESRGAN y `node scripts/botones-jefes.mjs <id>`.
 - **Fondo**: `cdn.raidplan.io/raid/wow.forever-barrowdeeps/map/<archivo>.jpg` (2448×1371). Archivos: `02.wellofsorrow-ort-v44`, `03.amethrax-ort-v120` (y `ort-top-v94`), `06.ravusdarlissa-ort-v80`, `07.dellynar-ort-v105`, `08.sonya-ort-v73`, `09.umbrinoth-ort-v120`. El número de `v` son los metros de alto de la imagen.
 - **Dos recortes con el mismo alto**: `fondo` 5:4 (1100×880, lo que se ve en móvil y donde se mide todo) y `fondoAncho.src` 1600×896 (la sala entera, escritorio). `izq` y `ancho` = dónde empieza y cuánto ocupa el 5:4 dentro del ancho, en %. Si la sala es oscura, aclarar con gamma 0,6 en los dos igual.
 - **Medidas**: `x` e `y` en % del 5:4; para distancias reales, `y` × 0,8. `r` en % del ancho.
@@ -99,4 +107,7 @@ Imagen, miniatura y cara de los 13 ya están hechas (`scripts/imagenes-hyjal.mjs
 - **Conos**: `cono: [dirección, abertura]` en una zona (90 = hacia abajo); la punta es su `x`, `y`.
 - **Señalar lo que pasa**: `nota` en zonas e iconos (qué es) y `separa` entre dos fichas (`lejos`, `cerca` o `mal`) cuando la distancia importa. Si alguien camina hacia un jefe, su camino con flecha (`avanza`); si está encantado, corazones (`encanta`), y siempre **en todos los afectados**, no solo en uno. Los recorridos, tan largos como en el combate.
 - **Efecto en un jugador**: `poder: {id: [de, a]}` = ondas moradas que entran en la ficha; en `tu`, además, un circulito con las cargas subiendo.
+- **Efectos como en el juego** (`efecto` en una zona; Mishuko, 25-12-2026: nada de círculos rojos y verdes para todo). Se mantiene `tipo` y se añade el efecto que más se parezca a lo que se ve en su vídeo: `fuego`, `vil` (fuego verde), `hervor` (agua hirviendo, burbujas), `veneno`, `liquido` (charco verde sin burbujas), `miasma` (nube verde sobre quien la lleva), `remolino` (charco morado oscuro que gira), `sombras` (mancha con hilos violetas), `mana`, `anillos` (círculos violetas entrelazados), `cristales`, `seda` (capullo), `rayos`, `burbuja` / `burbuja-rosa` / `cupula` (esferas celeste, rosa y violeta), `hongos` (alfombra roja), `estallan` (las `setas` al reventar), `onda-rosa`, `golpe-hielo`, `golpe-sombra`, `niebla` (blanca), `bruma` (sombra violeta), `vacio` (charco en espiral violeta y celeste), `agujero` (agujero negro), `setas` (con esporas), `raices`, `estrellas` (caen del cielo), `haz` (columna de luz), `flechas` (lluvia de flechas), `hielo`, `espectros`, `torbellino`, `onda` / `onda-luna` / `onda-sombra` / `onda-fuego` / `onda-vil` (rugidos, pulsos y empujones), `golpe` (estallido), `arcano` (círculo mágico) y `polvo`. Con `cono`, el efecto sale de la punta (alientos: `fuego`, `vil`, `veneno`, `setas`, `hielo`, `bruma`). Proyectiles nuevos: `orbe` (morado; `lento: true` = tarda todo el paso), `sombra` (morado muy oscuro), `flecha` y `flecha-cargada` (una flecha es una flecha, no una `bola`; `espera` retrasa el disparo), `estrella` y `llama`. Las zonas que solo miden una distancia («10 metros») van sin efecto. Si falta uno, se añade en `src/components/forever/efectos-mapa.js` y sus colores en `--fx-*` (`tokens.css`).
+- **Antes de poner un efecto, mirar su forma y su color en la kill** (Mishuko, 25-12-2026: los charcos de Gharalis son morados y se habían puesto verdes). Y **que nada desaparezca sin motivo**: si algo sigue en el suelo o encima de alguien, va en todos los pasos hasta que se acaba. Lo que lleva un jugador se pega a su ficha con `con: 'tu'` en la zona y anda con él.
+- **Un `rayo` no deja área**: solo el relámpago y sus rebotes (`espera`). Es azul; `luz: 'verde'` o `'morado'` si en el juego es de otro color.
 - **Leyenda mínima**: solo lo que no se entienda a simple vista.

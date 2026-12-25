@@ -23,6 +23,8 @@ const { tab, label, pagina, activa = false } = Astro.props;
 // En BiS el «En resumen» va al final (pedido por Mishuko, 6-12-2026): arriba ya está la ventana de personaje.
 // Sigue en la página (lo citan buscadores y /llms.txt), solo cambia de sitio.
 const RESUMEN_ABAJO = new Set(['bis']);
+// En Bandas no sale (pedido por Mishuko, 25-12-2026): se veía también al entrar en Cima Hyjal. El texto sigue en /llms.txt.
+const SIN_RESUMEN = new Set(['bandas']);
 // Blue post del último hotfix del Cazador: en General, justo debajo del título (antes del «En resumen»)
 const parche = tab === 'mecanicas' ? (general as Record<string, any>).parche : undefined;
 const reviewDate = pagina
@@ -35,7 +37,7 @@ const reviewDate = pagina
     <>
       <h2>{pagina.data.titulo}</h2>
       {parche && <BluePost parche={parche} />}
-      {!RESUMEN_ABAJO.has(tab) && <EnResumen realm="forever" tab={tab} />}
+      {!RESUMEN_ABAJO.has(tab) && !SIN_RESUMEN.has(tab) && <EnResumen realm="forever" tab={tab} />}
       {pagina.data.intro && <Bloques bloques={pagina.data.intro} />}
       <slot />
       <TablaForever tab={tab} />

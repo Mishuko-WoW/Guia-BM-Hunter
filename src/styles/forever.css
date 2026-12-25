@@ -2119,6 +2119,16 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 .jf-raids small { font-size: 15px; font-weight: 600; color: var(--c); text-shadow: 0 1px 4px black; }
 .jf-raids span { display: flex; align-items: center; gap: 7px; padding: 4px 11px 4px 9px; font-size: 16px; font-weight: 600; color: var(--text); background: color-mix(in srgb, var(--jf-sombra) 80%, transparent); border-left: 3px solid var(--c); }
 .jf-raids strong { font: 800 25px/1 var(--font-display); color: var(--c); }
+/* Selector de /forever/bandas/: una raid por fila, en grande, con las caras de sus jefes */
+.jf .jf-raids--grande { grid-template-columns: 1fr; gap: 16px; margin-top: 0; }
+.jf-raids--grande li { min-height: 236px; padding: 26px 30px; justify-content: flex-start; }
+.jf-raids--grande li > img { object-position: 100% 45%; }
+.jf-raids--grande b { font-size: clamp(34px, 5vw, 54px); line-height: 1; }
+.jf-raids--grande small { font-size: 19px; }
+.jf-raids--grande span { margin-top: auto; font-size: 18px; }
+.jf .jf-raids__caras { position: relative; z-index: 4; display: flex; flex-wrap: wrap; gap: 6px; }
+.jf-raids .jf-raids__caras img { position: static; width: 44px; height: 44px; border: 2px solid var(--c); border-radius: 50%; filter: none; }
+.jf-raids--grande .is-cerrada > img { filter: saturate(.55) brightness(.8); }
 .jf .jf-aviso { display: flex; align-items: center; gap: 12px; margin-top: -16px; font-size: 17px; color: var(--text2); text-decoration: none; }
 .jf-aviso b { color: var(--brand-hi); text-decoration: underline; text-underline-offset: 3px; }
 .jf > .jf-h { margin-bottom: -12px; }
@@ -2133,12 +2143,12 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 .jf .jf-panel { position: relative; display: block; height: 100%; overflow: hidden; text-decoration: none; color: var(--text); background: var(--bg2); clip-path: polygon(var(--corte) 0, 100% 0, calc(100% - var(--corte)) 100%, 0 100%); }
 /* Capas: su sala de fondo, el jefe recortado y un degradado de su color (--c) para que se lea el texto */
 .jf-panel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.jf .jf-panel > .jf-panel__fig { inset: 14px auto auto 52%; width: auto; max-width: none; height: var(--alto); object-fit: fill; transform: translateX(calc(var(--x) * -1)); transform-origin: var(--x) 40%; transition: transform var(--t-slow) var(--ease); }
+.jf .jf-panel > .jf-panel__fig { --s: var(--sube, 0%); inset: 14px auto auto 52%; width: auto; max-width: none; height: var(--alto); object-fit: fill; transform: translate(calc(var(--x) * -1), calc(var(--s) * -1)); transform-origin: var(--x) 40%; transition: transform var(--t-slow) var(--ease); filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--fx-negro) 85%, transparent)); }
 .jf .jf-tira:not(.jf-tira--baja) .jf-panel__fig { top: 58px; }
 .jf-panel::before { content: ''; position: absolute; inset: 46% 0 0; z-index: 1; background: linear-gradient(0deg, color-mix(in srgb, var(--c) 28%, var(--jf-sombra)) 34%, color-mix(in srgb, var(--c) 40%, transparent) 72%, transparent); }
-.jf .jf-panel:focus-visible > .jf-panel__fig { transform: translateX(calc(var(--x) * -1)) scale(1.06); }
+.jf .jf-panel:focus-visible > .jf-panel__fig { transform: translate(calc(var(--x) * -1), calc(var(--s) * -1)) scale(1.06); }
 /* Al señalar, solo con ratón: en el móvil se quedaba marcado tras dejar el dedo encima */
-@media (hover: hover) { .jf .jf-panel[href]:hover > .jf-panel__fig { transform: translateX(calc(var(--x) * -1)) scale(1.06); } .jf-panel:hover::after { transform: none; } }
+@media (hover: hover) { .jf .jf-panel[href]:hover > .jf-panel__fig { transform: translate(calc(var(--x) * -1), calc(var(--s) * -1)) scale(1.06); } .jf-panel:hover::after { transform: none; } }
 .jf :is(a, button) { -webkit-tap-highlight-color: transparent; }
 .jf-panel { user-select: none; -webkit-user-select: none; }
 .jf-panel::after { content: ''; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 5px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform var(--t) var(--ease); }
@@ -2185,7 +2195,9 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 .jf-rail img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.78); transition: filter var(--t) var(--ease); }
 .jf-rail a.is-on img { filter: none; }
 @media (hover: hover) { .jf-rail a:hover img { filter: none; } }
-.jf-rail span { position: absolute; inset: auto 0 0; padding: 18px 7px 6px; font: italic 800 15px/1.05 var(--font-display); text-transform: uppercase; text-shadow: 0 1px 3px var(--jf-sombra); background: linear-gradient(0deg, color-mix(in srgb, var(--c) 28%, var(--jf-sombra)) 30%, transparent); }
+.jf .jf-rail a { container-type: inline-size; }
+.jf-rail span { position: absolute; inset: auto 0 0; padding: 8px 4px 4px 6px; font: italic 800 clamp(12.5px, 18cqw, 17px)/1 var(--font-display); text-transform: uppercase; white-space: nowrap; text-shadow: 0 1px 3px var(--jf-sombra), 0 0 6px var(--jf-sombra); background: linear-gradient(0deg, color-mix(in srgb, var(--c) 28%, var(--jf-sombra)) 25%, transparent); }
+.jf-rail i { position: absolute; z-index: 1; top: 4px; left: 6px; font: italic 800 14px/1 var(--font-display); text-shadow: 0 1px 3px var(--jf-sombra), 0 0 6px var(--jf-sombra); }
 .jf .jf-rail a.is-obras { filter: grayscale(1); cursor: default; color: var(--text2); }
 .jf .jf-rail a.is-obras img { filter: grayscale(1) brightness(.45) contrast(.8); }
 .jf-rail .is-obras small { display: block; margin-top: 3px; font-size: 12.5px; text-transform: none; }
@@ -2243,6 +2255,17 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 .jf-sala .jf-zona--agua { fill: color-mix(in srgb, var(--brand) 45%, transparent); stroke: var(--brand-hi); stroke-width: 1; stroke-dasharray: none; }
 .jf-sala .jf-zona--charco { fill: color-mix(in srgb, var(--green) 62%, transparent); stroke: var(--green); stroke-width: 1; stroke-dasharray: none; }
 .jf-sala .jf-zona--flema { fill: color-mix(in srgb, var(--dr) 55%, transparent); stroke: var(--dr-soft); stroke-width: 1; stroke-dasharray: none; }
+/* Zona con `efecto`: el dibujo lo pone el lienzo; aquí solo queda el borde para ver hasta dónde llega */
+.jf-fx { position: absolute; left: -35%; top: 0; width: 170%; height: 100%; pointer-events: none; }
+.jf-sala .jf-zona--fx { --c-fx: var(--fx-vaho); fill: color-mix(in srgb, var(--c-fx) 14%, transparent); stroke: color-mix(in srgb, var(--c-fx) 75%, transparent); stroke-width: .45; stroke-dasharray: none; animation: none; }
+.jf-sala :is(.jf-zona--fx-fuego, .jf-zona--fx-hervor, .jf-zona--fx-onda-fuego, .jf-zona--fx-golpe) { --c-fx: var(--fx-fuego); }
+.jf-sala :is(.jf-zona--fx-vil, .jf-zona--fx-veneno, .jf-zona--fx-liquido, .jf-zona--fx-miasma, .jf-zona--fx-raices, .jf-zona--fx-onda-vil) { --c-fx: var(--fx-vil); }
+.jf-sala :is(.jf-zona--fx-setas, .jf-zona--fx-estallan, .jf-zona--fx-flechas) { --c-fx: var(--fx-espora); }
+.jf-sala :is(.jf-zona--fx-remolino, .jf-zona--fx-sombras, .jf-zona--fx-mana, .jf-zona--fx-anillos, .jf-zona--fx-cristales, .jf-zona--fx-cupula, .jf-zona--fx-golpe-sombra, .jf-zona--fx-bruma, .jf-zona--fx-vacio, .jf-zona--fx-agujero, .jf-zona--fx-espectros, .jf-zona--fx-onda-sombra) { --c-fx: var(--fx-lila); }
+.jf-sala :is(.jf-zona--fx-rayos, .jf-zona--fx-burbuja, .jf-zona--fx-golpe-hielo, .jf-zona--fx-estrellas, .jf-zona--fx-haz, .jf-zona--fx-hielo, .jf-zona--fx-arcano, .jf-zona--fx-onda-luna) { --c-fx: var(--fx-celeste); }
+.jf-sala .jf-zona--fx-hongos { --c-fx: var(--fx-hongo); }
+.jf-sala :is(.jf-zona--fx-burbuja-rosa, .jf-zona--fx-onda-rosa) { --c-fx: var(--fx-rosa); }
+.jf-sala .jf-zona--fx-hervor { fill: color-mix(in srgb, var(--fx-brasa) 62%, transparent); }
 .jf-totem { position: absolute; width: 9%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 3px solid var(--c-totem, var(--text)); border-radius: 6px; box-shadow: 0 0 14px 3px var(--c-totem, var(--text)); animation: jf-asoma .35s var(--ease); }
 .jf-totem--fuego { --c-totem: var(--red); }
 .jf-totem--viento { --c-totem: var(--text); }
@@ -2335,9 +2358,18 @@ a.bf-ranura__in:hover, a.bf-ranura__in:focus-visible { box-shadow: inset 0 0 0 1
 .jf-tiro--roca { z-index: 2; width: 8%; aspect-ratio: 1; border-radius: 46% 54% 50% 50%; background: radial-gradient(circle at 35% 30%, var(--text2), var(--bg4) 75%); box-shadow: 0 0 0 2px var(--bg), 0 0 12px 3px var(--red2); }
 .jf-tiro--vil { z-index: 2; width: 3.4%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 60% 50%, var(--text), var(--green)); box-shadow: 0 0 10px 4px var(--green); }
 .jf-tiro--flema { z-index: 2; width: 4.4%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 60% 50%, var(--text), var(--dr)); box-shadow: 0 0 12px 5px var(--dr); }
+.jf-tiro--orbe { z-index: 2; width: 4.6%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 60% 45%, var(--fx-vaho), var(--fx-lila) 40%, var(--fx-violeta) 78%); box-shadow: 0 0 14px 6px var(--fx-violeta), -14px 0 12px -2px var(--fx-violeta), -26px 0 10px -4px var(--fx-violeta); }
+.jf-tiro--estrella { z-index: 2; width: 5%; aspect-ratio: 1; background: var(--fx-vaho); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); filter: drop-shadow(0 0 6px var(--fx-celeste)); }
+.jf-tiro--llama { z-index: 2; width: 6%; aspect-ratio: 1.7; border-radius: 60% 50% 50% 60%; background: radial-gradient(circle at 72% 50%, var(--fx-oro), var(--fx-fuego) 45%, transparent 78%); box-shadow: 0 0 14px 4px color-mix(in srgb, var(--fx-fuego) 60%, transparent); }
+.jf-totem[class*="--espiritu"] { --c-totem: var(--fx-violeta); width: 5%; border-width: 2px; box-shadow: 0 0 8px 2px var(--c-totem); }
 .jf-totem[class*="--tropa"] { --c-totem: var(--red2); width: 5.5%; border-width: 2px; box-shadow: 0 0 8px 2px var(--c-totem); }
 .jf-rayo { fill: none; stroke: var(--text); stroke-width: .9; stroke-linejoin: round; stroke-dasharray: 1; opacity: 0; }
-.jf-rayo--luz { stroke: var(--dr); stroke-width: 2.8; filter: blur(.7px); }
+.jf-rayo--luz { stroke: var(--fx-celeste); stroke-width: 2.8; filter: blur(.7px); }
+.jf-rayo--verde { stroke: var(--fx-vil); }
+.jf-rayo--morado { stroke: var(--dr); }
+.jf-tiro[class*="--flecha"] { z-index: 3; width: 9%; aspect-ratio: 5; background: linear-gradient(90deg, var(--fx-vaho) 0 14%, var(--fx-tallo) 14% 80%, var(--fx-vaho) 80%); clip-path: polygon(0 8%, 10% 8%, 18% 40%, 78% 40%, 78% 5%, 100% 50%, 78% 95%, 78% 60%, 18% 60%, 10% 92%, 0 92%, 6% 50%); }
+.jf-tiro--flecha-cargada { width: 13%; background: linear-gradient(90deg, var(--fx-celeste), var(--fx-vaho) 60%, var(--fx-oro)); }
+.jf-tiro--sombra { z-index: 2; width: 3.4%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 60% 45%, var(--fx-violeta), var(--fx-sombra) 55%, var(--fx-negro)); box-shadow: 0 0 0 1px var(--fx-violeta), 0 0 10px 4px var(--fx-sombra); }
 .jf-tiro--concusion { z-index: 3; width: 12%; height: 9px; border-radius: 5px; background: linear-gradient(90deg, transparent, var(--brand) 45%, var(--text)); box-shadow: 0 0 12px 3px var(--brand); }
 .jf-tiro--tiro { width: 5%; height: 3px; border-radius: 2px; background: var(--brand-hi); }
 .jf-momentos { display: none; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
@@ -2478,11 +2510,13 @@ button.jf-video:hover img { filter: brightness(1.15); }
   .jf-portada { height: 270px; }
   .jf-portada__txt { left: 20px; right: 20px; bottom: 34px; }
   .jf .jf-raids { grid-template-columns: 1fr; }
+  .jf-raids--grande li { min-height: 190px; padding: 20px; }
+  .jf-raids .jf-raids__caras img { width: 36px; height: 36px; }
   .jf .jf-aviso { margin-top: -8px; }
   .jf .jf-tira, .jf .jf-tira--baja { flex-direction: column; gap: 8px; height: auto; margin: 0; }
   .jf .jf-tira li { flex: none; margin: 0; }
   .jf .jf-panel { height: 178px; clip-path: var(--clip-card); }
-  .jf .jf-panel > .jf-panel__fig, .jf .jf-tira:not(.jf-tira--baja) .jf-panel__fig { top: 8px; left: 76%; height: var(--alto-m); }
+  .jf .jf-panel > .jf-panel__fig, .jf .jf-tira:not(.jf-tira--baja) .jf-panel__fig { --s: var(--sube-m, var(--sube, 0%)); top: 8px; left: 76%; height: var(--alto-m); }
   .jf-panel::before { inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 28%, var(--jf-sombra)) 25%, color-mix(in srgb, var(--c) 35%, transparent) 60%, transparent 78%); }
   .jf-panel__num { left: 16px; top: 12px; font-size: 24px; }
   .jf-panel__txt { left: 18px; right: 42%; bottom: 14px; }

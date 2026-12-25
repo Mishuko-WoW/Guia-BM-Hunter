@@ -1757,5 +1757,53 @@
     "badge": "pr",
     "type": "Asimilación · Forma salvaje",
     "desc": "Charco verde: quita entre 1.700 y 2.050 de vida cada 2 s a quien esté dentro y se la da al jefe."
+  },
+  "Flame Breath": {
+    "icon": "spell_fire_fire",
+    "badge": "pr",
+    "type": "Aliento de llamarada · Onyxia · en el suelo, cada 18 s",
+    "desc": "Lanzamiento de 2 s. Cono de 45 m por delante: unos 6.750 de daño de Fuego."
+  },
+  "Tail Sweep": {
+    "icon": "inv_misc_monsterscales_05",
+    "badge": "pr",
+    "type": "Barrido de cola · Onyxia · en el suelo",
+    "desc": "Golpea a quien esté detrás de ella, hasta a 30 m, y lo lanza lejos."
+  },
+  "Onyxia Fireball": {
+    "icon": "spell_fire_flamebolt",
+    "badge": "pr",
+    "type": "Bola de Fuego · Onyxia · en el aire",
+    "desc": "Lanzamiento de 3 s: unos 3.350 de daño de Fuego al objetivo y a quien tenga a menos de 8 m."
+  },
+  "Deep Breath": {
+    "icon": "spell_fire_fire",
+    "badge": "pr",
+    "type": "Respiración · Onyxia · en el aire",
+    "desc": "Coge aire 5 s y quema una franja que cruza toda la sala: unos 6.700 de daño de Fuego."
+  },
+  "Bellowing Roar": {
+    "icon": "spell_shadow_charm",
+    "badge": "pr",
+    "type": "Clamor bramante · Onyxia · por debajo del 40%, cada 20 s o más",
+    "desc": "Lanzamiento de 1,5 s: casi toda la banda sale corriendo de miedo durante 4 s."
+  },
+  "Lava Eruption": {
+    "icon": "spell_fire_fire",
+    "badge": "pr",
+    "type": "Erupción de lava · justo después de cada Clamor bramante",
+    "desc": "Sale lava de las grietas del suelo: unos 3.800 de daño de Fuego a menos de 10 m."
+  },
+  "Lair Guard Nova": {
+    "icon": "spell_fire_selfdestruct",
+    "badge": "pr",
+    "type": "Nova explosiva · Guardias de la Guarida · cada 41 s",
+    "desc": "Lanzamiento de 5 s: unos 3.550 de daño de Fuego a quien esté a menos de 12 m."
+  },
+  "Ignite Weapon": {
+    "icon": "spell_fire_flameblades",
+    "badge": "pr",
+    "type": "Ignición de arma · Guardias de la Guarida",
+    "desc": "Durante 10 s, cada golpe quema también a quien esté a menos de 5 m de su objetivo."
   }
 }

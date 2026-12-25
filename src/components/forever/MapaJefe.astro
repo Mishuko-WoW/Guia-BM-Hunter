@@ -4,6 +4,7 @@
 // Medidas: x e y en % de la sala; `r` en % del ancho (los metros dependen del recorte de `fondo`).
 import type { Mapa, Punto } from '../../lib/jefes-forever';
 import { iconUrl } from '../../lib/spells';
+import efectos from './efectos-mapa.js?raw';
 
 interface Props { mapa: Mapa; nombre: string; cara?: string; ejemplo?: boolean }
 const { mapa, nombre, cara, ejemplo } = Astro.props;
@@ -48,6 +49,7 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
       <g data-avanza></g>
       {mapa.mover && <path class="jf-sala__mover" d={`M${tx - 20} ${ty * 0.8 - 6}Q${tx} ${ty * 0.8 + 5} ${tx + 20} ${ty * 0.8 - 6}`} />}
     </svg>
+    {!!momentos.length && <canvas class="jf-fx" data-fx aria-hidden="true"></canvas>}
     <div class="jf-nieve" aria-hidden="true"></div>
     <div class="jf-notas" data-notas aria-hidden="true"></div>
     {fichas.map(([id, tipo, p, img, alt]) => (
@@ -84,6 +86,7 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
   </figcaption>
 </figure>
 
+{!!momentos.length && <script is:inline set:html={efectos} />}
 {!!momentos.length && (
   <script is:inline>
     (() => {
@@ -95,6 +98,7 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
       const fichas = Object.fromEntries([...fig.querySelectorAll('[data-ficha]')].map((f) => [f.dataset.ficha, f]));
       const cartel = fig.querySelector('[data-cartel]'), frenada = fig.querySelector('[data-frenada]');
       const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fx = window.efectosMapa(fig.querySelector('[data-fx]')); // lo que cada zona parece en el juego (`efecto`)
       const notas = fig.querySelector('[data-notas]'), lineas = fig.querySelector('[data-separa]'), cuenta = fig.querySelector('[data-cuenta]');
       // parado = congelado; manual = se queda en cada explicación hasta pulsar una flecha; fin = explicación terminada en manual
       let pos, m = 0, n = 0, tic = null, parado = quieto, manual = false, fin = false, visible = false;
@@ -120,17 +124,21 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
       const marcha = () => {
         const anda = visible && !parado, solo = !parado && !manual;
         vivas().forEach((a) => { if (a.playState !== 'finished') anda ? a.play() : a.pause(); });
+        fx.corre(anda && !quieto);
         pausa.classList.toggle('is-anda', solo);
         fig.classList.toggle('is-parada', parado);
         pausa.setAttribute('aria-label', solo ? 'Pausar la animación' : 'Seguir en automático');
         relato.setAttribute('aria-live', manual ? 'polite' : 'off');
       };
 
+      // Zonas pegadas a una ficha (`con`): van con ella mientras anda
+      let siguen = [];
       function pinta(lista) {
         const antes = new Set([...zonas.children].map((z) => z.dataset.k));
+        siguen = [];
         zonas.replaceChildren(...lista.map((z) => {
           const c = document.createElementNS('http://www.w3.org/2000/svg', z.cono || z.anillo ? 'path' : 'circle');
-          c.setAttribute('class', 'jf-zona jf-zona--' + (z.tipo || 'peligro'));
+          c.setAttribute('class', 'jf-zona jf-zona--' + (z.tipo || 'peligro') + (z.efecto ? ' jf-zona--fx jf-zona--fx-' + z.efecto : ''));
           if (z.cono) { // [hacia dónde, abertura] en grados; 90 = hacia abajo
             const punta = (g) => [z.x + Math.cos((g * Math.PI) / 180) * z.r, z.y * 0.8 + Math.sin((g * Math.PI) / 180) * z.r].join(' '), [d, ab] = z.cono;
             c.setAttribute('d', `M${z.x} ${z.y * 0.8}L${punta(d - ab / 2)}A${z.r} ${z.r} 0 0 1 ${punta(d + ab / 2)}Z`);
@@ -138,7 +146,8 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
             const aro = (r) => `M${z.x - r} ${z.y * 0.8}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0Z`;
             c.setAttribute('d', aro(z.r) + aro(z.anillo)); c.setAttribute('fill-rule', 'evenodd');
           } else { c.setAttribute('cx', z.x); c.setAttribute('cy', z.y * 0.8); c.setAttribute('r', z.r); }
-          c.dataset.k = JSON.stringify(z);
+          c.dataset.k = JSON.stringify({ ...z, nota: undefined, notaEn: undefined }); // sin el cartel: que no parpadee al quitarlo
+          if (z.con) siguen.push({ con: z.con, c });
           if (!antes.has(c.dataset.k) && !quieto) c.classList.add('is-nueva');
           return c;
         }));
@@ -147,7 +156,7 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
       // Carteles sobre el mapa: `nota` de una zona (debajo, o encima si no cabe) o de un icono
       function anota(s) {
         const lista = [];
-        for (const z of s.zonas || []) if (z.nota) {
+        for (const z of (s.zonas || []).filter((z) => z.nota).map((z) => { if (!z.con) return z; const p = s.pos?.[z.con] || pos[z.con], [x, y] = Array.isArray(p[0]) ? p.at(-1) : p; return { ...z, x, y }; })) {
           const alto = z.r / 0.8, cabe = z.y + alto < 92;
           lista.push([z.nota, z.notaEn || [z.x, cabe ? z.y + alto + 1 : z.y - alto - 1], !z.notaEn && !cabe]);
         }
@@ -195,7 +204,7 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
           sala.append(e);
           return { id, e };
         });
-        if (hilos.length || caminos.length || amores.length) estira();
+        if (hilos.length || caminos.length || amores.length || siguen.length) estira();
       }
       function estira() {
         const w = sala.clientWidth, h = sala.clientHeight;
@@ -212,6 +221,7 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
           const fin = [0, 1].map((i) => previo[i] + (q[i] - previo[i]) * k);
           l.setAttribute('d', 'M' + [p, ...por, fin].map((c) => c[0] + ' ' + c[1] * 0.8).join('L'));
         }
+        if (w) for (const { con, c } of siguen) { const [x, y] = en(con); c.setAttribute('cx', x); c.setAttribute('cy', y * 0.8); fx.mueve(con, x, y); }
         if (w) for (const { id, e } of amores) Object.assign(e.style, css(en(id)));
         cuadro = requestAnimationFrame(estira);
       }
@@ -285,7 +295,7 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
       }
 
       // Relámpago en zigzag que parpadea; con `espera` se encadenan los rebotes
-      function rayo(de, a, espera) {
+      function rayo(de, a, espera, luz) {
         const [x1, y1, x2, y2] = [de[0], de[1] * 0.8, a[0], a[1] * 0.8];
         const largo = Math.hypot(x2 - x1, y2 - y1), nx = -(y2 - y1) / largo, ny = (x2 - x1) / largo, t = Math.max(3, Math.round(largo / 5));
         let d = `M${x1} ${y1}`;
@@ -294,7 +304,7 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
           d += `L${x1 + (x2 - x1) * k + nx * o} ${y1 + (y2 - y1) * k + ny * o}`;
         }
         d += `L${x2} ${y2}`;
-        for (const clase of ['jf-rayo', 'jf-rayo jf-rayo--luz']) {
+        for (const clase of ['jf-rayo', 'jf-rayo jf-rayo--luz' + (luz ? ' jf-rayo--' + luz : '')]) {
           const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
           p.setAttribute('class', clase); p.setAttribute('d', d); p.setAttribute('pathLength', 1);
           arrastre.after(p);
@@ -319,12 +329,12 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
 
       function lanza(l, ms, dura) {
         if (quieto) return;
-        if (l.tipo === 'rayo') return rayo(pos[l.de], typeof l.a === 'string' ? pos[l.a] : l.a, l.espera || 0);
-        const vuelo = { bola: ms, roca: ms, vil: 1100, flema: 1100, concusion: 900 }[l.tipo] || 420;
+        if (l.tipo === 'rayo') return rayo(pos[l.de], typeof l.a === 'string' ? pos[l.a] : l.a, l.espera || 0, l.luz);
+        const vuelo = l.lento ? ms : { bola: ms, roca: ms, vil: 1100, flema: 1100, orbe: 1500, sombra: 1100, flecha: 650, 'flecha-cargada': 550, estrella: 900, llama: 900, concusion: 900 }[l.tipo] || 420;
         // Con varios disparos se sigue pegando mientras dure la explicación
         const cada = ms / (l.veces || 1), veces = l.veces > 1 ? Math.max(1, Math.floor(dura / cada)) : 1;
         for (let i = 0; i < veces; i++) {
-          const sale = cada * i, de = typeof l.de === 'string' ? donde(l.de, sale / ms) : l.de, a = typeof l.a === 'string' ? donde(l.a, (sale + vuelo) / ms) : l.a;
+          const sale = cada * i + (l.espera || 0) * 1000, de = typeof l.de === 'string' ? donde(l.de, sale / ms) : l.de, a = typeof l.a === 'string' ? donde(l.a, (sale + vuelo) / ms) : l.a;
           const giro = Math.atan2((a[1] - de[1]) * 0.8, a[0] - de[0]);
           const p = document.createElement('span');
           p.className = 'jf-tiro jf-tiro--' + l.tipo;
@@ -358,6 +368,7 @@ const base = Object.fromEntries(fichas.map(([id, , p]) => [id, p]));
         cuenta.textContent = `${s.grupo + 1} / ${momentos[m].grupos.length}`;
         fig.querySelector('[data-salto="-1"]').disabled = !m && !s.grupo;
         pinta(s.zonas || []);
+        fx.pon(s.zonas || []);
         iconos(s.iconos || [], ms, s.tele);
         anota(s);
         ventisca(s.ventisca, s.viento);

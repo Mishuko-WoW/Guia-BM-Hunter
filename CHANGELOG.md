@@ -9,6 +9,29 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 ---
 
+## 2026-12-25 — Bandas abiertas: Cima Hyjal, Umbrinoth y Guarida de Onyxia
+
+- Cima Hyjal sin `pronto` ni `sinKill`: los 13 jefes se abren también en la web publicada. Umbrinoth sin `enObras`. Los nueve de Hyjal que Mishuko ha revisado llevan `listo: true` (Google y sitemap); Ventoleve, Consejo, Nythus, El Rey Salvaje, Umbrinoth y Onyxia siguen con `listo: false` («Guía en preparación», noindex) hasta que los revise.
+- Ficha nueva de Onyxia (`/forever/bandas/onyxia/`, raid `/forever/bandas/guarida-de-onyxia/`): textos, mapa animado de 4 momentos, macros, 8 hechizos en `spells.json` e imágenes `public/jefes/onyxia*`. Cooldowns contrastados con cuatro registros de Warcraft Logs. Sala: `cdn.raidplan.io/raid/wow.forever-onyxia/map/01.onyxia-ort-v167.jpg`.
+- `forever-bis-raid.json`: el origen de las dos piezas de Onyxia lleva «· Onyxia» para que salgan en su botín.
+- Sin vídeo, el hueco enseña «Vídeo próximamente». «1 jefe» en singular en el selector.
+
+## 2026-12-25 — Cima Hyjal: revisión de Mishuko, efectos del mapa y salas de fondo
+
+- Mapa de los jefes: campo `efecto` en las zonas (fuego, setas, agua hirviendo, agujero negro…), dibujado en un lienzo por `src/components/forever/efectos-mapa.js` (colores `--fx-*` en `tokens.css`, borde `.jf-zona--fx` en `forever.css`). Proyectiles nuevos: `orbe`, `estrella` y `llama`. Lista en `docs/jefes-de-banda.md`.
+- Imágenes: fondo propio de la sala en diez jefes de Hyjal, sacado del explorador 3D de la raid y reescalado con IA (los sacados de los vídeos se descartaron por pixelados). Consejo, Nythus y El Rey Salvaje no están en el explorador y llevan el arte oficial. Además, `sube` en `forever-jefes-botones.json` para centrar la cara (Bandalar, Kathris, Gharalis) y figura propia para la cabecera si existe `figuras/<id>-cabecera.webp` (Batallón: Vaelorian y Astraea más grandes).
+- Todas las fichas: fuera las menciones a Bramido; la dinamita pasa a ser la EZ-Thro 2 (18588, sin ingeniería). Garranudo: aviso de que con daño de sobra no hace falta guardar Fuego rápido. Kathris, sin apodo.
+- Cambios de cada jefe de Hyjal pedidos por Mishuko (textos, mapas, macros y cooldowns contrastados con Warcraft Logs). Sin entrada en la lista de visitantes: la raid sigue cerrada.
+- `/forever/bandas/` pasa a ser un selector con las tres raids en grande (`raid-<id>-grande.webp`, `.jf-raids--grande`); los jefes de Cavernas del Túmulo están ahora en `/forever/bandas/cavernas-del-tumulo/`. Las fichas de jefe no cambian de dirección.
+- Fondos de las dos raids con el tratamiento `suave` (`botones-jefes.mjs`): menos brillo y color, desenfoque y sombra tras el jefe. Gharalis (lago) y Kathris (sala oscura), con vistas nuevas de su sala; Gharalis, más centrado en su tarjeta.
+- Efectos nuevos del mapa con los colores comprobados en las kills (charcos de Gharalis y Kathris morados, miasma verde, hongos rojos) y también en los ocho jefes de Cavernas del Túmulo. `con` en una zona la pega a una ficha; quitar un cartel ya no reinicia el efecto.
+- Bandas: fuera el recuadro «En resumen» (selector y portadas de raid); el texto sigue en `/llms.txt`.
+- Mapas de Cavernas del Túmulo revisados por Mishuko: rayo de Garranudo azul y sin área, charcos del Pozo como líquido sin burbujas (`liquido`), orbe de Del'lynar morado, y espíritus de Sonya más pequeños con orbes oscuros (`sombra`).
+- Batallón: cara y figura de Vaelorian rehechas en alta calidad. Sylvestris: Rebote y Disparo cargado son flechas (`flecha`, `flecha-cargada`) y la tarjeta de daño extra tiene su propio icono.
+- Menú de jefes (`jf-rail`): nombre `corto` en una línea, número en la esquina y degradado solo detrás del texto.
+- `sinKill` en Ventoleve, Consejo, Nythus y El Rey Salvaje: publicados salen en gris y sin enlace; en local, enteros.
+- Textos: Sylvestris (aviso del pull, Aguijón y tarjeta de daño extra), Anara (tanques bajo el puente, unos 2 minutos), Minderel (marcos de jefe en vez de macros de objetivo; sin aturdir al oso) y Kathris (sin poción de frenesí).
+
 ## 2026-12-24 — Bandas: botones de jefe a juego con las miniaturas
 
 - Botones de la portada de Bandas, tira de cada ficha y «Jefe anterior / Siguiente jefe»: sala del jefe de fondo con su color, jefe recortado con borde blanco y nombre en cursiva. Imágenes `public/jefes/<id>-{fondo,figura,boton}.webp`, generadas con `node scripts/botones-jefes.mjs [id]`; color y encuadre en `src/content/data/forever-jefes-botones.json`; `boton()` en `src/lib/jefes-forever.ts` (sustituye a `mini()`).
