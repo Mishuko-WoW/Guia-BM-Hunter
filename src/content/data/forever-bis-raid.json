@@ -1,13 +1,13 @@
 {
   "fuente": "https://www.wowhead.com/forever/es/guide/classes/hunter/beast-mastery/bis-gear",
-  "fecha": "2026-12-22",
+  "fecha": "2026-12-27",
   "ranuras": {
     "cabeza": {
-      "porque": "Este yelmo de Peletería rinde aproximadamente un 1 % más de DPS que el casco de Tier 1 en combates generales.",
+      "porque": "Con cinco piezas de Tier 1, tu Tiro de puntería y tu Multidisparo vuelven 1 segundo antes. Esta es una de las cinco.",
       "opciones": [
         {
-          "id": 280898,
-          "nota": "Conserva el yelmo de Tier 1 para completar el bono de dos piezas mientras esperas las hombreras o las botas."
+          "id": 252605,
+          "nota": "La mejor opción hasta que caiga el de Onyxia. Pierdes un 1,5 % de DPS."
         },
         {
           "id": 18421,
@@ -16,8 +16,12 @@
       ]
     },
     "cuello": {
-      "porque": "Aporta 36 de poder de ataque y un 1 % de crítico. Pierdes el 1 % de golpe del colgante de Onyxia, pero sales ganando daño.",
+      "porque": "Aporta 10 de agilidad y un 1,5 % de crítico.",
       "opciones": [
+        {
+          "id": 278271,
+          "nota": "Rinde casi igual: 36 de poder de ataque y un 1 % de crítico. Pierdes solo un 0,24 % de DPS."
+        },
         {
           "id": 18404,
           "nota": "Si te falta golpe, su 1 % te viene bien. También da un 1 % de crítico y 7 de agilidad."
@@ -33,7 +37,7 @@
       ]
     },
     "hombros": {
-      "porque": "Primera pieza obligatoria de Tier 1. Con las botas ganas un 1 % de velocidad de ataque y de lanzamiento.",
+      "porque": "Una de las cinco piezas de Tier 1. Es la mejor hombrera incluso antes de completar el conjunto.",
       "opciones": [
         {
           "id": 272105,
@@ -50,15 +54,19 @@
       ]
     },
     "espalda": {
-      "porque": "Su 1,3 % de golpe te mantiene por encima del 8 % con el cuello y el anillo de esta lista. Suma 18 de agilidad.",
+      "porque": "Aporta 18 de agilidad y un 1,3 % de golpe.",
       "opciones": [
         {
+          "id": 18204,
+          "nota": "Se queda muy cerca: un 1 % de golpe, un 1 % de crítico y 16 de poder de ataque. Contra humanoides suma otros 15."
+        },
+        {
           "id": 278259,
-          "nota": "Rinde casi igual, con 23 de agilidad y 10 de poder de ataque, pero te quedas en un 7,1 % de golpe."
+          "nota": "23 de agilidad y 10 de poder de ataque, pero sin golpe. Úsala solo si ya llegas al 8 % con el resto."
         },
         {
           "id": 278215,
-          "nota": "Otra capa de banda si te cae antes que las dos primeras."
+          "nota": "Otra capa de banda si te cae antes que las demás."
         },
         {
           "id": 13340,
@@ -67,11 +75,15 @@
       ]
     },
     "pecho": {
-      "porque": "Elige esta pieza de Peletería por su 1 % de golpe.",
+      "porque": "Una de las cinco piezas de Tier 1. Aporta 29 de agilidad y un 1 % de crítico.",
       "opciones": [
         {
-          "id": 280896,
-          "nota": "Pierdes el golpe. Guárdala si te permite completar otra bonificación de conjunto."
+          "id": 278275,
+          "nota": "La mejor si aún no tienes la ficha: 27 de agilidad y un 1,5 % de crítico."
+        },
+        {
+          "id": 252483,
+          "nota": "Tiene un 1 % de golpe y la puedes fabricar desde el primer día. Pierdes un 1,8 % de DPS."
         },
         {
           "id": 226886,
@@ -101,11 +113,11 @@
       ]
     },
     "manos": {
-      "porque": "Las manoplas de guardialarga son la primera opción para peleas cortas.",
+      "porque": "Una de las cinco piezas de Tier 1. Solos dan menos agilidad que otros guantes, pero completan el conjunto.",
       "opciones": [
         {
-          "id": 280893,
-          "nota": "Solo pierdes un 0,37 % de DPS. Guarda estos guantes de Tier 1 en la mochila junto con las musleras para activar el bono de cuatro piezas contra bestias (+36 de poder de ataque)."
+          "id": 278205,
+          "nota": "Llévalas mientras no tengas las cinco piezas de Tier 1. Con el conjunto completo pierdes un 1,2 % de DPS."
         },
         {
           "id": 273901,
@@ -143,11 +155,11 @@
       ]
     },
     "piernas": {
-      "porque": "Usa los leotardos de carne prestada como opción general.",
+      "porque": "Con las otras cinco piezas de Tier 1 ya tienes el conjunto, así que aquí rinde más esta pieza de banda.",
       "opciones": [
         {
           "id": 280895,
-          "nota": "Contra bestias, equipa también los guantes de Tier 1. Con cuatro piezas ganas 36 de poder de ataque contra ellas."
+          "nota": "Úsalas si te falta alguna de las otras cinco piezas de Tier 1, para completar el conjunto."
         },
         {
           "id": 22673,
@@ -172,7 +184,7 @@
       ]
     },
     "pies": {
-      "porque": "Segunda pieza obligatoria de Tier 1. Completa el bono con las hombreras y aporta un 1,1 % de golpe.",
+      "porque": "Una de las cinco piezas de Tier 1. Aporta un 1,1 % de golpe y un 1 % de crítico.",
       "opciones": [
         {
           "id": 226881,
@@ -197,7 +209,11 @@
       "opciones": [
         {
           "id": 19325,
-          "nota": "Si te falta golpe, su 1 % te viene bien. También da un 1 % de crítico y 14 de poder de ataque."
+          "nota": "Si eres de la Alianza y quieres pasar del 8 % de golpe: sin la Runa del Capitán guardia, con este anillo llegas al 8,4 % y pierdes alrededor de un 0,3 % de DPS."
+        },
+        {
+          "id": 278945,
+          "nota": "Da 20 de agilidad. Pierdes un 0,5 % de DPS."
         },
         {
           "id": 272408,
@@ -210,11 +226,15 @@
       ]
     },
     "anillo2": {
-      "porque": "Su 1,5 % de golpe te permite dejar el conjunto de demosaurio sin bajar del 8 %.",
+      "porque": "Da 13 de agilidad y un 1,5 % de golpe.",
       "opciones": [
         {
+          "id": 280212,
+          "nota": "Rinde igual: 14 de agilidad y un 1,6 % de golpe. Lleva fuerza, que a ti no te sirve, así que no merece la pena pelearlo con los cuerpo a cuerpo."
+        },
+        {
           "id": 272408,
-          "nota": "Aporta un 1 % de golpe hasta que caiga el de banda."
+          "nota": "No depende del botín de banda: 14 de agilidad y un 1 % de golpe."
         },
         {
           "id": 13098,
@@ -223,8 +243,12 @@
       ]
     },
     "abalorio1": {
-      "porque": "Prioriza el Corazón de Vermisthalak para concentrar el daño en las peleas cortas.",
+      "porque": "Solo Horda. Su 0,7 % de golpe te hace pasar del 8 %. Da 14 de poder de ataque, que se triplica en bosques y praderas, así que donde más rinde es en Cima Hyjal.",
       "opciones": [
+        {
+          "id": 22321,
+          "nota": "La mejor para la Alianza, que no puede conseguir la Runa. Si eres de la Horda, en las Cavernas del Túmulo rinde más o menos igual, pero te quedas en un 7,4 % de golpe."
+        },
         {
           "id": 18371,
           "nota": "La Masacre. Regenera maná durante los combates largos."
@@ -236,10 +260,6 @@
         {
           "id": 278939,
           "nota": "Tercera opción si te falta uno de los dos abalorios principales."
-        },
-        {
-          "id": 19120,
-          "nota": "En exteriores aporta un 0,7 % de golpe. Su poder de ataque se triplica en bosques y praderas."
         },
         {
           "id": 16022,
@@ -267,10 +287,6 @@
           "nota": "Tercera opción si te falta uno de los dos abalorios principales."
         },
         {
-          "id": 19120,
-          "nota": "En exteriores aporta un 0,7 % de golpe. Su poder de ataque se triplica en bosques y praderas."
-        },
-        {
           "id": 280032,
           "nota": "Si te cae por el mundo, úsalo mientras completas la misión."
         }
@@ -290,23 +306,23 @@
       ]
     },
     "distancia": {
-      "porque": "Tras el nerfeo, esta ballesta supera al arco azul de velocidad 1,80. Tiene velocidad 3,10, 99–150 de daño y 8 de agilidad. Su efecto de escarcha alcanza a dos enemigos adicionales y puede golpear varias veces al objetivo principal.",
+      "porque": "Tiene velocidad 2,90 y 81–152 de daño, y su efecto lanza un disparo extra de 90 a 134 de daño de Naturaleza. Rinde igual que el Kyanon de Buriza-Do: si ya tienes uno de los dos, no hace falta que busques el otro.",
       "opciones": [
         {
-          "id": 278219,
-          "nota": "El mejor sustituto hasta conseguir el Kyanon de Buriza-Do. Velocidad 2,90 y 81–152 de daño. Todo el daño extra depende de que se active el efecto de Naturaleza."
+          "id": 278957,
+          "nota": "Empatada con el arco: la diferencia no llega a un 0,1 % de DPS. Velocidad 3,10, 99–150 de daño y 8 de agilidad. Su efecto de escarcha salta unas 3 veces por minuto y rebota a otros enemigos cercanos."
+        },
+        {
+          "id": 272594,
+          "nota": "Horda, rango 14 de JcJ. Si ya lo tienes, rinde un pelín más que las dos armas de banda (alrededor de un 0,5 % de DPS). Da 20 de poder de ataque."
+        },
+        {
+          "id": 272841,
+          "nota": "La versión de la Alianza del arco de rango 14: mismo daño, velocidad y poder de ataque."
         },
         {
           "id": 278666,
           "nota": "Velocidad 2,70, un 1,1 % de golpe y 14 de poder de ataque. Úsalo solo si necesitas ese golpe para llegar al 8 %."
-        },
-        {
-          "id": 272594,
-          "nota": "Horda. Si ya alcanzaste el rango 14, aprovecha sus 32 de poder de ataque mientras esperas la ballesta."
-        },
-        {
-          "id": 272841,
-          "nota": "La versión de la Alianza tiene el mismo daño, velocidad y poder de ataque."
         },
         {
           "id": 13023,
@@ -378,6 +394,14 @@
         "chance to hit by 1.0%"
       ]
     },
+    "18204": {
+      "origen": "Cavernas del Túmulo · Aullido Gélido",
+      "stats": [
+        "+16 Attack Power",
+        "critical strike by 1%",
+        "chance to hit by 1%"
+      ]
+    },
     "18371": {
       "origen": "La Masacre",
       "stats": []
@@ -399,7 +423,7 @@
       ]
     },
     "19120": {
-      "origen": "Misión «Oferta de empleo: capitán de la guardia de Poblado Sañadiente»",
+      "origen": "Tierras del Interior · Misión de Poblado Sañadiente (Horda)",
       "stats": [
         "chance to hit by 0.7%"
       ]
@@ -578,7 +602,10 @@
     },
     "278215": {
       "origen": "Cima Hyjal · Bandalar, Guardián de la Cima",
-      "stats": []
+      "stats": [
+        "+28 Attack Power",
+        "critical strike by 1%"
+      ]
     },
     "278219": {
       "origen": "Cima Hyjal · Sylvestris Cantocaso",
@@ -587,8 +614,8 @@
     "278256": {
       "origen": "Cima Hyjal · Batallón Tiempo Perdido",
       "stats": [
-        "26 Agility",
-        "8 Intellect"
+        "27 Agility",
+        "15 Intellect"
       ]
     },
     "278259": {
@@ -605,6 +632,14 @@
         "critical strike by 1%"
       ]
     },
+    "278275": {
+      "origen": "Cima Hyjal · Sylvestris Cantocaso",
+      "stats": [
+        "27 Agility",
+        "18 Intellect",
+        "critical strike by 1.5%"
+      ]
+    },
     "278298": {
       "origen": "Cima Hyjal · Sylvestris Cantocaso",
       "stats": [
@@ -614,7 +649,7 @@
       ]
     },
     "278308": {
-      "origen": "Botín de banda · Fase 1",
+      "origen": "Cima Hyjal · Anara Viento Gélido",
       "stats": [
         "24 Agility",
         "critical strike by 1.0%",
@@ -638,14 +673,14 @@
     "278435": {
       "origen": "Cima Hyjal · Gharalis el Abisal",
       "stats": [
-        "16 Agility",
+        "17 Agility",
         "+16 Attack Power"
       ]
     },
     "278436": {
       "origen": "Cima Hyjal · Gharalis el Abisal",
       "stats": [
-        "31 Agility",
+        "32 Agility",
         "21 Intellect",
         "critical strike by 1%"
       ]
@@ -653,14 +688,14 @@
     "278473": {
       "origen": "Cima Hyjal · Nythus el Vinculasueño",
       "stats": [
-        "14 Agility",
-        "12 Intellect"
+        "15 Agility",
+        "13 Intellect"
       ]
     },
     "278480": {
       "origen": "Cima Hyjal · Anciano Minderel",
       "stats": [
-        "18 Agility",
+        "21 Agility",
         "critical strike by 1%"
       ]
     },
@@ -682,8 +717,8 @@
     "278614": {
       "origen": "Cavernas del Túmulo · Amethrax",
       "stats": [
-        "24 Agility",
-        "23 Intellect",
+        "25 Agility",
+        "24 Intellect",
         "critical strike by 1%"
       ]
     },
@@ -697,8 +732,8 @@
     "278669": {
       "origen": "Cavernas del Túmulo · Anciano Garranudo",
       "stats": [
-        "31 Agility",
-        "14 Intellect",
+        "32 Agility",
+        "15 Intellect",
         "chance to hit by 1.5%"
       ]
     },
@@ -715,6 +750,12 @@
         "+30 Attack Power"
       ]
     },
+    "278945": {
+      "origen": "Cavernas del Túmulo · Del’lynar Songwood",
+      "stats": [
+        "20 Agility"
+      ]
+    },
     "278957": {
       "origen": "Cavernas del Túmulo · Sonya Darkhallow",
       "stats": [
@@ -726,6 +767,13 @@
       "stats": [
         "18 Agility",
         "chance to hit by 1.3%"
+      ]
+    },
+    "279498": {
+      "origen": "Cavernas del Túmulo · Ravus y Darlissa",
+      "stats": [
+        "10 Agility",
+        "critical strike by 1.5%"
       ]
     },
     "279910": {
@@ -745,52 +793,60 @@
         "+34 Attack Power"
       ]
     },
+    "280212": {
+      "origen": "Cima Hyjal · El Rey Salvaje",
+      "stats": [
+        "14 Agility",
+        "chance to hit by 1.6%"
+      ]
+    },
     "280893": {
-      "origen": "Armadura de acechador salvaje · Nivel de objeto 65",
+      "origen": "Cavernas del Túmulo · Ravus y Darlissa · Ficha de manos",
       "stats": [
         "16 Agility",
-        "13 Intellect",
-        "critical strike by 1.0%"
+        "15 Intellect",
+        "critical strike by 1%"
       ]
     },
     "280894": {
       "origen": "Cima Hyjal · Rastreador Ventoleve · Ficha de pies",
       "stats": [
-        "16 Agility",
-        "11 Intellect",
+        "17 Agility",
+        "12 Intellect",
+        "critical strike by 1%",
         "chance to hit by 1.1%"
       ]
     },
     "280895": {
-      "origen": "Armadura de acechador salvaje · Nivel de objeto 65",
+      "origen": "Cavernas del Túmulo · Sonya Darkhallow · Ficha de piernas",
       "stats": [
-        "21 Agility",
-        "20 Intellect",
-        "critical strike by 0.9%"
+        "23 Agility",
+        "22 Intellect",
+        "critical strike by 1%"
       ]
     },
     "280896": {
       "origen": "Cima Hyjal · El Rey Salvaje · Ficha de pecho",
       "stats": [
-        "27 Agility",
-        "15 Intellect",
+        "29 Agility",
+        "17 Intellect",
         "critical strike by 1%"
       ]
     },
     "280897": {
       "origen": "Cima Hyjal · Kathris · Ficha de hombros",
       "stats": [
-        "24 Agility",
-        "8 Intellect",
+        "25 Agility",
+        "11 Intellect",
         "critical strike by 1%"
       ]
     },
     "280898": {
       "origen": "Guarida de Onyxia · Onyxia (ficha de cabeza)",
       "stats": [
-        "21 Agility",
-        "19 Intellect",
-        "critical strike by 1%"
+        "22 Agility",
+        "20 Intellect",
+        "critical strike by 1.1%"
       ]
     }
   }

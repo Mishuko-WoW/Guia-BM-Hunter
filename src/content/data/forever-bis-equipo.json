@@ -83,12 +83,12 @@
       "boton": "BiS de raid",
       "ranuras": {
         "cabeza": {
-          "id": 252605,
-          "origen": "Peletería"
+          "id": 280898,
+          "origen": "Guarida de Onyxia · Onyxia (ficha de cabeza)"
         },
         "cuello": {
-          "id": 278271,
-          "origen": "Cima Hyjal · Anciano de la Descomposición"
+          "id": 279498,
+          "origen": "Cavernas del Túmulo · Ravus y Darlissa"
         },
         "hombros": {
           "id": 280897,
@@ -99,20 +99,20 @@
           "origen": "Cavernas del Túmulo · Anciano Garranudo"
         },
         "pecho": {
-          "id": 252483,
-          "origen": "Peletería"
+          "id": 280896,
+          "origen": "Cima Hyjal · El Rey Salvaje · Ficha de pecho"
         },
         "munecas": {
           "id": 278499,
           "origen": "Cima Hyjal · Sylvestris Cantocaso"
         },
         "manos": {
-          "id": 278205,
-          "origen": "Cima Hyjal · Bandalar, Guardián de la Cima"
+          "id": 280893,
+          "origen": "Cavernas del Túmulo · Ravus y Darlissa · Ficha de manos"
         },
         "cintura": {
           "id": 278308,
-          "origen": "Botín de banda · Fase 1"
+          "origen": "Cima Hyjal · Anara Viento Gélido"
         },
         "piernas": {
           "id": 278436,
@@ -131,8 +131,8 @@
           "origen": "Cima Hyjal · Viejo Acechapenumbras"
         },
         "abalorio1": {
-          "id": 22321,
-          "origen": "Cumbre de Roca Negra · Señor supremo Vermiothalak"
+          "id": 19120,
+          "origen": "Tierras del Interior · Misión de Poblado Sañadiente (Horda)"
         },
         "abalorio2": {
           "id": 13965,
@@ -144,8 +144,8 @@
         },
         "secundaria": null,
         "distancia": {
-          "id": 278957,
-          "origen": "Cavernas del Túmulo · Sonya Darkhallow"
+          "id": 278219,
+          "origen": "Cima Hyjal · Sylvestris Cantocaso"
         },
         "municion": {
           "id": 274387,

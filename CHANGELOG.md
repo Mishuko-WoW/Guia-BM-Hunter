@@ -9,6 +9,13 @@ Es distinto de `src/content/data/changelog.json`, que es la lista de cambios par
 
 ---
 
+## 2026-12-27 — BiS de raid de Forever: cinco piezas de Tier 1
+
+- `forever-bis-equipo.json` y `forever-bis-raid.json` según la simulación de torreta del 26-12: cabeza 280898, pecho 280896, manos 280893, cuello 279498. Las piezas anteriores pasan a primera alternativa. Anillos 278433 + 278426 (280212, alternativa: empatan). Por decisión de Mishuko, arma a distancia 278219 y Kyanon de Buriza-Do (278957) como primera alternativa: en WoWSims (BM Turret, 20-12) empatan, a unos 6 DPS del arco JcJ de rango 14.
+- Alternativas nuevas: 18204, 278275 y 278945. Orígenes por jefe de 278308, 280893 y 280895 (salen en el botín de su ficha).
+- Estadísticas releídas de Wowhead (Blizzard ha subido el nivel de objeto del Tier 1). Golpe del equipo: 8,1 % (Stats, preguntas frecuentes y resumen). MythicSim llega más alto por su arco (278666, 1,1 %). Abalorio 1: Runa del Capitán guardia (19120, 0,7 %), por decisión de Mishuko; es solo de la Horda, así que la Alianza lleva 22321 (7,4 %) y los textos lo explican. Quitado del BiS de raid el botón «Lista anterior de Wowhead».
+- `BisForever.astro`: el crítico con decimales (1,5 %) no se mostraba; las piezas de Tier 1 pierden la etiqueta «Bestias».
+
 ## 2026-12-25 — Bandas abiertas: Cima Hyjal, Umbrinoth y Guarida de Onyxia
 
 - Cima Hyjal sin `pronto` ni `sinKill`: los 13 jefes se abren también en la web publicada. Umbrinoth sin `enObras`. Los nueve de Hyjal que Mishuko ha revisado llevan `listo: true` (Google y sitemap); Ventoleve, Consejo, Nythus, El Rey Salvaje, Umbrinoth y Onyxia siguen con `listo: false` («Guía en preparación», noindex) hasta que los revise.

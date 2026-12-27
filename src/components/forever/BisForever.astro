@@ -58,10 +58,10 @@ const raid = equipo.fases.raid;
 const fichas: Record<string, { porque: string; opciones: Omit<SimOp, "dps">[] }> = fase1.ranuras;
 const objetosRaid = fase1.objetos as Record<string, SimObj>;
 const SO = (id: number, banda = false) => (banda ? objetosRaid[id] : undefined) ?? S.objetos[id];
-const referencia = 'Hombreras y botas de Tier 1 para ganar un 1 % de velocidad de ataque y de lanzamiento. El equipo base suma un 8,4 % de golpe.';
-const etiquetaRaid = (id: number) => [18371, 11832].includes(id) ? 'Peleas largas / Maná' : id === 278473 ? 'Dragonantes' : [280893, 280895].includes(id) ? 'Bestias' : 'Alternativa';
+const referencia = 'Cinco piezas de Tier 1 para que Tiro de puntería y Multidisparo vuelvan 1 segundo antes. El equipo base suma un 8,1 % de golpe.';
+const etiquetaRaid = (id: number) => [18371, 11832].includes(id) ? 'Peleas largas / Maná' : id === 278473 ? 'Dragonantes' : 'Alternativa';
 const varianteRaid: SimVar = {
-  presupuesto: 'max', rep: null, dps: 0, golpe: '8.4', sim: fase1.fuente,
+  presupuesto: 'max', rep: null, dps: 0, golpe: '8.1', sim: fase1.fuente,
   ranuras: Object.fromEntries(Object.entries(raid.ranuras).flatMap(([k, o]) => o && fichas[k] ? [[k, o.id]] : [])),
   opciones: Object.fromEntries(Object.entries(fichas).map(([k, f]) => [k, f.opciones.map(a => ({ ...a, dps: 0 }))])),
   conjuntos: [], largo: null,
@@ -92,8 +92,8 @@ const STAT: Record<string, string> = { Agility: 'agilidad', Stamina: 'aguante', 
 const statsEs = (st: string[] = []) => st.map((s) => {
   let m;
   if ((m = s.match(/^(\d+) (\w+)$/))) return `${m[1]} de ${STAT[m[2]] ?? m[2]}`;
-  if ((m = s.match(/chance to hit by ([\d.]+)%/))) return `+${m[1].replace('.', ',')} % de golpe`;
-  if ((m = s.match(/critical strike by (\d+)%/))) return `+${m[1]} % de crítico`;
+  if ((m = s.match(/chance to hit by ([\d.]+)%/))) return `+${String(Number(m[1])).replace('.', ',')} % de golpe`;
+  if ((m = s.match(/critical strike by ([\d.]+)%/))) return `+${String(Number(m[1])).replace('.', ',')} % de crítico`;
   if ((m = s.match(/^\+(\d+) Ranged Attack Power/))) return `+${m[1]} de poder de ataque a distancia`;
   if ((m = s.match(/^\+(\d+) Attack Power/))) return `+${m[1]} de poder de ataque`;
   if ((m = s.match(/^Restores (\d+) mana per 5 sec/))) return `+${m[1]} de maná cada 5 s`;
@@ -191,18 +191,18 @@ const INDICE = [
       <div class="bf-fase-panel" data-bf-panel={v.id} hidden={v.id !== defecto} data-dps={v.dps} data-etiqueta={v.etiqueta}>
         {v.banda && <section>
           <h3>BiS de raid · Fase 1 · Combates cortos</h3>
-          <p class="lv-demo gn-aviso"><b>Demosaurio.</b> No rompas el conjunto de dos piezas de demosaurio (guantes y leotardos, 2 % de golpe) hasta que lleves las grebas de acechador salvaje (1,1 %) junto con el Cortador Faucenegra (1,5 %) o el anillo de correpenumbras (1,5 %). Comprueba que sigues en el 8 % de golpe al cambiar las piezas: con la lista completa llegas al 8,4 %.</p>
+          <p class="lv-demo gn-aviso"><b>Demosaurio.</b> No rompas el conjunto de dos piezas de demosaurio (guantes y leotardos, 2 % de golpe) hasta que lleves las grebas de acechador salvaje (1,1 %) junto con el Cortador Faucenegra (1,5 %) o uno de los dos primeros anillos de golpe de la lista (1,5 o 1,6 %). Con la lista completa sumas un 8,1 % de golpe. La Runa del Capitán guardia es solo de la Horda: si eres de la Alianza, lleva el Corazón de Vermisthalak y te quedas en un 7,4 %, o cambia además el Aro de ecos persistentes por la Sortija de Don Julio y llegas al 8,4 %.</p>
           <p class="lv-demo gn-aviso"><span class="gn-tag is-new">Peleas largas / Maná</span> Tras el nerfeo de la banda y la <a href="/forever/#bp">mejora del botín</a>, los combates son más cortos y dominan los abalorios de daño explosivo. Si en una pelea larga te quedas sin maná (OOM), cambia ambos por el Talismán de lectura mental y Ráfaga de conocimiento para regenerar maná y reducir el gasto.</p>
         </section>}
         <div class="bf-resumen">
-          <div class="bf-resumen__dato">{v.banda ? <><b data-bf-set>2/6</b><span>Acechador salvaje</span></> : <><b data-bf-dps>{String(v.dps).replace('.', ',')}</b><span data-bf-dps-txt>DPS simulado</span></>}</div>
+          <div class="bf-resumen__dato">{v.banda ? <><b data-bf-set>5/6</b><span>Acechador salvaje</span></> : <><b data-bf-dps>{String(v.dps).replace('.', ',')}</b><span data-bf-dps-txt>DPS simulado</span></>}</div>
           <div class="bf-resumen__dato"><b data-bf-golpe>{v.golpe ? `${v.golpe.replace('.', ',')} %` : '—'}</b><span>de golpe (tope 8 %)</span></div>
           <div class="bf-resumen__txt">
             <b data-bf-titulo>{v.etiqueta}</b>
             <span data-bf-sub data-orig={v.banda ? referencia : `Simulado el ${fechaSim} contra un jefe de nivel 63, ya con los nerfeos del 4 de diciembre.`}>{v.banda ? referencia : `Simulado el ${fechaSim} contra un jefe de nivel 63, ya con los nerfeos del 4 de diciembre.`}</span>
             <button type="button" class="bf-volver" data-bf-volver hidden>{v.banda ? 'Volver al BiS de raid' : 'Volver al BiS simulado'}</button>
           </div>
-          <a class="bf-sim" href={v.sim} target="_blank" rel="noopener">{v.banda ? 'Lista anterior de Wowhead' : 'Ver la simulación en wowsims'}</a>
+          {!v.banda && <a class="bf-sim" href={v.sim} target="_blank" rel="noopener">Ver la simulación en wowsims</a>}
           {!v.banda && <details class="bf-golpe">
             <summary>¿Por qué {v.golpe ? `${v.golpe.replace('.', ',')} %` : 'menos del 8 %'} de golpe y no 8 %?</summary>
             <p set:html={md(data.golpeNota)} />
@@ -320,7 +320,7 @@ const INDICE = [
             {v.banda ? [ [2, 'Un 1 % más de velocidad de ataque y de lanzamiento. Combina las bufas de Kathris con las grebas.'],
               [3, 'Tus trampas tardan 3 segundos menos en volver a estar disponibles.'],
               [4, 'Ganas 24 de poder de ataque y otros 36 contra bestias.'],
-              [5, 'Disparo de puntería, Multidisparo y la patada del zancudo se recargan un segundo antes.'],
+              [5, 'Tiro de puntería, Multidisparo y la patada del zancudo se recargan un segundo antes.'],
             ].map(([min, bonus]) => (
               <div class="bf-conj__item is-inactivo" data-bf-conj="280897 280898 280896 280893 280895 273901 273900 280894" data-min={min} data-off="No activa">
                 <img src={iconUrl(pieza(280897, 'conjunto').icono)} alt="" width="40" height="40" loading="lazy" />

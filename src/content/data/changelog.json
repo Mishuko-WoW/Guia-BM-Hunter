@@ -1,5 +1,13 @@
 [
   {
+    "fecha": "2026-12-27",
+    "ancla": "bf-raid",
+    "version": "forever",
+    "pestana": "bis",
+    "texto": "Cambios en el",
+    "enlace": "BiS de raid"
+  },
+  {
     "fecha": "2026-12-25",
     "version": "forever",
     "pestana": "bandas",

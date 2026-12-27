@@ -1000,6 +1000,20 @@
       "piernas"
     ]
   },
+  "18204": {
+    "nombre": "Pelambre de Eskhandar",
+    "calidad": 4,
+    "icono": "inv_misc_cape_07",
+    "slot": "Espalda",
+    "tipo": "",
+    "nivel": 60,
+    "ilvl": 65,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "espalda"
+    ]
+  },
   "18282": {
     "nombre": "Rifle de tirador del Núcleo",
     "calidad": 4,
@@ -2714,6 +2728,20 @@
       "cuello"
     ]
   },
+  "278275": {
+    "nombre": "Cuirass of the Broken Oath",
+    "calidad": 4,
+    "icono": "inv_chest_chain_05",
+    "slot": "Pecho",
+    "tipo": "Malla",
+    "nivel": 60,
+    "ilvl": 70,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "pecho"
+    ]
+  },
   "278298": {
     "nombre": "Colgante del guardián del cielo",
     "calidad": 4,
@@ -2927,6 +2955,21 @@
       "abalorio2"
     ]
   },
+  "278945": {
+    "nombre": "The Uncertain Circle",
+    "calidad": 4,
+    "icono": "inv_jewelry_ring_21",
+    "slot": "Dedo",
+    "tipo": "",
+    "nivel": 60,
+    "ilvl": 70,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "anillo1",
+      "anillo2"
+    ]
+  },
   "278957": {
     "nombre": "Kyanon de Buriza-Do",
     "calidad": 4,
@@ -3024,6 +3067,20 @@
     "clases": [],
     "ranuras": [
       "distancia"
+    ]
+  },
+  "279498": {
+    "nombre": "Locket of Forbidden Love",
+    "calidad": 4,
+    "icono": "inv_jewelry_necklace_05",
+    "slot": "Cuello",
+    "tipo": "",
+    "nivel": 60,
+    "ilvl": 75,
+    "unico": false,
+    "clases": [],
+    "ranuras": [
+      "cuello"
     ]
   },
   "279910": {
@@ -3158,6 +3215,21 @@
       "pies"
     ]
   },
+  "280212": {
+    "nombre": "Band of Fallen Ambition",
+    "calidad": 4,
+    "icono": "inv_jewelry_ring_ahnqiraj_05",
+    "slot": "Dedo",
+    "tipo": "",
+    "nivel": 60,
+    "ilvl": 72,
+    "unico": true,
+    "clases": [],
+    "ranuras": [
+      "anillo1",
+      "anillo2"
+    ]
+  },
   "280893": {
     "nombre": "Guanteletes de acechador salvaje",
     "calidad": 4,
@@ -3165,7 +3237,7 @@
     "slot": "Manos",
     "tipo": "Malla",
     "nivel": 60,
-    "ilvl": 65,
+    "ilvl": 70,
     "unico": false,
     "clases": [
       "Cazador"
@@ -3181,7 +3253,7 @@
     "slot": "Pies",
     "tipo": "Malla",
     "nivel": 60,
-    "ilvl": 65,
+    "ilvl": 70,
     "unico": false,
     "clases": [
       "Cazador"
@@ -3197,7 +3269,7 @@
     "slot": "Piernas",
     "tipo": "Malla",
     "nivel": 60,
-    "ilvl": 65,
+    "ilvl": 72,
     "unico": false,
     "clases": [
       "Cazador"
@@ -3213,7 +3285,7 @@
     "slot": "Pecho",
     "tipo": "Malla",
     "nivel": 60,
-    "ilvl": 65,
+    "ilvl": 72,
     "unico": false,
     "clases": [
       "Cazador"
@@ -3229,7 +3301,7 @@
     "slot": "Hombro",
     "tipo": "Malla",
     "nivel": 60,
-    "ilvl": 65,
+    "ilvl": 70,
     "unico": false,
     "clases": [
       "Cazador"
@@ -3245,7 +3317,7 @@
     "slot": "Cabeza",
     "tipo": "Malla",
     "nivel": 60,
-    "ilvl": 65,
+    "ilvl": 70,
     "unico": false,
     "clases": [
       "Cazador"
